@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webnovel-mtl-interp"
+version = "0.1.0"
+description = "MTL-Repair benchmarks, residual-stream Translationese X-Ray, causal activation steering, and Top-K SAE feature discovery for Korean-to-English webnovel translation."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+interp = ["torch>=2.3", "numpy>=1.26", "scikit-learn>=1.5", "transformers>=5.27.0", "peft", "bitsandbytes", "accelerate"]
+judge = ["google-genai>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,31 @@
+# Local/private datasets, raw novels, and downloaded eval packs
+data/
+
+# Model weights, checkpoints, activation caches, and run artifacts
+models/
+checkpoints/
+outputs/
+runs/
+artifacts/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.epub
+
+# Secrets and virtual environments
+.env
+.env.*
+.venv/
+venv/
+
+# Python caches and packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+dist/
+build/
+*.egg-info/
