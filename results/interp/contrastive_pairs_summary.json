@@ -1,0 +1,41 @@
+{
+  "total_pairs": 400,
+  "by_split": {
+    "probe_eval": 80,
+    "probe_train": 320
+  },
+  "by_sub_factor": {
+    "dialogue_honorific": 80,
+    "general_mtl": 160,
+    "idiom_calque": 80,
+    "syntax_rhythm": 80
+  },
+  "by_split_and_factor": {
+    "probe_train:idiom_calque": 64,
+    "probe_train:dialogue_honorific": 64,
+    "probe_train:syntax_rhythm": 64,
+    "probe_train:general_mtl": 128,
+    "probe_eval:idiom_calque": 16,
+    "probe_eval:dialogue_honorific": 16,
+    "probe_eval:syntax_rhythm": 16,
+    "probe_eval:general_mtl": 32
+  },
+  "by_source": {
+    "v9_general_pi_aihub_drama": 30,
+    "v9_general_pi_multisession_dialogue": 46,
+    "ko_webnovel_train_seed_v1": 39,
+    "v9_general_pi_bryan_fiction": 19,
+    "v9_general_agy_ko_1930_novel": 132,
+    "v9_general_pi_idiom_prose": 67,
+    "v9_general_pi_ko_1930_novel": 67
+  },
+  "guard_docs": [
+    "ko_webnovel_stress_v1",
+    "ko_long_context_continuity_v1",
+    "ood_aihub_drama_test",
+    "ood_idiom_holdout",
+    "ood_wmt24pp_literary"
+  ],
+  "eval_leakage_count": 0,
+  "extra_local_guard_docs": 5
+}
