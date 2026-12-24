@@ -222,9 +222,12 @@ scripts/
 ├── run_sae_colab.py           # Step 5 layer-l* activation caching + Top-K SAE training
 ├── run_neurons_colab.py       # Experiment 3 native gated-MLP neuron-pole discovery & causal showdown
 ├── run_circuits_colab.py      # Experiment 4 Attn-vs-MLP attribution & multi-knob combo steering
+├── run_finetuned_steer_colab.py # Experiment 5 steering on the fine-tuned adapter (tuned/untuned x steered/unsteered)
+├── score_finetuned_steer.py   # Experiment 5 judge scoring with pooled 5-suite win-rate intervals
 ├── render_xray_demo.py        # Zero-dependency standalone HTML interactive X-Ray / slider demo
 └── run_readability_eval.py    # Layer 1 static + Layer 2 gemini-decision-2 scorer
 
+notebooks/                     # Colab notebook for Experiment 5
 benchmarks/                    # Original public synthetic Korean test & seed suites
 results/                       # Public hook telemetry, scoreboards, and contrastive audit stats
 tests/                         # Fast hermetic unit tests (CPU PyTorch + pure-stdlib)
