@@ -1,0 +1,247 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:raw_mtl:07",
+  "layer_index": 11,
+  "max_stiffness": 4.263536,
+  "mean_stiffness": 0.106103,
+  "metadata": {
+    "seg_index": "7",
+    "track": "raw_mtl"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 2.262353,
+  "text": "That quiet man in hemp clothes was one of Wulin Alliance's top ten knife guests (saber masters).",
+  "tokens": [
+    {
+      "char_end": 4,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 18.944769,
+      "stiffness": 2.517822,
+      "text": "That",
+      "token_id": 6372,
+      "z_score": -2.517822
+    },
+    {
+      "char_end": 10,
+      "char_start": 4,
+      "index": 1,
+      "raw_score": 25.641366,
+      "stiffness": -0.532413,
+      "text": " quiet",
+      "token_id": 12010,
+      "z_score": 0.532413
+    },
+    {
+      "char_end": 14,
+      "char_start": 10,
+      "index": 2,
+      "raw_score": 26.085544,
+      "stiffness": -0.734732,
+      "text": " man",
+      "token_id": 880,
+      "z_score": 0.734732
+    },
+    {
+      "char_end": 17,
+      "char_start": 14,
+      "index": 3,
+      "raw_score": 28.668979,
+      "stiffness": -1.911462,
+      "text": " in",
+      "token_id": 528,
+      "z_score": 1.911462
+    },
+    {
+      "char_end": 22,
+      "char_start": 17,
+      "index": 4,
+      "raw_score": 24.937705,
+      "stiffness": -0.211902,
+      "text": " hemp",
+      "token_id": 49168,
+      "z_score": 0.211902
+    },
+    {
+      "char_end": 30,
+      "char_start": 22,
+      "index": 5,
+      "raw_score": 29.680759,
+      "stiffness": -2.372317,
+      "text": " clothes",
+      "token_id": 12799,
+      "z_score": 2.372317
+    },
+    {
+      "char_end": 34,
+      "char_start": 30,
+      "index": 6,
+      "raw_score": 22.023925,
+      "stiffness": 1.115296,
+      "text": " was",
+      "token_id": 691,
+      "z_score": -1.115296
+    },
+    {
+      "char_end": 38,
+      "char_start": 34,
+      "index": 7,
+      "raw_score": 23.084806,
+      "stiffness": 0.632075,
+      "text": " one",
+      "token_id": 886,
+      "z_score": -0.632075
+    },
+    {
+      "char_end": 41,
+      "char_start": 38,
+      "index": 8,
+      "raw_score": 27.031898,
+      "stiffness": -1.165787,
+      "text": " of",
+      "token_id": 529,
+      "z_score": 1.165787
+    },
+    {
+      "char_end": 43,
+      "char_start": 41,
+      "index": 9,
+      "raw_score": 20.340129,
+      "stiffness": 1.882249,
+      "text": " W",
+      "token_id": 649,
+      "z_score": -1.882249
+    },
+    {
+      "char_end": 47,
+      "char_start": 43,
+      "index": 10,
+      "raw_score": 21.097044,
+      "stiffness": 1.537481,
+      "text": "ulin",
+      "token_id": 15986,
+      "z_score": -1.537481
+    },
+    {
+      "char_end": 56,
+      "char_start": 47,
+      "index": 11,
+      "raw_score": 21.530619,
+      "stiffness": 1.339992,
+      "text": " Alliance",
+      "token_id": 26457,
+      "z_score": -1.339992
+    },
+    {
+      "char_end": 57,
+      "char_start": 56,
+      "index": 12,
+      "raw_score": 22.44211,
+      "stiffness": 0.924817,
+      "text": "'",
+      "token_id": 236789,
+      "z_score": -0.924817
+    },
+    {
+      "char_end": 58,
+      "char_start": 57,
+      "index": 13,
+      "raw_score": 27.031541,
+      "stiffness": -1.165624,
+      "text": "s",
+      "token_id": 236751,
+      "z_score": 1.165624
+    },
+    {
+      "char_end": 62,
+      "char_start": 58,
+      "index": 14,
+      "raw_score": 31.485046,
+      "stiffness": -3.194153,
+      "text": " top",
+      "token_id": 1903,
+      "z_score": 3.194153
+    },
+    {
+      "char_end": 66,
+      "char_start": 62,
+      "index": 15,
+      "raw_score": 28.015037,
+      "stiffness": -1.613597,
+      "text": " ten",
+      "token_id": 3595,
+      "z_score": 1.613597
+    },
+    {
+      "char_end": 72,
+      "char_start": 66,
+      "index": 16,
+      "raw_score": 22.928166,
+      "stiffness": 0.703423,
+      "text": " knife",
+      "token_id": 21171,
+      "z_score": -0.703423
+    },
+    {
+      "char_end": 79,
+      "char_start": 72,
+      "index": 17,
+      "raw_score": 28.19533,
+      "stiffness": -1.695719,
+      "text": " guests",
+      "token_id": 12286,
+      "z_score": 1.695719
+    },
+    {
+      "char_end": 81,
+      "char_start": 79,
+      "index": 18,
+      "raw_score": 25.850429,
+      "stiffness": -0.62764,
+      "text": " (",
+      "token_id": 568,
+      "z_score": 0.62764
+    },
+    {
+      "char_end": 82,
+      "char_start": 81,
+      "index": 19,
+      "raw_score": 15.112165,
+      "stiffness": 4.263536,
+      "text": "s",
+      "token_id": 236751,
+      "z_score": -4.263536
+    },
+    {
+      "char_end": 86,
+      "char_start": 82,
+      "index": 20,
+      "raw_score": 19.505635,
+      "stiffness": 2.262353,
+      "text": "aber",
+      "token_id": 35362,
+      "z_score": -2.262353
+    },
+    {
+      "char_end": 94,
+      "char_start": 86,
+      "index": 21,
+      "raw_score": 24.328544,
+      "stiffness": 0.065565,
+      "text": " masters",
+      "token_id": 39880,
+      "z_score": -0.065565
+    },
+    {
+      "char_end": 96,
+      "char_start": 94,
+      "index": 22,
+      "raw_score": 23.547956,
+      "stiffness": 0.421115,
+      "text": ").",
+      "token_id": 769,
+      "z_score": -0.421115
+    }
+  ],
+  "type": "xray_document"
+}

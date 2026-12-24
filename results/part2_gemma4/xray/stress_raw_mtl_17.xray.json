@@ -1,0 +1,227 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:raw_mtl:17",
+  "layer_index": 11,
+  "max_stiffness": 5.617961,
+  "mean_stiffness": 0.501701,
+  "metadata": {
+    "seg_index": "17",
+    "track": "raw_mtl"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 5.074631,
+  "text": "\"Please do not speak absurdly and enter inside. The Murim Alliance inspectors came to the gate.\"",
+  "tokens": [
+    {
+      "char_end": 1,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.349,
+      "stiffness": 3.700169,
+      "text": "\"",
+      "token_id": 236775,
+      "z_score": -3.700169
+    },
+    {
+      "char_end": 7,
+      "char_start": 1,
+      "index": 1,
+      "raw_score": 13.331457,
+      "stiffness": 5.074631,
+      "text": "Please",
+      "token_id": 9366,
+      "z_score": -5.074631
+    },
+    {
+      "char_end": 10,
+      "char_start": 7,
+      "index": 2,
+      "raw_score": 22.136158,
+      "stiffness": 1.064175,
+      "text": " do",
+      "token_id": 776,
+      "z_score": -1.064175
+    },
+    {
+      "char_end": 14,
+      "char_start": 10,
+      "index": 3,
+      "raw_score": 25.328048,
+      "stiffness": -0.3897,
+      "text": " not",
+      "token_id": 711,
+      "z_score": 0.3897
+    },
+    {
+      "char_end": 20,
+      "char_start": 14,
+      "index": 4,
+      "raw_score": 28.423355,
+      "stiffness": -1.799582,
+      "text": " speak",
+      "token_id": 8988,
+      "z_score": 1.799582
+    },
+    {
+      "char_end": 27,
+      "char_start": 20,
+      "index": 5,
+      "raw_score": 28.358644,
+      "stiffness": -1.770107,
+      "text": " absurd",
+      "token_id": 44892,
+      "z_score": 1.770107
+    },
+    {
+      "char_end": 29,
+      "char_start": 27,
+      "index": 6,
+      "raw_score": 31.653254,
+      "stiffness": -3.27077,
+      "text": "ly",
+      "token_id": 586,
+      "z_score": 3.27077
+    },
+    {
+      "char_end": 33,
+      "char_start": 29,
+      "index": 7,
+      "raw_score": 27.339107,
+      "stiffness": -1.305718,
+      "text": " and",
+      "token_id": 532,
+      "z_score": 1.305718
+    },
+    {
+      "char_end": 39,
+      "char_start": 33,
+      "index": 8,
+      "raw_score": 19.756313,
+      "stiffness": 2.148172,
+      "text": " enter",
+      "token_id": 5273,
+      "z_score": -2.148172
+    },
+    {
+      "char_end": 46,
+      "char_start": 39,
+      "index": 9,
+      "raw_score": 24.884308,
+      "stiffness": -0.18758,
+      "text": " inside",
+      "token_id": 4888,
+      "z_score": 0.18758
+    },
+    {
+      "char_end": 47,
+      "char_start": 46,
+      "index": 10,
+      "raw_score": 21.712724,
+      "stiffness": 1.257045,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": -1.257045
+    },
+    {
+      "char_end": 51,
+      "char_start": 47,
+      "index": 11,
+      "raw_score": 12.138611,
+      "stiffness": 5.617961,
+      "text": " The",
+      "token_id": 669,
+      "z_score": -5.617961
+    },
+    {
+      "char_end": 55,
+      "char_start": 51,
+      "index": 12,
+      "raw_score": 12.692588,
+      "stiffness": 5.36563,
+      "text": " Mur",
+      "token_id": 10871,
+      "z_score": -5.36563
+    },
+    {
+      "char_end": 57,
+      "char_start": 55,
+      "index": 13,
+      "raw_score": 23.016229,
+      "stiffness": 0.663311,
+      "text": "im",
+      "token_id": 548,
+      "z_score": -0.663311
+    },
+    {
+      "char_end": 66,
+      "char_start": 57,
+      "index": 14,
+      "raw_score": 23.804996,
+      "stiffness": 0.304036,
+      "text": " Alliance",
+      "token_id": 26457,
+      "z_score": -0.304036
+    },
+    {
+      "char_end": 77,
+      "char_start": 66,
+      "index": 15,
+      "raw_score": 25.936413,
+      "stiffness": -0.666804,
+      "text": " inspectors",
+      "token_id": 67781,
+      "z_score": 0.666804
+    },
+    {
+      "char_end": 82,
+      "char_start": 77,
+      "index": 16,
+      "raw_score": 28.218595,
+      "stiffness": -1.706316,
+      "text": " came",
+      "token_id": 3588,
+      "z_score": 1.706316
+    },
+    {
+      "char_end": 85,
+      "char_start": 82,
+      "index": 17,
+      "raw_score": 28.441207,
+      "stiffness": -1.807714,
+      "text": " to",
+      "token_id": 531,
+      "z_score": 1.807714
+    },
+    {
+      "char_end": 89,
+      "char_start": 85,
+      "index": 18,
+      "raw_score": 21.619904,
+      "stiffness": 1.299324,
+      "text": " the",
+      "token_id": 506,
+      "z_score": -1.299324
+    },
+    {
+      "char_end": 94,
+      "char_start": 89,
+      "index": 19,
+      "raw_score": 28.550604,
+      "stiffness": -1.857543,
+      "text": " gate",
+      "token_id": 13818,
+      "z_score": 1.857543
+    },
+    {
+      "char_end": 96,
+      "char_start": 94,
+      "index": 20,
+      "raw_score": 27.100179,
+      "stiffness": -1.196888,
+      "text": ".\"",
+      "token_id": 1781,
+      "z_score": 1.196888
+    }
+  ],
+  "type": "xray_document"
+}

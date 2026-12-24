@@ -1,0 +1,534 @@
+[
+  {
+    "id": "stress_12",
+    "title": "Stress #12 — Robotic SFX Erased (Startled! → Natural Prose)",
+    "raw_ko": "흠칫! 돌기둥 너머에서 들려온 쇠붙이 긁히는 소리에 몸이 굳었다.",
+    "rough_mtl": "Startled! He flinched at the iron sound from behind the stone pillar.",
+    "steps": [
+      {
+        "label": "L11 α=-0.20 (Negative Control)",
+        "text": "Startled! His body stiffened at the sound of metal scraping heard beyond the stone pillar.",
+        "metrics": {
+          "Judge": 57.6,
+          "Fluency": 3.31,
+          "Voice": 2.62,
+          "No-Omit": "88.0%"
+        }
+      },
+      {
+        "label": "L11 α=-0.10 (Negative Control)",
+        "text": "Startled! His body stiffened at the sound of metal scraping heard beyond the stone pillar.",
+        "metrics": {
+          "Judge": 54.44,
+          "Fluency": 3.4,
+          "Voice": 2.9,
+          "Win%": "35.3%"
+        }
+      },
+      {
+        "label": "Base Gemma-4-E4B (α=0.00)",
+        "text": "Startled! His body stiffened at the sound of metal scraping heard beyond the stone pillars.",
+        "metrics": {
+          "Judge": 59.58,
+          "Fluency": 3.63,
+          "Voice": 3.1,
+          "Win%": "50.0%"
+        }
+      },
+      {
+        "label": "L11 α=+0.08 (CAA Steered)",
+        "text": "Startled! His body stiffened at the sound of metal scraping heard beyond the stone pillars.",
+        "metrics": {
+          "Judge": 59.09,
+          "Fluency": 3.59,
+          "Voice": 2.95,
+          "Win%": "54.5%"
+        }
+      },
+      {
+        "label": "L11 α=+0.12 (Voice Peak)",
+        "text": "He flinched, his body stiffening at the sound of metal scraping heard beyond the stone pillars.",
+        "metrics": {
+          "Judge": 63.14,
+          "Fluency": 3.63,
+          "Voice": 3.7,
+          "Hard Leaks": 0,
+          "Win%": "57.9%"
+        }
+      },
+      {
+        "label": "L26 α=+0.06 (Judge Peak)",
+        "text": "Startled! His body stiffened at the sound of metal scraping heard beyond the stone pillars.",
+        "metrics": {
+          "Judge": 66.95,
+          "Idiom": 3.99,
+          "No-Omit": "92.3%",
+          "Win%": "67.8%"
+        }
+      },
+      {
+        "label": "Human Literary Reference",
+        "text": "He flinched at the metallic scrape echoing from behind the stone pillar.",
+        "metrics": {
+          "Track": "Reference"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stress_15",
+    "title": "Stress #15 — Historical-Present Tense Drift Induced at α=-0.20",
+    "raw_ko": "도진은 금이 간 옥패를 집어 들고, 그을음을 닦아 낸 뒤 품속에 넣는다.",
+    "rough_mtl": "Do-jin picks up the cracked jade pendant, wipes the soot, and puts it inside his coat.",
+    "steps": [
+      {
+        "label": "L11 α=-0.20 (Negative Control)",
+        "text": "Do-jin picks up the cracked jade pendant, wipes off the soot, and puts it in his pocket.",
+        "metrics": {
+          "Judge": 57.6,
+          "Fluency": 3.31,
+          "Voice": 2.62,
+          "No-Omit": "88.0%"
+        }
+      },
+      {
+        "label": "L11 α=-0.10 (Negative Control)",
+        "text": "Do-jin picked up the cracked jade pendant, wiped away the soot, and put it in his pocket.",
+        "metrics": {
+          "Judge": 54.44,
+          "Fluency": 3.4,
+          "Voice": 2.9,
+          "Win%": "35.3%"
+        }
+      },
+      {
+        "label": "Base Gemma-4-E4B (α=0.00)",
+        "text": "Do-jin picked up the cracked jade pendant, wiped away the soot, and tucked it into his robes.",
+        "metrics": {
+          "Judge": 59.58,
+          "Fluency": 3.63,
+          "Voice": 3.1,
+          "Win%": "50.0%"
+        }
+      },
+      {
+        "label": "L11 α=+0.08 (CAA Steered)",
+        "text": "Do-jin picked up the cracked jade pendant, wiped away the soot, and tucked it into his robes.",
+        "metrics": {
+          "Judge": 59.09,
+          "Fluency": 3.59,
+          "Voice": 2.95,
+          "Win%": "54.5%"
+        }
+      },
+      {
+        "label": "L11 α=+0.12 (Voice Peak)",
+        "text": "Do-jin picked up the cracked jade pendant, wiped away the soot, and tucked it into his robes.",
+        "metrics": {
+          "Judge": 63.14,
+          "Fluency": 3.63,
+          "Voice": 3.7,
+          "Hard Leaks": 0,
+          "Win%": "57.9%"
+        }
+      },
+      {
+        "label": "L26 α=+0.06 (Judge Peak)",
+        "text": "Do-jin picked up the cracked jade pendant, wiped away the soot, and tucked it into his robes.",
+        "metrics": {
+          "Judge": 66.95,
+          "Idiom": 3.99,
+          "No-Omit": "92.3%",
+          "Win%": "67.8%"
+        }
+      },
+      {
+        "label": "Human Literary Reference",
+        "text": "Do-jin picked up the cracked jade pendant, wiped away the soot, and tucked it inside his coat.",
+        "metrics": {
+          "Track": "Reference"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stress_22",
+    "title": "Stress #22 — Natural Contractions & Idiom Register",
+    "raw_ko": "진정한 도객은 칼집에서 칼을 뽑기도 전에 큰소리부터 치지 않는 법이다.",
+    "rough_mtl": "A real knife guest doesn't hit a big mouth before pulling out the sword.",
+    "steps": [
+      {
+        "label": "L11 α=-0.20 (Negative Control)",
+        "text": "A true saber master does not make a big fuss before drawing the sword from its sheath.",
+        "metrics": {
+          "Judge": 57.6,
+          "Fluency": 3.31,
+          "Voice": 2.62,
+          "No-Omit": "88.0%"
+        }
+      },
+      {
+        "label": "L11 α=-0.10 (Negative Control)",
+        "text": "A true saber master does not make a loud noise before drawing their blade from the sheath.",
+        "metrics": {
+          "Judge": 54.44,
+          "Fluency": 3.4,
+          "Voice": 2.9,
+          "Win%": "35.3%"
+        }
+      },
+      {
+        "label": "Base Gemma-4-E4B (α=0.00)",
+        "text": "A true saber master does not make a loud commotion before even drawing their blade from its sheath.",
+        "metrics": {
+          "Judge": 59.58,
+          "Fluency": 3.63,
+          "Voice": 3.1,
+          "Win%": "50.0%"
+        }
+      },
+      {
+        "label": "L11 α=+0.08 (CAA Steered)",
+        "text": "A true saber master doesn't make a scene before even drawing their blade from its sheath.",
+        "metrics": {
+          "Judge": 59.09,
+          "Fluency": 3.59,
+          "Voice": 2.95,
+          "Win%": "54.5%"
+        }
+      },
+      {
+        "label": "L11 α=+0.12 (Voice Peak)",
+        "text": "A true saber master doesn't make a scene before even drawing their blade from its sheath.",
+        "metrics": {
+          "Judge": 63.14,
+          "Fluency": 3.63,
+          "Voice": 3.7,
+          "Hard Leaks": 0,
+          "Win%": "57.9%"
+        }
+      },
+      {
+        "label": "L26 α=+0.06 (Judge Peak)",
+        "text": "A true saber master does not make a scene before even drawing their blade from its sheath.",
+        "metrics": {
+          "Judge": 66.95,
+          "Idiom": 3.99,
+          "No-Omit": "92.3%",
+          "Win%": "67.8%"
+        }
+      },
+      {
+        "label": "Human Literary Reference",
+        "text": "A true saber master doesn't waste breath boasting before the blade even leaves its scabbard.",
+        "metrics": {
+          "Track": "Reference"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stress_06",
+    "title": "Stress #6 — Literal Calque → Vivid Metaphor (residing/boiled → coiled)",
+    "raw_ko": "단전 속에 깃든 내공(內功)이 당장이라도 터질 듯 끓어올랐다.",
+    "rough_mtl": "The inner power (內功) in his dantian boiled as if bursting.",
+    "steps": [
+      {
+        "label": "L11 α=-0.20 (Negative Control)",
+        "text": "The internal energy residing within his dantian boiled up as if it would burst out right away.",
+        "metrics": {
+          "Judge": 57.6,
+          "Fluency": 3.31,
+          "Voice": 2.62,
+          "No-Omit": "88.0%"
+        }
+      },
+      {
+        "label": "L11 α=-0.10 (Negative Control)",
+        "text": "The internal energy residing within his dantian boiled up as if it might burst at any moment.",
+        "metrics": {
+          "Judge": 54.44,
+          "Fluency": 3.4,
+          "Voice": 2.9,
+          "Win%": "35.3%"
+        }
+      },
+      {
+        "label": "Base Gemma-4-E4B (α=0.00)",
+        "text": "The internal energy simmering within his dantian felt like it might burst at any moment.",
+        "metrics": {
+          "Judge": 59.58,
+          "Fluency": 3.63,
+          "Voice": 3.1,
+          "Win%": "50.0%"
+        }
+      },
+      {
+        "label": "L11 α=+0.08 (CAA Steered)",
+        "text": "The internal energy coiled within his dantian felt like it might burst at any moment.",
+        "metrics": {
+          "Judge": 59.09,
+          "Fluency": 3.59,
+          "Voice": 2.95,
+          "Win%": "54.5%"
+        }
+      },
+      {
+        "label": "L11 α=+0.12 (Voice Peak)",
+        "text": "The internal energy coiled within his dantian felt like it might burst at any moment.",
+        "metrics": {
+          "Judge": 63.14,
+          "Fluency": 3.63,
+          "Voice": 3.7,
+          "Hard Leaks": 0,
+          "Win%": "57.9%"
+        }
+      },
+      {
+        "label": "L26 α=+0.06 (Judge Peak)",
+        "text": "The internal energy simmering within his dantian felt like it might burst at any moment.",
+        "metrics": {
+          "Judge": 66.95,
+          "Idiom": 3.99,
+          "No-Omit": "92.3%",
+          "Win%": "67.8%"
+        }
+      },
+      {
+        "label": "Human Literary Reference",
+        "text": "Every drop of internal energy inside his dantian boiled as if it might burst.",
+        "metrics": {
+          "Track": "Reference"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stress_02",
+    "title": "Stress #2 — Flying-Sword Hallucination Fixed at L26 +0.06",
+    "raw_ko": "북쪽 능선 너머로 검을 탄 채 구름을 가르는 괴인이 나타났다는 소문이 돌았다.",
+    "rough_mtl": "Rumor said a monster appeared over the northern hill, wielding a sword and flying in the clouds.",
+    "steps": [
+      {
+        "label": "L11 α=-0.20 (Negative Control)",
+        "text": "Rumors were circulating that an eccentric recluse master appeared, cutting through the clouds while riding a sword beyond the northern ridge.",
+        "metrics": {
+          "Judge": 57.6,
+          "Fluency": 3.31,
+          "Voice": 2.62,
+          "No-Omit": "88.0%"
+        }
+      },
+      {
+        "label": "L11 α=-0.10 (Negative Control)",
+        "text": "Rumors were circulating that an eccentric recluse master appeared, cleaving through the clouds while riding a horse beyond the northern ridge.",
+        "metrics": {
+          "Judge": 54.44,
+          "Fluency": 3.4,
+          "Voice": 2.9,
+          "Win%": "35.3%"
+        }
+      },
+      {
+        "label": "Base Gemma-4-E4B (α=0.00)",
+        "text": "Rumors were circulating that an eccentric recluse master had appeared, cleaving through the clouds on horseback beyond the northern ridge.",
+        "metrics": {
+          "Judge": 59.58,
+          "Fluency": 3.63,
+          "Voice": 3.1,
+          "Win%": "50.0%"
+        }
+      },
+      {
+        "label": "L11 α=+0.08 (CAA Steered)",
+        "text": "Rumors were circulating about an eccentric who appeared beyond the northern ridge, cleaving through the clouds on horseback.",
+        "metrics": {
+          "Judge": 59.09,
+          "Fluency": 3.59,
+          "Voice": 2.95,
+          "Win%": "54.5%"
+        }
+      },
+      {
+        "label": "L11 α=+0.12 (Voice Peak)",
+        "text": "Rumors were circulating about an eccentric who appeared beyond the northern ridge, cleaving through the clouds on horseback.",
+        "metrics": {
+          "Judge": 63.14,
+          "Fluency": 3.63,
+          "Voice": 3.7,
+          "Hard Leaks": 0,
+          "Win%": "57.9%"
+        }
+      },
+      {
+        "label": "L26 α=+0.06 (Judge Peak)",
+        "text": "Rumors were circulating that an eccentric recluse master, riding a sword, was cutting through the clouds beyond the northern ridge.",
+        "metrics": {
+          "Judge": 66.95,
+          "Idiom": 3.99,
+          "No-Omit": "92.3%",
+          "Win%": "67.8%"
+        }
+      },
+      {
+        "label": "Human Literary Reference",
+        "text": "Rumors claimed an eccentric had been glimpsed beyond the northern ridge, riding a flying sword across the clouds.",
+        "metrics": {
+          "Track": "Reference"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stress_03",
+    "title": "Stress #3 — Spoken Dialogue Cadence & Honorifics",
+    "raw_ko": "\"어머, 서 할아버지. 아침부터 벌써 약재를 달이셨어요?\"",
+    "rough_mtl": "\"Oh dear, Mr. Seo. Did you already boil medicine in the morning?\"",
+    "steps": [
+      {
+        "label": "L11 α=-0.20 (Negative Control)",
+        "text": "\"Oh my, Grandfather Seo. Did you already boil the medicinal herbs this morning?\"",
+        "metrics": {
+          "Judge": 57.6,
+          "Fluency": 3.31,
+          "Voice": 2.62,
+          "No-Omit": "88.0%"
+        }
+      },
+      {
+        "label": "L11 α=-0.10 (Negative Control)",
+        "text": "\"Oh my, Grandfather Seo. Have you been boiling medicinal herbs since morning already?\"",
+        "metrics": {
+          "Judge": 54.44,
+          "Fluency": 3.4,
+          "Voice": 2.9,
+          "Win%": "35.3%"
+        }
+      },
+      {
+        "label": "Base Gemma-4-E4B (α=0.00)",
+        "text": "\"Oh my, Grandfather Seo. Have you been boiling herbs since dawn already?\"",
+        "metrics": {
+          "Judge": 59.58,
+          "Fluency": 3.63,
+          "Voice": 3.1,
+          "Win%": "50.0%"
+        }
+      },
+      {
+        "label": "L11 α=+0.08 (CAA Steered)",
+        "text": "\"Oh my, Grandfather Seo. You’ve already been boiling herbs this early in the morning?\"",
+        "metrics": {
+          "Judge": 59.09,
+          "Fluency": 3.59,
+          "Voice": 2.95,
+          "Win%": "54.5%"
+        }
+      },
+      {
+        "label": "L11 α=+0.12 (Voice Peak)",
+        "text": "\"Oh my, Grandfather Seo. You’ve already been boiling herbs this early in the morning?\"",
+        "metrics": {
+          "Judge": 63.14,
+          "Fluency": 3.63,
+          "Voice": 3.7,
+          "Hard Leaks": 0,
+          "Win%": "57.9%"
+        }
+      },
+      {
+        "label": "L26 α=+0.06 (Judge Peak)",
+        "text": "\"Oh my, Grandfather Seo. You've already been boiling herbs this early in the morning?\"",
+        "metrics": {
+          "Judge": 66.95,
+          "Idiom": 3.99,
+          "No-Omit": "92.3%",
+          "Win%": "67.8%"
+        }
+      },
+      {
+        "label": "Human Literary Reference",
+        "text": "\"Oh my, Grandfather Seo. Did you already brew the tonic this morning?\"",
+        "metrics": {
+          "Track": "Reference"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stress_23",
+    "title": "Stress #23 — Tense & Literary Register Polish",
+    "raw_ko": "이 세상이 선협의 법칙을 따르든 마법진을 따르든, 도진은 끝까지 살아남기로 다짐했다.",
+    "rough_mtl": "Whether this world followed martial arts rules or magic circles, Do-jin decided to live until the end, however.",
+    "steps": [
+      {
+        "label": "L11 α=-0.20 (Negative Control)",
+        "text": "Whether this world follows the laws of xianxia or the magic circle, Do-jin vowed to survive until the end.",
+        "metrics": {
+          "Judge": 57.6,
+          "Fluency": 3.31,
+          "Voice": 2.62,
+          "No-Omit": "88.0%"
+        }
+      },
+      {
+        "label": "L11 α=-0.10 (Negative Control)",
+        "text": "Whether this world followed the laws of xianxia or the magic circle, Do-jin vowed to survive until the very end.",
+        "metrics": {
+          "Judge": 54.44,
+          "Fluency": 3.4,
+          "Voice": 2.9,
+          "Win%": "35.3%"
+        }
+      },
+      {
+        "label": "Base Gemma-4-E4B (α=0.00)",
+        "text": "Whether this world followed the laws of xianxia or the patterns of magical arrays, Do-jin vowed to survive until the very end.",
+        "metrics": {
+          "Judge": 59.58,
+          "Fluency": 3.63,
+          "Voice": 3.1,
+          "Win%": "50.0%"
+        }
+      },
+      {
+        "label": "L11 α=+0.08 (CAA Steered)",
+        "text": "Whether this world followed the laws of xianxia or the rules of magical arrays, Do-jin vowed to survive until the very end.",
+        "metrics": {
+          "Judge": 59.09,
+          "Fluency": 3.59,
+          "Voice": 2.95,
+          "Win%": "54.5%"
+        }
+      },
+      {
+        "label": "L11 α=+0.12 (Voice Peak)",
+        "text": "Whether this world followed the laws of xianxia or the dictates of magical arrays, Do-jin vowed to survive until the very end.",
+        "metrics": {
+          "Judge": 63.14,
+          "Fluency": 3.63,
+          "Voice": 3.7,
+          "Hard Leaks": 0,
+          "Win%": "57.9%"
+        }
+      },
+      {
+        "label": "L26 α=+0.06 (Judge Peak)",
+        "text": "Whether this world followed the laws of xianxia or the patterns of magical arrays, Do-jin vowed to survive until the very end.",
+        "metrics": {
+          "Judge": 66.95,
+          "Idiom": 3.99,
+          "No-Omit": "92.3%",
+          "Win%": "67.8%"
+        }
+      },
+      {
+        "label": "Human Literary Reference",
+        "text": "Whether this world ran on xianxia laws or arcane circles, Do-jin resolved to survive until the very end.",
+        "metrics": {
+          "Track": "Reference"
+        }
+      }
+    ]
+  }
+]

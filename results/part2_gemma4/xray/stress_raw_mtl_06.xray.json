@@ -1,0 +1,177 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:raw_mtl:06",
+  "layer_index": 11,
+  "max_stiffness": 4.660974,
+  "mean_stiffness": 0.997183,
+  "metadata": {
+    "seg_index": "6",
+    "track": "raw_mtl"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 4.022301,
+  "text": "The inner power (內功) in his dantian boiled as if bursting.",
+  "tokens": [
+    {
+      "char_end": 3,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 15.931245,
+      "stiffness": 3.890453,
+      "text": "The",
+      "token_id": 818,
+      "z_score": -3.890453
+    },
+    {
+      "char_end": 9,
+      "char_start": 3,
+      "index": 1,
+      "raw_score": 21.533206,
+      "stiffness": 1.338814,
+      "text": " inner",
+      "token_id": 9628,
+      "z_score": -1.338814
+    },
+    {
+      "char_end": 15,
+      "char_start": 9,
+      "index": 2,
+      "raw_score": 23.447562,
+      "stiffness": 0.466843,
+      "text": " power",
+      "token_id": 2066,
+      "z_score": -0.466843
+    },
+    {
+      "char_end": 17,
+      "char_start": 15,
+      "index": 3,
+      "raw_score": 19.422746,
+      "stiffness": 2.300108,
+      "text": " (",
+      "token_id": 568,
+      "z_score": -2.300108
+    },
+    {
+      "char_end": 18,
+      "char_start": 17,
+      "index": 4,
+      "raw_score": 15.64178,
+      "stiffness": 4.022301,
+      "text": "內",
+      "token_id": 239062,
+      "z_score": -4.022301
+    },
+    {
+      "char_end": 19,
+      "char_start": 18,
+      "index": 5,
+      "raw_score": 20.774277,
+      "stiffness": 1.684499,
+      "text": "功",
+      "token_id": 238093,
+      "z_score": -1.684499
+    },
+    {
+      "char_end": 20,
+      "char_start": 19,
+      "index": 6,
+      "raw_score": 22.694273,
+      "stiffness": 0.809959,
+      "text": ")",
+      "token_id": 236768,
+      "z_score": -0.809959
+    },
+    {
+      "char_end": 23,
+      "char_start": 20,
+      "index": 7,
+      "raw_score": 14.239614,
+      "stiffness": 4.660974,
+      "text": " in",
+      "token_id": 528,
+      "z_score": -4.660974
+    },
+    {
+      "char_end": 27,
+      "char_start": 23,
+      "index": 8,
+      "raw_score": 23.53367,
+      "stiffness": 0.427622,
+      "text": " his",
+      "token_id": 914,
+      "z_score": -0.427622
+    },
+    {
+      "char_end": 32,
+      "char_start": 27,
+      "index": 9,
+      "raw_score": 24.876789,
+      "stiffness": -0.184156,
+      "text": " dant",
+      "token_id": 178342,
+      "z_score": 0.184156
+    },
+    {
+      "char_end": 35,
+      "char_start": 32,
+      "index": 10,
+      "raw_score": 29.842965,
+      "stiffness": -2.446201,
+      "text": "ian",
+      "token_id": 1037,
+      "z_score": 2.446201
+    },
+    {
+      "char_end": 42,
+      "char_start": 35,
+      "index": 11,
+      "raw_score": 23.219124,
+      "stiffness": 0.570894,
+      "text": " boiled",
+      "token_id": 50890,
+      "z_score": -0.570894
+    },
+    {
+      "char_end": 45,
+      "char_start": 42,
+      "index": 12,
+      "raw_score": 25.048769,
+      "stiffness": -0.262491,
+      "text": " as",
+      "token_id": 618,
+      "z_score": 0.262491
+    },
+    {
+      "char_end": 48,
+      "char_start": 45,
+      "index": 13,
+      "raw_score": 28.483519,
+      "stiffness": -1.826986,
+      "text": " if",
+      "token_id": 768,
+      "z_score": 1.826986
+    },
+    {
+      "char_end": 57,
+      "char_start": 48,
+      "index": 14,
+      "raw_score": 23.144721,
+      "stiffness": 0.604784,
+      "text": " bursting",
+      "token_id": 76044,
+      "z_score": -0.604784
+    },
+    {
+      "char_end": 58,
+      "char_start": 57,
+      "index": 15,
+      "raw_score": 24.697491,
+      "stiffness": -0.102487,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": 0.102487
+    }
+  ],
+  "type": "xray_document"
+}

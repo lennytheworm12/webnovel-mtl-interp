@@ -1,0 +1,147 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:gemma4_from_scratch:11",
+  "layer_index": 11,
+  "max_stiffness": 6.825922,
+  "mean_stiffness": 0.412978,
+  "metadata": {
+    "seg_index": "11",
+    "track": "gemma4_from_scratch"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 3.545273,
+  "text": "A chill! An eerie coldness instantly permeated the quiet courtyard.",
+  "tokens": [
+    {
+      "char_end": 1,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.689065,
+      "stiffness": 3.545273,
+      "text": "A",
+      "token_id": 236776,
+      "z_score": -3.545273
+    },
+    {
+      "char_end": 7,
+      "char_start": 1,
+      "index": 1,
+      "raw_score": 23.729253,
+      "stiffness": 0.338536,
+      "text": " chill",
+      "token_id": 44323,
+      "z_score": -0.338536
+    },
+    {
+      "char_end": 8,
+      "char_start": 7,
+      "index": 2,
+      "raw_score": 20.808693,
+      "stiffness": 1.668823,
+      "text": "!",
+      "token_id": 236888,
+      "z_score": -1.668823
+    },
+    {
+      "char_end": 11,
+      "char_start": 8,
+      "index": 3,
+      "raw_score": 9.486608,
+      "stiffness": 6.825922,
+      "text": " An",
+      "token_id": 1455,
+      "z_score": -6.825922
+    },
+    {
+      "char_end": 17,
+      "char_start": 11,
+      "index": 4,
+      "raw_score": 28.804957,
+      "stiffness": -1.973398,
+      "text": " eerie",
+      "token_id": 146419,
+      "z_score": 1.973398
+    },
+    {
+      "char_end": 22,
+      "char_start": 17,
+      "index": 5,
+      "raw_score": 26.240853,
+      "stiffness": -0.805474,
+      "text": " cold",
+      "token_id": 7445,
+      "z_score": 0.805474
+    },
+    {
+      "char_end": 26,
+      "char_start": 22,
+      "index": 6,
+      "raw_score": 24.805964,
+      "stiffness": -0.151896,
+      "text": "ness",
+      "token_id": 1788,
+      "z_score": 0.151896
+    },
+    {
+      "char_end": 36,
+      "char_start": 26,
+      "index": 7,
+      "raw_score": 25.899303,
+      "stiffness": -0.649901,
+      "text": " instantly",
+      "token_id": 26310,
+      "z_score": 0.649901
+    },
+    {
+      "char_end": 46,
+      "char_start": 36,
+      "index": 8,
+      "raw_score": 29.060974,
+      "stiffness": -2.090012,
+      "text": " permeated",
+      "token_id": 232887,
+      "z_score": 2.090012
+    },
+    {
+      "char_end": 50,
+      "char_start": 46,
+      "index": 9,
+      "raw_score": 24.464367,
+      "stiffness": 0.003698,
+      "text": " the",
+      "token_id": 506,
+      "z_score": -0.003698
+    },
+    {
+      "char_end": 56,
+      "char_start": 50,
+      "index": 10,
+      "raw_score": 26.604804,
+      "stiffness": -0.97125,
+      "text": " quiet",
+      "token_id": 12010,
+      "z_score": 0.97125
+    },
+    {
+      "char_end": 66,
+      "char_start": 56,
+      "index": 11,
+      "raw_score": 27.864173,
+      "stiffness": -1.54488,
+      "text": " courtyard",
+      "token_id": 54447,
+      "z_score": 1.54488
+    },
+    {
+      "char_end": 67,
+      "char_start": 66,
+      "index": 12,
+      "raw_score": 21.89665,
+      "stiffness": 1.173269,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": -1.173269
+    }
+  ],
+  "type": "xray_document"
+}

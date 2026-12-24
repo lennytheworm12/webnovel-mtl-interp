@@ -1,0 +1,2387 @@
+{
+  "features": [
+    {
+      "cohens_d": 0.150337,
+      "examples": [
+        {
+          "activation": 13.416635,
+          "context_snippet": "...anguage learning as well, the approach method[[ of]] 'the foolish old man moves the mountain' is ...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00370:c00:p2:bad",
+          "token_text": " of"
+        },
+        {
+          "activation": 13.174313,
+          "context_snippet": "In language learning as well, the approach[[ method]] of 'the foolish old man moves the mountain' ...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00370:c00:p2:bad",
+          "token_text": " method"
+        },
+        {
+          "activation": 12.543219,
+          "context_snippet": "...uage learning as well, the approach method of[[ ']]the foolish old man moves the mountain' is im...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00370:c00:p2:bad",
+          "token_text": " '"
+        },
+        {
+          "activation": 12.263889,
+          "context_snippet": "... Isn't it hard to play?\n[4] Honestly, it is a[[ bit]] tough. Still, maybe because I'm pretty easyg...",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:140",
+          "token_text": " bit"
+        },
+        {
+          "activation": 11.298973,
+          "context_snippet": "... you play the oboe. Isn't it hard to play?\n[4[[]]] Honestly, it is a bit tough. Still, maybe be...",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:140",
+          "token_text": "]"
+        },
+        {
+          "activation": 10.850272,
+          "context_snippet": "...you play the oboe. Isn't it hard to play?\n[4][[ Honestly]], it is a bit tough. Still, maybe because I'm...",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:140",
+          "token_text": " Honestly"
+        },
+        {
+          "activation": 10.277297,
+          "context_snippet": "...e. Isn't it hard to play?\n[4] Honestly, it is[[ a]] bit tough. Still, maybe because I'm pretty e...",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:140",
+          "token_text": " a"
+        },
+        {
+          "activation": 9.977256,
+          "context_snippet": "...ere you can learn. I started basketball these[[ days]], so I play basketball sometimes.",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000919_s1:c00:p2:bad",
+          "token_text": " days"
+        }
+      ],
+      "feature_id": 9187,
+      "fire_rate_bad": 0.028972,
+      "fire_rate_good": 0.009481,
+      "mean_bad": 0.101337,
+      "mean_good": 0.025336,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.128202,
+      "examples": [
+        {
+          "activation": 16.126137,
+          "context_snippet": "In a world of weak meat strong eat ([[弱]]肉強食), kindness didn't last.",
+          "doc_id": "ko_webnovel_train_seed_v1:0018:bad",
+          "token_text": "弱"
+        },
+        {
+          "activation": 16.126137,
+          "context_snippet": "In a world of weak meat strong eat ([[弱]]肉強食), kindness didn't last.",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:37",
+          "token_text": "弱"
+        },
+        {
+          "activation": 15.135262,
+          "context_snippet": "The inner power ([[內]]功) in his dantian boiled as if bursting.",
+          "doc_id": "stress:mtl:06",
+          "token_text": "內"
+        },
+        {
+          "activation": 14.368346,
+          "context_snippet": "Overcoming the heart of self-shame (자[[괴]]지심) was the most important thing that she had...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00431:c00:p2:bad",
+          "token_text": "괴"
+        },
+        {
+          "activation": 14.332694,
+          "context_snippet": "... became one who walks not on the right road ([[행]]불유경) at school, the teacher immediately conta...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00634:c00:p4:bad",
+          "token_text": "행"
+        },
+        {
+          "activation": 13.84446,
+          "context_snippet": "...e is an example of a great vessel made late ([[대]]기만성), one of the many people who started at a...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00565:c00:p3:bad",
+          "token_text": "대"
+        },
+        {
+          "activation": 13.408284,
+          "context_snippet": "...hey exerted talented-person-beautiful-woman ([[재]]자가인).",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00272:c00:p1:bad",
+          "token_text": "재"
+        },
+        {
+          "activation": 12.769197,
+          "context_snippet": "...ace ourselves between the Qi and Chu states ([[간]]어제초) can we reach our goal.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00373:c00:p0:bad",
+          "token_text": "간"
+        }
+      ],
+      "feature_id": 7036,
+      "fire_rate_bad": 0.012223,
+      "fire_rate_good": 0.001806,
+      "mean_bad": 0.078838,
+      "mean_good": 0.004306,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.122919,
+      "examples": [
+        {
+          "activation": 18.155752,
+          "context_snippet": "Overcoming the heart of self-shame (자괴지심)[[ was]] the most important thing that she had to do.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00431:c00:p2:bad",
+          "token_text": " was"
+        },
+        {
+          "activation": 16.864058,
+          "context_snippet": "...rcoming my heart of self-qualification (자격지심)[[ was]] one of the most important things I could do ...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00036:c00:p1:bad",
+          "token_text": " was"
+        },
+        {
+          "activation": 14.021137,
+          "context_snippet": "When inner energy (내공)[[ merged]] with his domain, valley fog parted.",
+          "doc_id": "stress:mtl:21",
+          "token_text": " merged"
+        },
+        {
+          "activation": 13.945646,
+          "context_snippet": "The inner power (內功)[[ in]] his dantian boiled as if bursting.",
+          "doc_id": "stress:mtl:06",
+          "token_text": " in"
+        },
+        {
+          "activation": 13.615661,
+          "context_snippet": "...r became a sigh over firewood and jade (계옥지탄)[[ for]] the students.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00163:c00:p5:bad",
+          "token_text": " for"
+        },
+        {
+          "activation": 13.581005,
+          "context_snippet": "When inner energy (내공) merged[[ with]] his domain, valley fog parted.",
+          "doc_id": "stress:mtl:21",
+          "token_text": " with"
+        },
+        {
+          "activation": 13.48318,
+          "context_snippet": "...me one who walks not on the right road (행불유경)[[ at]] school, the teacher immediately contacted th...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00634:c00:p4:bad",
+          "token_text": " at"
+        },
+        {
+          "activation": 11.196774,
+          "context_snippet": "...ing my heart of self-qualification (자격지심) was[[ one]] of the most important things I could do in m...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00036:c00:p1:bad",
+          "token_text": " one"
+        }
+      ],
+      "feature_id": 5508,
+      "fire_rate_bad": 0.013128,
+      "fire_rate_good": 0.002709,
+      "mean_bad": 0.07495,
+      "mean_good": 0.007379,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.110512,
+      "examples": [
+        {
+          "activation": 7.584259,
+          "context_snippet": "... to miss one of his three daily meals, and it[[ required]] just that much focus and effort.\n[2] As if a...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:234",
+          "token_text": " required"
+        },
+        {
+          "activation": 7.565198,
+          "context_snippet": "...of the thirty million people sung to the same[[ melody]] as *Hotaru no Hikari*—is it not the stirring...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s23:c01:p1:bad",
+          "token_text": " melody"
+        },
+        {
+          "activation": 7.480455,
+          "context_snippet": "...-body with the painting and created their own[[ world]].",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00736:c00:p5:bad",
+          "token_text": " world"
+        },
+        {
+          "activation": 7.167499,
+          "context_snippet": "... truly extraordinary scale, ultimately earned[[ him]] a spot on the national team.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00383:c00:p5:good",
+          "token_text": " him"
+        },
+        {
+          "activation": 7.115989,
+          "context_snippet": "...teacher's lessons proved as precious as jade,[[ drawing]] deep sighs of awe from the students.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00163:c00:p5:good",
+          "token_text": " drawing"
+        },
+        {
+          "activation": 6.99235,
+          "context_snippet": "Our team must do thought-and-discernment well[[ when]] making important decisions.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00711:c00:p5:bad",
+          "token_text": " when"
+        },
+        {
+          "activation": 6.971003,
+          "context_snippet": "...eam must do thought-and-discernment well when[[ making]] important decisions.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00711:c00:p5:bad",
+          "token_text": " making"
+        },
+        {
+          "activation": 6.908662,
+          "context_snippet": "...early the anthem of the thirty million people[[ sung]] to the same melody as *Hotaru no Hikari*—is ...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s23:c01:p1:bad",
+          "token_text": " sung"
+        }
+      ],
+      "feature_id": 1744,
+      "fire_rate_bad": 0.01675,
+      "fire_rate_good": 0.007223,
+      "mean_bad": 0.06585,
+      "mean_good": 0.018834,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.109988,
+      "examples": [
+        {
+          "activation": 14.641452,
+          "context_snippet": "... one with the spirit of strong-wood-receiving[[-]]life.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00379:c00:p4:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 13.642515,
+          "context_snippet": "His heart of not-forgetting-the[[-]]grace-received gave an impression to everyone...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00202:c00:p0:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 13.064334,
+          "context_snippet": "Our school's grades can compare-shoulders[[-]]and-follow-heels with other schools in the re...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00728:c00:p0:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 12.980824,
+          "context_snippet": "His heart of not-forgetting[[-]]the-grace-received gave an impression to ever...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00202:c00:p0:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 12.943672,
+          "context_snippet": "With things-rot-insects[[-]]born, he overcame the difficult situation.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00226:c00:p3:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 12.802583,
+          "context_snippet": "...rom the repair company became a useless-thing[[-]]of-no-use because the contact information was...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00095:c00:p3:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 12.650347,
+          "context_snippet": "...ies one by one with the spirit of strong-wood[[-]]receiving-life.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00379:c00:p4:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 12.48113,
+          "context_snippet": "... every single smile was mysteriously-fragrant[[-]]and-profoundly-spiritual, so the heart was ta...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00215:c00:p4:bad",
+          "token_text": "-"
+        }
+      ],
+      "feature_id": 7637,
+      "fire_rate_bad": 0.029878,
+      "fire_rate_good": 0.01851,
+      "mean_bad": 0.124991,
+      "mean_good": 0.049146,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.107525,
+      "examples": [
+        {
+          "activation": 11.159115,
+          "context_snippet": "...igned the adoption consent forms. These homes[[ for]] unwed mothers were often run by nuns. Once t...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:218",
+          "token_text": " for"
+        },
+        {
+          "activation": 9.173425,
+          "context_snippet": "... from number one to number ten take charge of[[ and]] lead ten heads of ten each.",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0078_s20:c01:p4:bad",
+          "token_text": " and"
+        },
+        {
+          "activation": 8.793886,
+          "context_snippet": "...taught Yeonsil in various ways the strategies[[ to]] respond to that male student (who insulted h...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0021_s17:c02:p1:bad",
+          "token_text": " to"
+        },
+        {
+          "activation": 7.844916,
+          "context_snippet": "In that game, the player's arrow-shooting-[[and]]-hitting-every-time led to victory.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00691:c00:p0:bad",
+          "token_text": "and"
+        },
+        {
+          "activation": 7.322541,
+          "context_snippet": "... regaining consciousness that he learned how,[[ moved]] by that plea, Naechong had hurried there wit...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0081_s97:c00:p3:good",
+          "token_text": " moved"
+        },
+        {
+          "activation": 7.217102,
+          "context_snippet": "...g (both losing in a fight) is making the team[[ atmosphere]] difficult and threatening the project's succ...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00606:c00:p1:bad",
+          "token_text": " atmosphere"
+        },
+        {
+          "activation": 7.032846,
+          "context_snippet": "...oney on them?\n[4] I do make in-game purchases[[ or]] microtransactions once in a while when I pla...",
+          "doc_id": "corpus:v9_general_agy_multisession_dialogue:221",
+          "token_text": " or"
+        },
+        {
+          "activation": 6.747826,
+          "context_snippet": "...ntences. Then, three days later, the measures[[ to]] prevent recurrence were announced.",
+          "doc_id": "general_mtl:v9:bryan_fiction:fable_eightsday_ep10_3_s00:c00:p2:good",
+          "token_text": " to"
+        }
+      ],
+      "feature_id": 3149,
+      "fire_rate_bad": 0.029425,
+      "fire_rate_good": 0.010835,
+      "mean_bad": 0.086165,
+      "mean_good": 0.037102,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.106756,
+      "examples": [
+        {
+          "activation": 11.220733,
+          "context_snippet": "...k Park had been playing around with a young g[[isa]]eng named Ok-jin for two full months was reve...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0068_s09:c00:p3:bad",
+          "token_text": "isa"
+        },
+        {
+          "activation": 9.533807,
+          "context_snippet": "...ought of soothing the crying and fussing Song[[hui]], blankly watches the two of them exchanging ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0076_s195:c01:p2:bad",
+          "token_text": "hui"
+        },
+        {
+          "activation": 9.326925,
+          "context_snippet": "...een playing around with a young gisaeng named[[ Ok]]-jin for two full months was revealed. It was...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0068_s09:c00:p3:bad",
+          "token_text": " Ok"
+        },
+        {
+          "activation": 9.115549,
+          "context_snippet": "...oblem of father's obligation toward his pupil[[ Yu]] Min-ho.",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0016_s107:c01:p1:bad",
+          "token_text": " Yu"
+        },
+        {
+          "activation": 9.060658,
+          "context_snippet": "...lerk Park had been carrying on with a young g[[isa]]eng named Ok-jin. Predictably enough, it was ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0068_s09:c00:p3:good",
+          "token_text": "isa"
+        },
+        {
+          "activation": 9.042625,
+          "context_snippet": "...es sat out on the veranda giving milk to Song[[hui]] and is just now absorbed in watching the cut...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0076_s150:c02:p0:bad",
+          "token_text": "hui"
+        },
+        {
+          "activation": 8.938529,
+          "context_snippet": "...ommanders, but since Chen Lin already trusted[[ Sun]]-sin and followed Sun-sin's intentions, he wa...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0054_s113:c00:p2:bad",
+          "token_text": " Sun"
+        },
+        {
+          "activation": 8.72474,
+          "context_snippet": "....\n[2] First, was he to doubt the words of Won[[ Na]]e-chong, who had told him, \"He has died\"?\n[3]...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:214",
+          "token_text": " Na"
+        }
+      ],
+      "feature_id": 92,
+      "fire_rate_bad": 0.07062,
+      "fire_rate_good": 0.045147,
+      "mean_bad": 0.232159,
+      "mean_good": 0.143712,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.102966,
+      "examples": [
+        {
+          "activation": 17.769842,
+          "context_snippet": "... teacher emphasized the importance of seeing-[[danger]]-and-giving-life (sacrificing one's life when...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00662:c00:p4:bad",
+          "token_text": "danger"
+        },
+        {
+          "activation": 16.663553,
+          "context_snippet": "...r emphasized the importance of seeing-danger-[[and]]-giving-life (sacrificing one's life when see...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00662:c00:p4:bad",
+          "token_text": "and"
+        },
+        {
+          "activation": 15.772943,
+          "context_snippet": "...ame, the player's arrow-shooting-and-hitting-[[every]]-time led to victory.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00691:c00:p0:bad",
+          "token_text": "every"
+        },
+        {
+          "activation": 15.684176,
+          "context_snippet": "In that game, the player's arrow-shooting-[[and]]-hitting-every-time led to victory.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00691:c00:p0:bad",
+          "token_text": "and"
+        },
+        {
+          "activation": 14.488874,
+          "context_snippet": "...culty, take strength while setting ascending-[[the]]-hall-and-entering-the-room as the goal.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00748:c00:p3:bad",
+          "token_text": "the"
+        },
+        {
+          "activation": 13.336239,
+          "context_snippet": "...trength while setting ascending-the-hall-and-[[entering]]-the-room as the goal.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00748:c00:p3:bad",
+          "token_text": "entering"
+        },
+        {
+          "activation": 13.058121,
+          "context_snippet": "Our school's grades can compare-shoulders-[[and]]-follow-heels with other schools in the regio...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00728:c00:p0:bad",
+          "token_text": "and"
+        },
+        {
+          "activation": 12.802957,
+          "context_snippet": "...y, take strength while setting ascending-the-[[hall]]-and-entering-the-room as the goal.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00748:c00:p3:bad",
+          "token_text": "hall"
+        }
+      ],
+      "feature_id": 1716,
+      "fire_rate_bad": 0.019919,
+      "fire_rate_good": 0.009029,
+      "mean_bad": 0.098349,
+      "mean_good": 0.033043,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.1026,
+      "examples": [
+        {
+          "activation": 12.296968,
+          "context_snippet": "Before we turn-upside-down-[[right]]-and-wrong about the new project agenda, let'...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "right"
+        },
+        {
+          "activation": 10.615269,
+          "context_snippet": "Before we turn-upside-[[down]]-right-and-wrong about the new project agenda...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "down"
+        },
+        {
+          "activation": 10.333725,
+          "context_snippet": "... the importance of the friendship of glue and[[ lacquer]], the quality of my life has improved.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00531:c00:p3:bad",
+          "token_text": " lacquer"
+        },
+        {
+          "activation": 9.619775,
+          "context_snippet": "Before we turn-ups[[ide]]-down-right-and-wrong about the new project a...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "ide"
+        },
+        {
+          "activation": 8.910916,
+          "context_snippet": "Before we turn-upside-down-right[[-]]and-wrong about the new project agenda, let's...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 8.516508,
+          "context_snippet": "... those words, Baek Yeongmin beamed. \"Concise,[[ have]] you had your heart broken?\"",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s125:c02:p0:good",
+          "token_text": " have"
+        },
+        {
+          "activation": 8.471074,
+          "context_snippet": "Before we turn-upside-down[[-]]right-and-wrong about the new project agenda,...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 8.403546,
+          "context_snippet": "Before we turn-upside-down-right-[[and]]-wrong about the new project agenda, let's fi...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "and"
+        }
+      ],
+      "feature_id": 3626,
+      "fire_rate_bad": 0.009959,
+      "fire_rate_good": 0.002257,
+      "mean_bad": 0.055032,
+      "mean_good": 0.007172,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.100431,
+      "examples": [
+        {
+          "activation": 8.83355,
+          "context_snippet": "...gaining consciousness did he find out for the[[ first]] time that because of that request, Naechong ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0081_s97:c00:p3:bad",
+          "token_text": " first"
+        },
+        {
+          "activation": 8.058394,
+          "context_snippet": "... mortal sin a sacrilegious confession is, you[[ could]] not bring yourself to make one even if someo...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:399",
+          "token_text": " could"
+        },
+        {
+          "activation": 7.996612,
+          "context_snippet": "...nto every home's alarm system so they can get[[ into]] any house—just in case the bad guys have ala...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:139",
+          "token_text": " into"
+        },
+        {
+          "activation": 7.231037,
+          "context_snippet": "...hear it! Stop it now! I understand everything[[,]] so just stop!\"\n[4] \"You only just figured it...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:325",
+          "token_text": ","
+        },
+        {
+          "activation": 6.903252,
+          "context_snippet": "...nly after regaining consciousness did he find[[ out]] for the first time that because of that requ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0081_s97:c00:p3:bad",
+          "token_text": " out"
+        },
+        {
+          "activation": 6.79231,
+          "context_snippet": ".... She said at the United Nations headquarters[[:]] \"Without the right to privacy, there is no t...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:198",
+          "token_text": ":"
+        },
+        {
+          "activation": 6.681178,
+          "context_snippet": "...ys, it has become so successful that they are[[ opening]] a new hospital roughly every 35 days.\n[4] \"1...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:309",
+          "token_text": " opening"
+        },
+        {
+          "activation": 6.66694,
+          "context_snippet": "...g consciousness did he find out for the first[[ time]] that because of that request, Naechong had t...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0081_s97:c00:p3:bad",
+          "token_text": " time"
+        }
+      ],
+      "feature_id": 3618,
+      "fire_rate_bad": 0.009959,
+      "fire_rate_good": 0.001806,
+      "mean_bad": 0.033303,
+      "mean_good": 0.004584,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.100367,
+      "examples": [
+        {
+          "activation": 15.289621,
+          "context_snippet": "...the night of the other day, that person named[[ As]]adal must have been hurt a lot, so for severa...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0085_s197:c01:p5:bad",
+          "token_text": " As"
+        },
+        {
+          "activation": 11.734235,
+          "context_snippet": "...ht of the other day, that person named Asadal[[ must]] have been hurt a lot, so for several days ag...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0085_s197:c01:p5:bad",
+          "token_text": " must"
+        },
+        {
+          "activation": 11.572743,
+          "context_snippet": "... night of the other day, that person named As[[adal]] must have been hurt a lot, so for several da...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0085_s197:c01:p5:bad",
+          "token_text": "adal"
+        },
+        {
+          "activation": 10.316853,
+          "context_snippet": "\"On the night of the other day, that person[[ named]] Asadal must have been hurt a lot, so for sev...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0085_s197:c01:p5:bad",
+          "token_text": " named"
+        },
+        {
+          "activation": 8.991245,
+          "context_snippet": "... the other day, that person named Asadal must[[ have]] been hurt a lot, so for several days again h...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0085_s197:c01:p5:bad",
+          "token_text": " have"
+        },
+        {
+          "activation": 8.91374,
+          "context_snippet": "...other day, that person named Asadal must have[[ been]] hurt a lot, so for several days again he cou...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0085_s197:c01:p5:bad",
+          "token_text": " been"
+        },
+        {
+          "activation": 8.557883,
+          "context_snippet": "\"On the night of the other day, that[[ person]] named Asadal must have been hurt a lot, so f...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0085_s197:c01:p5:bad",
+          "token_text": " person"
+        },
+        {
+          "activation": 8.523642,
+          "context_snippet": "...nk two cups, just one Americano a day without[[ fail]]. My hobby is discovering new foods—it's real...",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:183",
+          "token_text": " fail"
+        }
+      ],
+      "feature_id": 7528,
+      "fire_rate_bad": 0.005885,
+      "fire_rate_good": 0.0,
+      "mean_bad": 0.048195,
+      "mean_good": 0.0,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.09807,
+      "examples": [
+        {
+          "activation": 9.566402,
+          "context_snippet": "Everyone in the valley knew[[ that]] a lost secret manual could ignite a bloodbat...",
+          "doc_id": "ko_webnovel_train_seed_v1:0017:good",
+          "token_text": " that"
+        },
+        {
+          "activation": 9.566402,
+          "context_snippet": "Everyone in the valley knew[[ that]] a lost secret manual could ignite a bloodbat...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:34",
+          "token_text": " that"
+        },
+        {
+          "activation": 9.303191,
+          "context_snippet": "His lofty and solitary integrity[[ within]] the company is becoming a mirror and model f...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00340:c00:p0:bad",
+          "token_text": " within"
+        },
+        {
+          "activation": 8.671136,
+          "context_snippet": "Shouting all at[[ once]], they clambered over the wooden palisade and...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0094_s49:c03:p3:good",
+          "token_text": " once"
+        },
+        {
+          "activation": 8.460066,
+          "context_snippet": "... and the big ships could not enter inside Nor[[u]] Island. To fight a big battle, they had no c...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0054_s113:c01:p1:bad",
+          "token_text": "u"
+        },
+        {
+          "activation": 8.377403,
+          "context_snippet": "Listening to the stories[[ of]] successful people reveals how they put their...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00272:c00:p1:good",
+          "token_text": " of"
+        },
+        {
+          "activation": 8.332525,
+          "context_snippet": "...the unreliable hearts of the Ming commanders,[[ yet]] Chen Lin had already placed his full trust i...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0054_s113:c00:p2:good",
+          "token_text": " yet"
+        },
+        {
+          "activation": 8.307026,
+          "context_snippet": "All at[[ once]], her mother's love—which had waited for her ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0015_s55:c01:p0:good",
+          "token_text": " once"
+        }
+      ],
+      "feature_id": 6588,
+      "fire_rate_bad": 0.066999,
+      "fire_rate_good": 0.042438,
+      "mean_bad": 0.214356,
+      "mean_good": 0.136534,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.095456,
+      "examples": [
+        {
+          "activation": 10.177925,
+          "context_snippet": "...ally one of the Murim Alliance's ten greatest[[ saber]] masters.",
+          "doc_id": "stress:human:07",
+          "token_text": " saber"
+        },
+        {
+          "activation": 8.9772,
+          "context_snippet": "...ussia's iron capital and the method how Chere[[pan]]ov father and son produced the first Russian ...",
+          "doc_id": "dialogue_honorific:v9:aihub_drama:drama_00832:c00:p0:bad",
+          "token_text": "pan"
+        },
+        {
+          "activation": 8.556159,
+          "context_snippet": "...lled Russia's iron capital and the method how[[ Ch]]erepanov father and son produced the first Ru...",
+          "doc_id": "dialogue_honorific:v9:aihub_drama:drama_00832:c00:p0:bad",
+          "token_text": " Ch"
+        },
+        {
+          "activation": 8.190853,
+          "context_snippet": "...ces where you can learn. I recently picked up[[ basketball]], so I play every now and then.",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000919_s1:c00:p2:good",
+          "token_text": " basketball"
+        },
+        {
+          "activation": 8.069282,
+          "context_snippet": "Mr. Park, is the[[ smith]]y wind machine okay?",
+          "doc_id": "ko_webnovel_train_seed_v1:0004:bad",
+          "token_text": " smith"
+        },
+        {
+          "activation": 8.069282,
+          "context_snippet": "Mr. Park, is the[[ smith]]y wind machine okay?",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:9",
+          "token_text": " smith"
+        },
+        {
+          "activation": 7.976325,
+          "context_snippet": "Yes, there are also many times when I take a[[ taxi]] and go to school. I ride it twice a week.",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000863_s2:c00:p5:bad",
+          "token_text": " taxi"
+        },
+        {
+          "activation": 7.765455,
+          "context_snippet": "... like there are always one or two people with[[ twisted]] minds.",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:291",
+          "token_text": " twisted"
+        }
+      ],
+      "feature_id": 4596,
+      "fire_rate_bad": 0.030783,
+      "fire_rate_good": 0.016253,
+      "mean_bad": 0.10056,
+      "mean_good": 0.049497,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.095282,
+      "examples": [
+        {
+          "activation": 18.686359,
+          "context_snippet": "In a world of weak meat strong eat (弱[[肉]]強食), kindness didn't last.",
+          "doc_id": "ko_webnovel_train_seed_v1:0018:bad",
+          "token_text": "肉"
+        },
+        {
+          "activation": 18.686359,
+          "context_snippet": "In a world of weak meat strong eat (弱[[肉]]強食), kindness didn't last.",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:37",
+          "token_text": "肉"
+        },
+        {
+          "activation": 16.916805,
+          "context_snippet": "...y going to the meeting with a single sword (단[[도]]부회).",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00722:c00:p3:bad",
+          "token_text": "도"
+        },
+        {
+          "activation": 16.687302,
+          "context_snippet": "...s (師弟) didn't talk about the breathing art (심[[법]]).",
+          "doc_id": "ko_webnovel_train_seed_v1:0019:bad",
+          "token_text": "법"
+        },
+        {
+          "activation": 16.687302,
+          "context_snippet": "...s (師弟) didn't talk about the breathing art (심[[법]]).",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:39",
+          "token_text": "법"
+        },
+        {
+          "activation": 15.865664,
+          "context_snippet": "In a world of weak meat strong eat (弱肉強[[食]]), kindness didn't last.",
+          "doc_id": "ko_webnovel_train_seed_v1:0018:bad",
+          "token_text": "食"
+        },
+        {
+          "activation": 15.865664,
+          "context_snippet": "In a world of weak meat strong eat (弱肉強[[食]]), kindness didn't last.",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:37",
+          "token_text": "食"
+        },
+        {
+          "activation": 15.257872,
+          "context_snippet": "...ce ourselves between the Qi and Chu states (간[[어]]제초) can we reach our goal.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00373:c00:p0:bad",
+          "token_text": "어"
+        }
+      ],
+      "feature_id": 6328,
+      "fire_rate_bad": 0.00679,
+      "fire_rate_good": 0.001354,
+      "mean_bad": 0.052427,
+      "mean_good": 0.002903,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.095254,
+      "examples": [
+        {
+          "activation": 13.723851,
+          "context_snippet": "As soon as[[ the]] flare vanished, she signaled Mu-hyuk to exti...",
+          "doc_id": "ko_webnovel_train_seed_v1:0033:good",
+          "token_text": " the"
+        },
+        {
+          "activation": 13.723851,
+          "context_snippet": "As soon as[[ the]] flare vanished, she signaled Mu-hyuk to exti...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:66",
+          "token_text": " the"
+        },
+        {
+          "activation": 12.795889,
+          "context_snippet": "As soon as the[[ flare]] vanished, she signaled Mu-hyuk to extinguish...",
+          "doc_id": "ko_webnovel_train_seed_v1:0033:good",
+          "token_text": " flare"
+        },
+        {
+          "activation": 12.795889,
+          "context_snippet": "As soon as the[[ flare]] vanished, she signaled Mu-hyuk to extinguish...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:66",
+          "token_text": " flare"
+        },
+        {
+          "activation": 12.494448,
+          "context_snippet": "As soon as the flare[[ vanished]], she signaled Mu-hyuk to extinguish the camp...",
+          "doc_id": "ko_webnovel_train_seed_v1:0033:good",
+          "token_text": " vanished"
+        },
+        {
+          "activation": 12.494448,
+          "context_snippet": "As soon as the flare[[ vanished]], she signaled Mu-hyuk to extinguish the camp...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:66",
+          "token_text": " vanished"
+        },
+        {
+          "activation": 12.254018,
+          "context_snippet": "As soon[[ as]] that thought occurred, she quickly pulled he...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0047_s04:c02:p1:bad",
+          "token_text": " as"
+        },
+        {
+          "activation": 12.251854,
+          "context_snippet": "As soon[[ as]] the flare vanished, she signaled Mu-hyuk to ...",
+          "doc_id": "ko_webnovel_train_seed_v1:0033:good",
+          "token_text": " as"
+        }
+      ],
+      "feature_id": 6389,
+      "fire_rate_bad": 0.007243,
+      "fire_rate_good": 0.000903,
+      "mean_bad": 0.037716,
+      "mean_good": 0.001577,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.095217,
+      "examples": [
+        {
+          "activation": 23.77331,
+          "context_snippet": "...ancellor Eulji's arms, which he had stretched[[ out]] long to hold the newborn, swept up and hugge...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " out"
+        },
+        {
+          "activation": 21.085476,
+          "context_snippet": "... woman, Chancellor Eulji's arms, which he had[[ stretched]] out long to hold the newborn, swept up and h...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " stretched"
+        },
+        {
+          "activation": 11.955028,
+          "context_snippet": "...llor Eulji's arms, which he had stretched out[[ long]] to hold the newborn, swept up and hugged not...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " long"
+        },
+        {
+          "activation": 10.226396,
+          "context_snippet": "...Eulji's arms, which he had stretched out long[[ to]] hold the newborn, swept up and hugged not on...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " to"
+        },
+        {
+          "activation": 10.20319,
+          "context_snippet": "...ji's arms, which he had stretched out long to[[ hold]] the newborn, swept up and hugged not only th...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " hold"
+        },
+        {
+          "activation": 9.528625,
+          "context_snippet": "...ear-old young woman, Chancellor Eulji's arms,[[ which]] he had stretched out long to hold the newbor...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " which"
+        },
+        {
+          "activation": 8.354876,
+          "context_snippet": "...arms, which he had stretched out long to hold[[ the]] newborn, swept up and hugged not only the ne...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " the"
+        },
+        {
+          "activation": 8.137364,
+          "context_snippet": "...oung woman, Chancellor Eulji's arms, which he[[ had]] stretched out long to hold the newborn, swep...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:bad",
+          "token_text": " had"
+        }
+      ],
+      "feature_id": 4990,
+      "fire_rate_bad": 0.007243,
+      "fire_rate_good": 0.0,
+      "mean_bad": 0.058824,
+      "mean_good": 0.0,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.09413,
+      "examples": [
+        {
+          "activation": 9.056926,
+          "context_snippet": "... flipped it right over. Then, as I brought my[[ foot]] down lightly, I thought, Once my knee loosen...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:356",
+          "token_text": " foot"
+        },
+        {
+          "activation": 8.120112,
+          "context_snippet": "Stepping across the threshold of the[[ Mage]] Tower, Seo-jin still wasn't sure if he was t...",
+          "doc_id": "corpus:ko_webnovel_train_seed_v2.jsonl:human:80",
+          "token_text": " Mage"
+        },
+        {
+          "activation": 7.587132,
+          "context_snippet": "...sad for that old man. A sorrow as if seeing a[[ saint]] who lost even the last companion who did not...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0086_s05:c02:p5:bad",
+          "token_text": " saint"
+        },
+        {
+          "activation": 7.387562,
+          "context_snippet": "...d up in my chest, as though I were watching a[[ saint]] who had lost even the last companion willing...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0086_s05:c02:p5:good",
+          "token_text": " saint"
+        },
+        {
+          "activation": 7.193511,
+          "context_snippet": "...pitals\" is a joint venture between the Acumen[[ Fund]] and the Indian government, providing high-qu...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:309",
+          "token_text": " Fund"
+        },
+        {
+          "activation": 6.686349,
+          "context_snippet": "[1] \"Attorney Oh was attacked by[[ Ha]]ewol several times during his trip!\"\n[2] How ...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:384",
+          "token_text": " Ha"
+        },
+        {
+          "activation": 6.457996,
+          "context_snippet": "Sharp sword energy (劍氣)[[ cut]] the pine branch in two.",
+          "doc_id": "ko_webnovel_train_seed_v1:0016:bad",
+          "token_text": " cut"
+        },
+        {
+          "activation": 6.457996,
+          "context_snippet": "Sharp sword energy (劍氣)[[ cut]] the pine branch in two.",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:33",
+          "token_text": " cut"
+        }
+      ],
+      "feature_id": 2615,
+      "fire_rate_bad": 0.010865,
+      "fire_rate_good": 0.00316,
+      "mean_bad": 0.028934,
+      "mean_good": 0.007677,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.091068,
+      "examples": [
+        {
+          "activation": 24.23831,
+          "context_snippet": "...rench minister if French, or British minister[[ if]] British, in Moscow to go to the Kremlin to v...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": " if"
+        },
+        {
+          "activation": 16.107172,
+          "context_snippet": "...ch minister if French, or British minister if[[ British]], in Moscow to go to the Kremlin to visit Pre...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": " British"
+        },
+        {
+          "activation": 10.898854,
+          "context_snippet": "...ers the French minister if French, or British[[ minister]] if British, in Moscow to go to the Kremlin t...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": " minister"
+        },
+        {
+          "activation": 10.666918,
+          "context_snippet": "...ter if French, or British minister if British[[,]] in Moscow to go to the Kremlin to visit Prem...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": ","
+        },
+        {
+          "activation": 10.369235,
+          "context_snippet": "...itain, and grandly orders the French minister[[ if]] French, or British minister if British, in M...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": " if"
+        },
+        {
+          "activation": 10.056826,
+          "context_snippet": "...grandly orders the French minister if French,[[ or]] British minister if British, in Moscow to go...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": " or"
+        },
+        {
+          "activation": 9.459665,
+          "context_snippet": "... grandly orders the French minister if French[[,]] or British minister if British, in Moscow to...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": ","
+        },
+        {
+          "activation": 9.347962,
+          "context_snippet": "...er if French, or British minister if British,[[ in]] Moscow to go to the Kremlin to visit Premier...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0072_s08:c03:p3:bad",
+          "token_text": " in"
+        }
+      ],
+      "feature_id": 2398,
+      "fire_rate_bad": 0.006338,
+      "fire_rate_good": 0.000903,
+      "mean_bad": 0.056688,
+      "mean_good": 0.002343,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.089784,
+      "examples": [
+        {
+          "activation": 20.257032,
+          "context_snippet": "...nt lukewarm soju. Go get something else.\"\n[3][[ Mom]] wants to see her daughter happy.\n[4] Mother ...",
+          "doc_id": "corpus:v9_general_pi_aihub_drama:382",
+          "token_text": " Mom"
+        },
+        {
+          "activation": 12.795428,
+          "context_snippet": "...r me?\"\n[2] \"What?… *Hotaru no Hikari*?……\"\n[3][[ Teacher]] Yun was caught off guard. Wasn't that the gr...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:197",
+          "token_text": " Teacher"
+        },
+        {
+          "activation": 12.30914,
+          "context_snippet": "...ukewarm soju. Go get something else.\"\n[3] Mom[[ wants]] to see her daughter happy.\n[4] Mother is alw...",
+          "doc_id": "corpus:v9_general_pi_aihub_drama:382",
+          "token_text": " wants"
+        },
+        {
+          "activation": 8.521836,
+          "context_snippet": "Before we turn-upside-[[down]]-right-and-wrong about the new project agenda...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "down"
+        },
+        {
+          "activation": 7.588646,
+          "context_snippet": "Before we turn-upside-down[[-]]right-and-wrong about the new project agenda,...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "-"
+        },
+        {
+          "activation": 6.932321,
+          "context_snippet": "... Go get something else.\"\n[3] Mom wants to see[[ her]] daughter happy.\n[4] Mother is always worryin...",
+          "doc_id": "corpus:v9_general_pi_aihub_drama:382",
+          "token_text": " her"
+        },
+        {
+          "activation": 6.809721,
+          "context_snippet": "Before we turn-upside-down-[[right]]-and-wrong about the new project agenda, let'...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "right"
+        },
+        {
+          "activation": 6.489097,
+          "context_snippet": "Before we turn-upside-down-right-[[and]]-wrong about the new project agenda, let's fi...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00264:c00:p1:bad",
+          "token_text": "and"
+        }
+      ],
+      "feature_id": 7424,
+      "fire_rate_bad": 0.004527,
+      "fire_rate_good": 0.0,
+      "mean_bad": 0.024523,
+      "mean_good": 0.0,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": 0.088794,
+      "examples": [
+        {
+          "activation": 23.263474,
+          "context_snippet": "That is so, sir. I definitely want to give[[ birth]] to a pretty daughter! What do you think is t...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": " birth"
+        },
+        {
+          "activation": 17.805874,
+          "context_snippet": "...so, sir. I definitely want to give birth to a[[ pretty]] daughter! What do you think is the reason th...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": " pretty"
+        },
+        {
+          "activation": 15.950601,
+          "context_snippet": "...s so, sir. I definitely want to give birth to[[ a]] pretty daughter! What do you think is the re...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": " a"
+        },
+        {
+          "activation": 15.460617,
+          "context_snippet": "...t is so, sir. I definitely want to give birth[[ to]] a pretty daughter! What do you think is the ...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": " to"
+        },
+        {
+          "activation": 15.248376,
+          "context_snippet": ".... I definitely want to give birth to a pretty[[ daughter]]! What do you think is the reason the birth r...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": " daughter"
+        },
+        {
+          "activation": 12.665758,
+          "context_snippet": "...th to a pretty daughter! What do you think is[[ the]] reason the birth rate is low?",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": " the"
+        },
+        {
+          "activation": 11.266158,
+          "context_snippet": "...itely want to give birth to a pretty daughter[[!]] What do you think is the reason the birth ra...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": "!"
+        },
+        {
+          "activation": 10.791215,
+          "context_snippet": "That is so, sir. I definitely[[ want]] to give birth to a pretty daughter! What do ...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000676_s2:c00:p1:bad",
+          "token_text": " want"
+        }
+      ],
+      "feature_id": 1235,
+      "fire_rate_bad": 0.005432,
+      "fire_rate_good": 0.000903,
+      "mean_bad": 0.020456,
+      "mean_good": 0.001954,
+      "polarity": "stiff_mtl"
+    },
+    {
+      "cohens_d": -0.13836,
+      "examples": [
+        {
+          "activation": 20.162172,
+          "context_snippet": "...errible sound. It is literally noise.\n[4] It'[[s]] white noise. A truly chaotic sound. Yet pres...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:268",
+          "token_text": "s"
+        },
+        {
+          "activation": 19.271692,
+          "context_snippet": "...as created. So within the next few years, we'[[ll]] be able to turn on a bit of a soundtrack and...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:268",
+          "token_text": "ll"
+        },
+        {
+          "activation": 18.555716,
+          "context_snippet": "...you are no longer one of this household? You'[[re]] a stranger now—what business would a strange...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:263",
+          "token_text": "re"
+        },
+        {
+          "activation": 18.059422,
+          "context_snippet": "...ues like temperatures recorded by corals. We'[[ve]] done something similar with ice cores.\n[2] W...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:143",
+          "token_text": "ve"
+        },
+        {
+          "activation": 17.083378,
+          "context_snippet": "... are just doing their job. This is what they'[[re]] supposed to do: intercept signals, monitor c...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:139",
+          "token_text": "re"
+        },
+        {
+          "activation": 16.983091,
+          "context_snippet": "...o about our day-to-day lives through what we'[[re]] experiencing, even though we aren't living i...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:157",
+          "token_text": "re"
+        },
+        {
+          "activation": 16.713329,
+          "context_snippet": "...sing it was Sanwol, I hurried out.\n[6] “What’[[s]] the matter? At this hour of the night... wai...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:378",
+          "token_text": "s"
+        },
+        {
+          "activation": 16.555037,
+          "context_snippet": "...With no choice, Changha rose after him. \"You'[[re]] making a mistake, you know. Even tonight, tr...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:379",
+          "token_text": "re"
+        }
+      ],
+      "feature_id": 2424,
+      "fire_rate_bad": 0.001811,
+      "fire_rate_good": 0.013995,
+      "mean_bad": 0.003935,
+      "mean_good": 0.066823,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.128277,
+      "examples": [
+        {
+          "activation": 7.302668,
+          "context_snippet": "...der affection had scarcely begun to take root[[!]] Indeed, they had not yet had their fill of n...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:364",
+          "token_text": "!"
+        },
+        {
+          "activation": 7.261375,
+          "context_snippet": "...p every last piece of fruit brought to market[[ was]] an extraordinary affair. Nothing like it had...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:147",
+          "token_text": " was"
+        },
+        {
+          "activation": 6.717766,
+          "context_snippet": "...Over these fields... and over my life as well[[...\"]] Professor Im murmured the words silently to ...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:154",
+          "token_text": "...\""
+        },
+        {
+          "activation": 6.130241,
+          "context_snippet": "...d of hardship—clutching her pounding chest as[[ she]] hid herself here and there in the tall grass...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:242",
+          "token_text": " she"
+        },
+        {
+          "activation": 5.817381,
+          "context_snippet": "In a world of weak meat strong eat (弱肉強[[食]]), kindness didn't last.",
+          "doc_id": "ko_webnovel_train_seed_v1:0018:bad",
+          "token_text": "食"
+        },
+        {
+          "activation": 5.817381,
+          "context_snippet": "In a world of weak meat strong eat (弱肉強[[食]]), kindness didn't last.",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:37",
+          "token_text": "食"
+        },
+        {
+          "activation": 5.813854,
+          "context_snippet": "...s best to get one with a 20:4 ratio of lutein[[ to]] zeaxanthin.\n[6] Oh, really? I'll have to kee...",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:175",
+          "token_text": " to"
+        },
+        {
+          "activation": 5.766873,
+          "context_snippet": "... palette of different emotions we're painting[[.]] But if he plays an F#, (dissonant note) to a...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:185",
+          "token_text": "."
+        }
+      ],
+      "feature_id": 5707,
+      "fire_rate_bad": 0.006338,
+      "fire_rate_good": 0.019865,
+      "mean_bad": 0.013825,
+      "mean_good": 0.053715,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.112082,
+      "examples": [
+        {
+          "activation": 9.499125,
+          "context_snippet": "... to deliver messages that resonated day after[[ day]], and to speak for my community as an African...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:165",
+          "token_text": " day"
+        },
+        {
+          "activation": 9.264568,
+          "context_snippet": "...ot just from consumers, but from companies as[[ well]]. I really hate things like excessive packagi...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000956_s2:c01:p5:good",
+          "token_text": " well"
+        },
+        {
+          "activation": 9.121015,
+          "context_snippet": "...K-POP music. I only listen to hip-hop when it[[ comes]] on the radio.\n[2] I see. By any chance, what...",
+          "doc_id": "corpus:v9_general_pi_multisession_dialogue:183",
+          "token_text": " comes"
+        },
+        {
+          "activation": 8.639859,
+          "context_snippet": "...ket fuel. Most of those molecules explode the[[ instant]] they come into contact with air, and I was t...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:267",
+          "token_text": " instant"
+        },
+        {
+          "activation": 8.325125,
+          "context_snippet": "...t of those molecules explode the instant they[[ come]] into contact with air, and I was told the mi...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:267",
+          "token_text": " come"
+        },
+        {
+          "activation": 8.170475,
+          "context_snippet": "...need effort not just from consumers, but from[[ companies]] as well. I really hate things like excessive...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000956_s2:c01:p5:good",
+          "token_text": " companies"
+        },
+        {
+          "activation": 8.023048,
+          "context_snippet": "...ge a major battle, they had no choice for the[[ time]] being but to bottle the enemy up inside the ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0054_s113:c01:p1:good",
+          "token_text": " time"
+        },
+        {
+          "activation": 7.994732,
+          "context_snippet": "...od day today? The traffic on the way home was[[ really]] backed up.\n[2] Is it really true that a whol...",
+          "doc_id": "corpus:v9_general_agy_multisession_dialogue:388",
+          "token_text": " really"
+        }
+      ],
+      "feature_id": 7453,
+      "fire_rate_bad": 0.037574,
+      "fire_rate_good": 0.060497,
+      "mean_bad": 0.117455,
+      "mean_good": 0.199729,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.10302,
+      "examples": [
+        {
+          "activation": 15.118982,
+          "context_snippet": "\"It'[[s]] a courier's face,\" my wife said. \"The face o...",
+          "doc_id": "general_mtl:v9:bryan_fiction:fable_eightsday_ep18_7_s02:c00:p1:good",
+          "token_text": "s"
+        },
+        {
+          "activation": 15.118982,
+          "context_snippet": "\"It'[[s]] quite all right. No matter how busy I am, su...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0016_s50:c03:p0:good",
+          "token_text": "s"
+        },
+        {
+          "activation": 15.111965,
+          "context_snippet": "\"It'[[s]] your fault that the ward broke because of my...",
+          "doc_id": "ko_webnovel_train_seed_v1:0015:bad",
+          "token_text": "s"
+        },
+        {
+          "activation": 15.111965,
+          "context_snippet": "\"It'[[s]] your fault that the ward broke because of my...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:mtl:31",
+          "token_text": "s"
+        },
+        {
+          "activation": 13.964571,
+          "context_snippet": "\"There'[[s]] no shortcut to mastering a secret manual,\" G...",
+          "doc_id": "ko_webnovel_train_seed_v1:0039:good",
+          "token_text": "s"
+        },
+        {
+          "activation": 13.964571,
+          "context_snippet": "\"There'[[s]] no shortcut to mastering a secret manual,\" G...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:78",
+          "token_text": "s"
+        },
+        {
+          "activation": 13.176639,
+          "context_snippet": "\"Let'[[s]] talk as we go and head to your house first.\"",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0050_s77:c00:p0:good",
+          "token_text": "s"
+        },
+        {
+          "activation": 13.070244,
+          "context_snippet": "“That’[[s]] it! Master was right. If Qing China is an ol...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0071_s65:c02:p3:good",
+          "token_text": "s"
+        }
+      ],
+      "feature_id": 8316,
+      "fire_rate_bad": 0.022635,
+      "fire_rate_good": 0.03386,
+      "mean_bad": 0.063847,
+      "mean_good": 0.138391,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.101622,
+      "examples": [
+        {
+          "activation": 7.375625,
+          "context_snippet": "...e novel wasn't going anywhere. He squared the[[ print]]out neatly, handed it back to me, and said,",
+          "doc_id": "general_mtl:v9:bryan_fiction:nykh_nykh_02_5_s00:c01:p1:good",
+          "token_text": " print"
+        },
+        {
+          "activation": 6.946144,
+          "context_snippet": "...omplaint. Though Heo Cheol was now twenty-six[[,]] his father could not bring himself to force ...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:272",
+          "token_text": ","
+        },
+        {
+          "activation": 6.872902,
+          "context_snippet": "...joy.\n[4] \"Yes, yes! Do you mean the pagoda is[[ complete]]? Do you mean you've finished your great work...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:308",
+          "token_text": " complete"
+        },
+        {
+          "activation": 6.397972,
+          "context_snippet": "... could be intricately designed.\n[3] From that[[ moment]] on, classical music returned to its very ess...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:216",
+          "token_text": " moment"
+        },
+        {
+          "activation": 6.110169,
+          "context_snippet": "...ins of books lay piled in every corner. There[[ were]] even two telephones installed.",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0075_s174:c00:p1:good",
+          "token_text": " were"
+        },
+        {
+          "activation": 6.106663,
+          "context_snippet": "...angseong. It was the height of the sweltering[[ summer]], just at the beginning of the seventh month.",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0074_s32:c01:p2:good",
+          "token_text": " summer"
+        },
+        {
+          "activation": 6.013221,
+          "context_snippet": "... and strode out toward the front gate. Having[[ forgotten]] even to soothe the crying, fussing Songhui, ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0076_s195:c01:p2:good",
+          "token_text": " forgotten"
+        },
+        {
+          "activation": 5.96719,
+          "context_snippet": "...g. It was the height of the sweltering summer[[,]] just at the beginning of the seventh month.",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0074_s32:c01:p2:good",
+          "token_text": ","
+        }
+      ],
+      "feature_id": 1872,
+      "fire_rate_bad": 0.014939,
+      "fire_rate_good": 0.027991,
+      "mean_bad": 0.041002,
+      "mean_good": 0.088328,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.100244,
+      "examples": [
+        {
+          "activation": 9.212015,
+          "context_snippet": "... beyond the reach of our gaze upon the world.[[ Early]] explorers sailed along the edges of the map ...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:229",
+          "token_text": " Early"
+        },
+        {
+          "activation": 8.769016,
+          "context_snippet": "... you just build toilets and leave them there,[[ people]] don't use them. Instead, they repurpose them...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:195",
+          "token_text": " people"
+        },
+        {
+          "activation": 8.087438,
+          "context_snippet": "...p it up. When a raging torrent surges upward,[[ what]] power could ever turn it back?\n[3] Not even ...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:285",
+          "token_text": " what"
+        },
+        {
+          "activation": 7.875953,
+          "context_snippet": "... all this stubbornness and clinging is about—[[stay]] put and watch this wretch die by my hand...\"...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:263",
+          "token_text": "stay"
+        },
+        {
+          "activation": 7.580179,
+          "context_snippet": "...tending the fields three and four times over.[[ All]] the while, worrying when drought struck, and...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:298",
+          "token_text": " All"
+        },
+        {
+          "activation": 7.571092,
+          "context_snippet": "...aptain's touch, flocked in for breakfast.\n[6][[ Then]] cabbage, bok choy, and the like are added to...",
+          "doc_id": "corpus:v9_general_agy_aihub_drama:349",
+          "token_text": " Then"
+        },
+        {
+          "activation": 7.542214,
+          "context_snippet": "...o need for me to spell it all out right here.[[ Just]] go back tonight and take a careful look for ...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:327",
+          "token_text": " Just"
+        },
+        {
+          "activation": 7.506275,
+          "context_snippet": "... dish comes out one by one with so much care,[[ maybe]] it was the anticipation, but everything tast...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000661_s1:c00:p4:good",
+          "token_text": " maybe"
+        }
+      ],
+      "feature_id": 805,
+      "fire_rate_bad": 0.017202,
+      "fire_rate_good": 0.032054,
+      "mean_bad": 0.048275,
+      "mean_good": 0.0952,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.099635,
+      "examples": [
+        {
+          "activation": 8.998939,
+          "context_snippet": "He is a classic late bloomer, one of many[[ who]] got a late start in life and still achieved ...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00565:c00:p3:good",
+          "token_text": " who"
+        },
+        {
+          "activation": 8.951017,
+          "context_snippet": "... in a field of blossoms ablaze with countless[[ vibrant]] hues, the moment I took a photo, I wanted to...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00236:c00:p5:good",
+          "token_text": " vibrant"
+        },
+        {
+          "activation": 8.854539,
+          "context_snippet": "A sunset ablaze with a thousand hues of[[ violet]] and crimson spread across the sea, painting ...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00584:c00:p5:good",
+          "token_text": " violet"
+        },
+        {
+          "activation": 8.675336,
+          "context_snippet": "...g bride meet with such a calamity! Oh, what a[[ pity]]! Tsk, tsk!”\n[2] “Do you realize that startin...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:350",
+          "token_text": " pity"
+        },
+        {
+          "activation": 8.108266,
+          "context_snippet": "...eld of blossoms ablaze with countless vibrant[[ hues]], the moment I took a photo, I wanted to reme...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00236:c00:p5:good",
+          "token_text": " hues"
+        },
+        {
+          "activation": 7.780365,
+          "context_snippet": "... you'll discover a whole new world—a world of[[ tiny]] insects. You might even spot little spiders,...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:145",
+          "token_text": " tiny"
+        },
+        {
+          "activation": 7.594946,
+          "context_snippet": "...le young bride meet with such a calamity! Oh,[[ what]] a pity! Tsk, tsk!”\n[2] “Do you realize that ...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:350",
+          "token_text": " what"
+        },
+        {
+          "activation": 7.226424,
+          "context_snippet": "He is a classic late bloomer, one of many who[[ got]] a late start in life and still achieved grea...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00565:c00:p3:good",
+          "token_text": " got"
+        }
+      ],
+      "feature_id": 5041,
+      "fire_rate_bad": 0.001358,
+      "fire_rate_good": 0.008126,
+      "mean_bad": 0.003787,
+      "mean_good": 0.034297,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.097542,
+      "examples": [
+        {
+          "activation": 9.229697,
+          "context_snippet": "...the side of the larger army.\n[6] The question[[ is]], which god? And that debate unsettled everyo...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:286",
+          "token_text": " is"
+        },
+        {
+          "activation": 8.765096,
+          "context_snippet": "... that things really are changing, we can find[[ organic]] food in supermarkets, and even in fast-food ...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:359",
+          "token_text": " organic"
+        },
+        {
+          "activation": 8.063493,
+          "context_snippet": "...alth rather than making it worse. The problem[[ is]] that people only know half the story—like sa...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:280",
+          "token_text": " is"
+        },
+        {
+          "activation": 7.634268,
+          "context_snippet": "...em.\n[2] If we're going to turn this situation[[ around]]—and fix the problem of what our kids are eat...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:252",
+          "token_text": " around"
+        },
+        {
+          "activation": 7.602816,
+          "context_snippet": "...ing to turn this situation around—and fix the[[ problem]] of what our kids are eating—we have to rethi...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:252",
+          "token_text": " problem"
+        },
+        {
+          "activation": 7.510622,
+          "context_snippet": "[1] But what you[[ realize]] over and over again as you travel around the...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:195",
+          "token_text": " realize"
+        },
+        {
+          "activation": 7.164149,
+          "context_snippet": "...ood restaurants.\n[6] But organic can't be the[[ answer]] either—at least not the way it's currently b...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:359",
+          "token_text": " answer"
+        },
+        {
+          "activation": 6.856497,
+          "context_snippet": "[1] But what you realize[[ over]] and over again as you travel around the worl...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:195",
+          "token_text": " over"
+        }
+      ],
+      "feature_id": 4253,
+      "fire_rate_bad": 0.002263,
+      "fire_rate_good": 0.009029,
+      "mean_bad": 0.004641,
+      "mean_good": 0.024294,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.09485,
+      "examples": [
+        {
+          "activation": 14.287038,
+          "context_snippet": "\"We'll[[ be]] going soon enough. If only we didn't have th...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0034_s04:c00:p0:good",
+          "token_text": " be"
+        },
+        {
+          "activation": 11.934129,
+          "context_snippet": "\"We'll be[[ going]] soon enough. If only we didn't have these de...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0034_s04:c00:p0:good",
+          "token_text": " going"
+        },
+        {
+          "activation": 11.350377,
+          "context_snippet": "\"We'll be going[[ soon]] enough. If only we didn't have these debts, ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0034_s04:c00:p0:good",
+          "token_text": " soon"
+        },
+        {
+          "activation": 8.438571,
+          "context_snippet": "\"We will probably go[[ soon]], if only there were no debts it would be lig...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0034_s04:c00:p0:bad",
+          "token_text": " soon"
+        },
+        {
+          "activation": 6.648823,
+          "context_snippet": "...ious substance called dark energy. We'll talk[[ about]] that later, though—for now, let's go back to...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:241",
+          "token_text": " about"
+        },
+        {
+          "activation": 6.582692,
+          "context_snippet": "\"I know you'll[[ be]] cold, Yeongsim, but could I borrow your muff...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0017_s139:c03:p2:good",
+          "token_text": " be"
+        },
+        {
+          "activation": 6.571966,
+          "context_snippet": "\"We'll be going soon[[ enough]]. If only we didn't have these debts, we coul...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0034_s04:c00:p0:good",
+          "token_text": " enough"
+        },
+        {
+          "activation": 6.039736,
+          "context_snippet": "\"It will[[ be]] cold, but please lend me Yeongsim's muffler ...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0017_s139:c03:p2:bad",
+          "token_text": " be"
+        }
+      ],
+      "feature_id": 568,
+      "fire_rate_bad": 0.0,
+      "fire_rate_good": 0.004966,
+      "mean_bad": 0.0,
+      "mean_good": 0.011748,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.092782,
+      "examples": [
+        {
+          "activation": 9.71051,
+          "context_snippet": "...ed from the right path at school, the teacher[[ immediately]] contacted the parents.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00634:c00:p4:good",
+          "token_text": " immediately"
+        },
+        {
+          "activation": 9.646575,
+          "context_snippet": "...tly sheathed her blade and told him curtly to[[ report]] again tomorrow morning.",
+          "doc_id": "corpus:ko_webnovel_train_seed_v2.jsonl:human:120",
+          "token_text": " report"
+        },
+        {
+          "activation": 9.231277,
+          "context_snippet": "...right path at school, the teacher immediately[[ contacted]] the parents.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00634:c00:p4:good",
+          "token_text": " contacted"
+        },
+        {
+          "activation": 9.166706,
+          "context_snippet": "As she kept looking at him, she finally[[ realized]] that he was the person whom she had often me...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0073_s156:c01:p5:bad",
+          "token_text": " realized"
+        },
+        {
+          "activation": 8.834968,
+          "context_snippet": "As she looked at him, she finally[[ realized]] he was the man she had often met while strol...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0073_s156:c01:p5:good",
+          "token_text": " realized"
+        },
+        {
+          "activation": 8.623226,
+          "context_snippet": "...uietly sheathed her blade and told him curtly[[ to]] report again tomorrow morning.",
+          "doc_id": "corpus:ko_webnovel_train_seed_v2.jsonl:human:120",
+          "token_text": " to"
+        },
+        {
+          "activation": 8.47367,
+          "context_snippet": "...her blade and told him curtly to report again[[ tomorrow]] morning.",
+          "doc_id": "corpus:ko_webnovel_train_seed_v2.jsonl:human:120",
+          "token_text": " tomorrow"
+        },
+        {
+          "activation": 8.226677,
+          "context_snippet": "When the signal disappeared, he[[ told]] Mu-hyuk to put out fire.",
+          "doc_id": "ko_webnovel_train_seed_v1:0033:bad",
+          "token_text": " told"
+        }
+      ],
+      "feature_id": 1496,
+      "fire_rate_bad": 0.002716,
+      "fire_rate_good": 0.010384,
+      "mean_bad": 0.007023,
+      "mean_good": 0.030181,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.09223,
+      "examples": [
+        {
+          "activation": 13.133628,
+          "context_snippet": "...if my back broke right this instant, I couldn[[']]t do it! …Oh, the poor thing! How could such ...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:350",
+          "token_text": "'"
+        },
+        {
+          "activation": 12.916917,
+          "context_snippet": "\"I couldn[[']]t bring myself to say a word, even on pain of...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0089_s53:c02:p1:good",
+          "token_text": "'"
+        },
+        {
+          "activation": 12.914702,
+          "context_snippet": "\"I couldn[[']]t say about that, girl, but the pleasure of t...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0021_s17:c00:p5:good",
+          "token_text": "'"
+        },
+        {
+          "activation": 12.539989,
+          "context_snippet": "\"We'll be going soon enough. If only we didn[[']]t have these debts, we could set off with a m...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0034_s04:c00:p0:good",
+          "token_text": "'"
+        },
+        {
+          "activation": 12.002726,
+          "context_snippet": "\"Damn this, if this doesn[[']]t work and that doesn't work, then how are yo...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0085_s158:c02:p4:bad",
+          "token_text": "'"
+        },
+        {
+          "activation": 11.573853,
+          "context_snippet": "A true saber master doesn[[']]t waste breath boasting before the blade even...",
+          "doc_id": "stress:human:22",
+          "token_text": "'"
+        },
+        {
+          "activation": 11.156077,
+          "context_snippet": "[1] I’d said all that, yet I couldn[[’]]t sleep that night.\n[2] I thought about payro...",
+          "doc_id": "corpus:v9_general_pi_bryan_fiction:168",
+          "token_text": "’"
+        },
+        {
+          "activation": 10.877353,
+          "context_snippet": "...! Ah, my, that was already last January, wasn[[']]t it! How time flies!\"",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0077_s30:c02:p5:good",
+          "token_text": "'"
+        }
+      ],
+      "feature_id": 565,
+      "fire_rate_bad": 0.002716,
+      "fire_rate_good": 0.009481,
+      "mean_bad": 0.007647,
+      "mean_good": 0.035261,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.090567,
+      "examples": [
+        {
+          "activation": 17.8043,
+          "context_snippet": "If you don't want to[[ live]] your life as a naive pushover, you have to l...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:good",
+          "token_text": " live"
+        },
+        {
+          "activation": 17.8043,
+          "context_snippet": "If you don't want to[[ live]] as a seagull-loving-tiger-mouth, you have to...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:bad",
+          "token_text": " live"
+        },
+        {
+          "activation": 14.217345,
+          "context_snippet": "If you don't want to live[[ your]] life as a naive pushover, you have to learn ...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:good",
+          "token_text": " your"
+        },
+        {
+          "activation": 13.857557,
+          "context_snippet": "If you don't want to live[[ as]] a seagull-loving-tiger-mouth, you have to le...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:bad",
+          "token_text": " as"
+        },
+        {
+          "activation": 13.255896,
+          "context_snippet": "If you don't want to live your life[[ as]] a naive pushover, you have to learn how to s...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:good",
+          "token_text": " as"
+        },
+        {
+          "activation": 12.674913,
+          "context_snippet": "If you don't[[ want]] to live as a seagull-loving-tiger-mouth, you...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:bad",
+          "token_text": " want"
+        },
+        {
+          "activation": 12.674913,
+          "context_snippet": "If you don't[[ want]] to live your life as a naive pushover, you h...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:good",
+          "token_text": " want"
+        },
+        {
+          "activation": 12.382542,
+          "context_snippet": "If you don't want to live as a seag[[ull]]-loving-tiger-mouth, you have to learn how to...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00240:c00:p1:bad",
+          "token_text": "ull"
+        }
+      ],
+      "feature_id": 7139,
+      "fire_rate_bad": 0.010865,
+      "fire_rate_good": 0.019865,
+      "mean_bad": 0.039974,
+      "mean_good": 0.090404,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.090439,
+      "examples": [
+        {
+          "activation": 22.786797,
+          "context_snippet": "[1] Startled out of[[ her]] wits, Nora stood dazed for a moment before b...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:269",
+          "token_text": " her"
+        },
+        {
+          "activation": 20.307003,
+          "context_snippet": "[1] Startled out of her wits[[,]] Nora stood dazed for a moment before barely ...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:269",
+          "token_text": ","
+        },
+        {
+          "activation": 19.727228,
+          "context_snippet": "[1] Startled out of her wits,[[ Nora]] stood dazed for a moment before barely reali...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:269",
+          "token_text": " Nora"
+        },
+        {
+          "activation": 19.566916,
+          "context_snippet": "... body stood bare, like carved white jade. Yet[[ she]] remained standing as motionless and expressi...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0081_s27:c01:p3:good",
+          "token_text": " she"
+        },
+        {
+          "activation": 18.993006,
+          "context_snippet": "...uietly rose to her feet.\n[4] Standing up, Jin[[ju]] stepped back three or four paces toward the ...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:263",
+          "token_text": "ju"
+        },
+        {
+          "activation": 18.674112,
+          "context_snippet": "...s human beings think of eternity.\"\n[4] Yeong-[[sim]] murmured as though talking in her sleep, \"Th...",
+          "doc_id": "corpus:v9_general_agy_ko_1930_novel:240",
+          "token_text": "sim"
+        },
+        {
+          "activation": 18.135221,
+          "context_snippet": "...a day longer during the break. However, Geum-[[bong]]'s wedding to Mr. Kim—set for the twenty-seco...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:160",
+          "token_text": "bong"
+        },
+        {
+          "activation": 18.045347,
+          "context_snippet": "... at a private music school in Tokyo.\n[4] Eul-[[nam]] and Yeong-ja decided to leave once April arr...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:160",
+          "token_text": "nam"
+        }
+      ],
+      "feature_id": 2959,
+      "fire_rate_bad": 0.012675,
+      "fire_rate_good": 0.024379,
+      "mean_bad": 0.052065,
+      "mean_good": 0.119411,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.089874,
+      "examples": [
+        {
+          "activation": 22.342859,
+          "context_snippet": "...f the twenty-year-old woman, Chancellor Eulji[[ stretched]] out his arms to take the newborn, gathering ...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:good",
+          "token_text": " stretched"
+        },
+        {
+          "activation": 19.054008,
+          "context_snippet": "...ty-year-old woman, Chancellor Eulji stretched[[ out]] his arms to take the newborn, gathering up n...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:good",
+          "token_text": " out"
+        },
+        {
+          "activation": 14.319498,
+          "context_snippet": "...old woman, Chancellor Eulji stretched out his[[ arms]] to take the newborn, gathering up not only t...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:good",
+          "token_text": " arms"
+        },
+        {
+          "activation": 13.001035,
+          "context_snippet": "...oman, Chancellor Eulji stretched out his arms[[ to]] take the newborn, gathering up not only the ...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:good",
+          "token_text": " to"
+        },
+        {
+          "activation": 12.797322,
+          "context_snippet": "...ear-old woman, Chancellor Eulji stretched out[[ his]] arms to take the newborn, gathering up not o...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:good",
+          "token_text": " his"
+        },
+        {
+          "activation": 11.456665,
+          "context_snippet": "...n, Chancellor Eulji stretched out his arms to[[ take]] the newborn, gathering up not only the baby ...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:good",
+          "token_text": " take"
+        },
+        {
+          "activation": 8.173112,
+          "context_snippet": "...so the baby's mother, Princess Gukhyang, into[[ his]] embrace.",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s72:c00:p0:good",
+          "token_text": " his"
+        },
+        {
+          "activation": 7.665901,
+          "context_snippet": "...e dense trees, Baegungyo and Cheongungyo were[[ stretching]] upward obliquely like cloud bridges.",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0015_s24:c00:p2:bad",
+          "token_text": " stretching"
+        }
+      ],
+      "feature_id": 3382,
+      "fire_rate_bad": 0.000453,
+      "fire_rate_good": 0.006772,
+      "mean_bad": 0.00347,
+      "mean_good": 0.06089,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.089621,
+      "examples": [
+        {
+          "activation": 8.346137,
+          "context_snippet": "...d violently, and his voice rushed out with an[[ unprecedented]] urgency, like a cascading waterfall.\n[2] \"Yo...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:308",
+          "token_text": " unprecedented"
+        },
+        {
+          "activation": 8.065354,
+          "context_snippet": "A sunset ablaze with a[[ thousand]] hues of violet and crimson spread across the...",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00584:c00:p5:good",
+          "token_text": " thousand"
+        },
+        {
+          "activation": 7.740112,
+          "context_snippet": "... gaze, Namdaemun rose darkly, as if murmuring[[ ancient]] secrets to itself. Radiating out from it, co...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0012_s101:c01:p5:good",
+          "token_text": " ancient"
+        },
+        {
+          "activation": 7.08316,
+          "context_snippet": "...lainly, Donghyeok quickly cut in to draw more[[ out]] of Yeongsin,",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0050_s43:c02:p2:good",
+          "token_text": " out"
+        },
+        {
+          "activation": 6.598492,
+          "context_snippet": "...hree reasons. Ember replied without letting a[[ day]] pass.",
+          "doc_id": "general_mtl:v9:bryan_fiction:fable_eightsday_ep16_5_s01:c01:p1:good",
+          "token_text": " day"
+        },
+        {
+          "activation": 6.596094,
+          "context_snippet": "...nto a spreadsheet, everything is expressed in[[ numbers]], and your success is proportional to the eff...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:321",
+          "token_text": " numbers"
+        },
+        {
+          "activation": 6.572269,
+          "context_snippet": "...se hardships truly felt like exhausting every[[ ounce]] of strength and devotion.",
+          "doc_id": "idiom_calque:v9:idiom_prose:idiom_00735:c00:p3:good",
+          "token_text": " ounce"
+        },
+        {
+          "activation": 6.559149,
+          "context_snippet": "... scattered here and there, while mountains of[[ books]] lay piled in every corner. There were even t...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0075_s174:c00:p1:good",
+          "token_text": " books"
+        }
+      ],
+      "feature_id": 5326,
+      "fire_rate_bad": 0.014486,
+      "fire_rate_good": 0.023928,
+      "mean_bad": 0.039407,
+      "mean_good": 0.07955,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.088462,
+      "examples": [
+        {
+          "activation": 17.057533,
+          "context_snippet": "Was it not[[ unmistak]]ably the anthem of thirty million Koreans, su...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s23:c01:p1:good",
+          "token_text": " unmistak"
+        },
+        {
+          "activation": 14.111581,
+          "context_snippet": "Was it not unmistak[[ably]] the anthem of thirty million Koreans, sung t...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s23:c01:p1:good",
+          "token_text": "ably"
+        },
+        {
+          "activation": 11.763889,
+          "context_snippet": "...that seat and came out the door together with[[ Chang]]ha.",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0041_s59:c00:p4:bad",
+          "token_text": " Chang"
+        },
+        {
+          "activation": 10.597183,
+          "context_snippet": "...n barrier around the wagon before the bandits[[ spotted]] them.",
+          "doc_id": "ko_webnovel_train_seed_v1:0032:good",
+          "token_text": " spotted"
+        },
+        {
+          "activation": 10.597183,
+          "context_snippet": "...n barrier around the wagon before the bandits[[ spotted]] them.",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:64",
+          "token_text": " spotted"
+        },
+        {
+          "activation": 10.461772,
+          "context_snippet": "Was it not unmistakably[[ the]] anthem of thirty million Koreans, sung to th...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s23:c01:p1:good",
+          "token_text": " the"
+        },
+        {
+          "activation": 10.07135,
+          "context_snippet": "Was it not unmistakably the[[ anthem]] of thirty million Koreans, sung to the very ...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s23:c01:p1:good",
+          "token_text": " anthem"
+        },
+        {
+          "activation": 9.468694,
+          "context_snippet": "Was it not unmistakably the anthem[[ of]] thirty million Koreans, sung to the very sam...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0018_s23:c01:p1:good",
+          "token_text": " of"
+        }
+      ],
+      "feature_id": 70,
+      "fire_rate_bad": 0.001358,
+      "fire_rate_good": 0.006321,
+      "mean_bad": 0.002974,
+      "mean_good": 0.044476,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.087916,
+      "examples": [
+        {
+          "activation": 14.424989,
+          "context_snippet": "...m not to worry since he had taken care of it.[[ Then]] he looked quietly down at the intruder, who ...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s29:c02:p4:good",
+          "token_text": " Then"
+        },
+        {
+          "activation": 13.746634,
+          "context_snippet": "...evening news returned to its usual sentences.[[ Then]], three days later, the measures to prevent r...",
+          "doc_id": "general_mtl:v9:bryan_fiction:fable_eightsday_ep10_3_s00:c00:p2:good",
+          "token_text": " Then"
+        },
+        {
+          "activation": 13.403991,
+          "context_snippet": "... worry since he had taken care of it. Then he[[ looked]] quietly down at the intruder, who was pantin...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s29:c02:p4:good",
+          "token_text": " looked"
+        },
+        {
+          "activation": 12.507958,
+          "context_snippet": "...ooking up at each other for a long time. Then[[ G]]yeong-son spoke first to him. \"You, who are y...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0077_s56:c01:p0:bad",
+          "token_text": " G"
+        },
+        {
+          "activation": 12.275074,
+          "context_snippet": "... to worry since he had taken care of it. Then[[ he]] looked quietly down at the intruder, who was...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0051_s29:c02:p4:good",
+          "token_text": " he"
+        },
+        {
+          "activation": 11.13945,
+          "context_snippet": "...ch, looking up at each other for a long time.[[ Then]] Gyeong-son spoke first to him. \"You, who are...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0077_s56:c01:p0:bad",
+          "token_text": " Then"
+        },
+        {
+          "activation": 10.999171,
+          "context_snippet": "...] I'm going to think, \"This is really great.\"[[ Then]] you go back to your company logo. Just the l...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:163",
+          "token_text": " Then"
+        },
+        {
+          "activation": 10.994747,
+          "context_snippet": "...ng news returned to its usual sentences. Then[[,]] three days later, the measures to prevent re...",
+          "doc_id": "general_mtl:v9:bryan_fiction:fable_eightsday_ep10_3_s00:c00:p2:good",
+          "token_text": ","
+        }
+      ],
+      "feature_id": 6706,
+      "fire_rate_bad": 0.009507,
+      "fire_rate_good": 0.01535,
+      "mean_bad": 0.026963,
+      "mean_good": 0.074773,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.087377,
+      "examples": [
+        {
+          "activation": 8.847542,
+          "context_snippet": "Even miles from home, the image of his[[ younger]] sister waiting by the gate haunted his thoug...",
+          "doc_id": "ko_webnovel_train_seed_v1:0024:good",
+          "token_text": " younger"
+        },
+        {
+          "activation": 8.847542,
+          "context_snippet": "Even miles from home, the image of his[[ younger]] sister waiting by the gate haunted his thoug...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:48",
+          "token_text": " younger"
+        },
+        {
+          "activation": 8.494221,
+          "context_snippet": "...did not hurt anymore, and he was clearly just[[ pretending]] agony in order to act blusteringly.",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0076_s227:c00:p0:bad",
+          "token_text": " pretending"
+        },
+        {
+          "activation": 7.192827,
+          "context_snippet": "... do this better visually. You could set it up[[ interact]]ively, with the patient watching a video—or e...",
+          "doc_id": "corpus:v9_general_agy_ted_narrative:375",
+          "token_text": " interact"
+        },
+        {
+          "activation": 6.807886,
+          "context_snippet": "...y. Surely one of those very stars was shining[[ directly]] above his head right now! The thought filled...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0016_s51:c00:p0:good",
+          "token_text": " directly"
+        },
+        {
+          "activation": 6.803516,
+          "context_snippet": "Mu-hyuk hefted his[[ single]]-edged axe and stepped toward the woodshed to...",
+          "doc_id": "ko_webnovel_train_seed_v1:0009:good",
+          "token_text": " single"
+        },
+        {
+          "activation": 6.803516,
+          "context_snippet": "Mu-hyuk hefted his[[ single]]-edged axe and stepped toward the woodshed to...",
+          "doc_id": "corpus:ko_webnovel_train_seed.jsonl:human:18",
+          "token_text": " single"
+        },
+        {
+          "activation": 6.718114,
+          "context_snippet": "...also did not hurt anymore, and he was clearly[[ just]] pretending agony in order to act blusteringl...",
+          "doc_id": "general_mtl:v9:ko_1930_novel:k1930_ch0076_s227:c00:p0:bad",
+          "token_text": " just"
+        }
+      ],
+      "feature_id": 2598,
+      "fire_rate_bad": 0.00679,
+      "fire_rate_good": 0.015801,
+      "mean_bad": 0.017783,
+      "mean_good": 0.047598,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.085387,
+      "examples": [
+        {
+          "activation": 12.825275,
+          "context_snippet": "...ng sounds like such an interesting hobby! I'd[[ love]] to try learning it sometime, too.",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000823_s1:c01:p0:good",
+          "token_text": " love"
+        },
+        {
+          "activation": 11.211951,
+          "context_snippet": "[1] I've[[ been]] interested in food for a long time. I taught...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:134",
+          "token_text": " been"
+        },
+        {
+          "activation": 11.209121,
+          "context_snippet": "[1] I've[[ been]] to quite a lot of them. What are you doing t...",
+          "doc_id": "corpus:v9_general_agy_multisession_dialogue:362",
+          "token_text": " been"
+        },
+        {
+          "activation": 11.050326,
+          "context_snippet": "...l parishioners had once teased him.\n[2] \"I've[[ heard]] physiognomy isn't superstition, you know—the...",
+          "doc_id": "corpus:v9_general_pi_ko_1930_novel:399",
+          "token_text": " heard"
+        },
+        {
+          "activation": 10.003557,
+          "context_snippet": "...me heroes, and perpetrators become victims. I[[ knew]] Abed would never apologize. Abed and I sat a...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:330",
+          "token_text": " knew"
+        },
+        {
+          "activation": 9.824446,
+          "context_snippet": "...at because you gain so much experience. I'm a[[ bit]] busy, so I should head out now. Let's talk a...",
+          "doc_id": "dialogue_honorific:v9:multisession_dialogue:ms_000937_s2:c00:p5:good",
+          "token_text": " bit"
+        },
+        {
+          "activation": 9.677968,
+          "context_snippet": "[1] I'[[ve]] been interested in food for a long time. I t...",
+          "doc_id": "corpus:v9_general_pi_ted_narrative:134",
+          "token_text": "ve"
+        },
+        {
+          "activation": 9.671618,
+          "context_snippet": "[1] I'[[ve]] been to quite a lot of them. What are you do...",
+          "doc_id": "corpus:v9_general_agy_multisession_dialogue:362",
+          "token_text": "ve"
+        }
+      ],
+      "feature_id": 5956,
+      "fire_rate_bad": 0.014033,
+      "fire_rate_good": 0.025282,
+      "mean_bad": 0.042953,
+      "mean_good": 0.084144,
+      "polarity": "natural_prose"
+    },
+    {
+      "cohens_d": -0.085263,
+      "examples": [
+        {
+          "activation": 11.461979,
+          "context_snippet": "...the living expenses for one month—because the[[ newspaper]] company is extremely poor, the situation is ...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:bad",
+          "token_text": " newspaper"
+        },
+        {
+          "activation": 11.228438,
+          "context_snippet": "...ay, the living expenses for one month—because[[ the]] newspaper company is extremely poor, the sit...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:bad",
+          "token_text": " the"
+        },
+        {
+          "activation": 11.209853,
+          "context_snippet": "...ause the newspaper company is extremely poor,[[ the]] situation is that we can only pay the minimu...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:bad",
+          "token_text": " the"
+        },
+        {
+          "activation": 10.536882,
+          "context_snippet": "...y the way, the living expenses for one month—[[because]] the newspaper company is extremely poor, the...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:bad",
+          "token_text": "because"
+        },
+        {
+          "activation": 10.435839,
+          "context_snippet": "... the newspaper company is extremely poor, the[[ situation]] is that we can only pay the minimum living e...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:bad",
+          "token_text": " situation"
+        },
+        {
+          "activation": 10.119337,
+          "context_snippet": "\"Now, as for your monthly living expenses—the[[ newspaper]] is terribly strapped for funds, so we are on...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:good",
+          "token_text": " newspaper"
+        },
+        {
+          "activation": 9.358981,
+          "context_snippet": "...cause the newspaper company is extremely poor[[,]] the situation is that we can only pay the mi...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:bad",
+          "token_text": ","
+        },
+        {
+          "activation": 9.162919,
+          "context_snippet": "...s for one month—because the newspaper company[[ is]] extremely poor, the situation is that we can...",
+          "doc_id": "syntax_rhythm:v9:ko_1930_novel:k1930_ch0091_s26:c03:p5:bad",
+          "token_text": " is"
+        }
+      ],
+      "feature_id": 371,
+      "fire_rate_bad": 0.004527,
+      "fire_rate_good": 0.012641,
+      "mean_bad": 0.014089,
+      "mean_good": 0.041128,
+      "polarity": "natural_prose"
+    }
+  ],
+  "layer_index": 11,
+  "model_id": "google/gemma-4-E4B-it",
+  "training": {
+    "config": {
+      "aux_coef": 0.03125,
+      "aux_k": 64,
+      "d_in": 2560,
+      "d_latent": 10240,
+      "dead_steps_threshold": 100,
+      "expansion_factor": 4,
+      "k": 32
+    },
+    "dead_latent_fraction": 0.001953,
+    "epochs": 12,
+    "explained_variance": 0.797496,
+    "final_mse": 0.179749,
+    "initial_mse": 0.688441,
+    "mean_l0": 31.9888,
+    "num_tokens": 80000,
+    "steps": 1884,
+    "type": "sae_training_report"
+  },
+  "type": "sae_feature_catalog"
+}

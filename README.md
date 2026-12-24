@@ -61,7 +61,80 @@ All `Gemma-4-E4B-it` MTL-Repair runs completed with **`0` formatting warnings** 
 
 #### Key Part 1 Finding — **The MTL Anchoring Paradox**
 1. **High-coverage MTL helps Bilingual Repair beat From-Scratch — and Monolingual Repair lifts unreadable MTL by +21 pts:** On `ko_webnovel_stress_v1`, `Bi-Repair (raw mtl)` beats `From-Scratch` on Judge (`61.09` vs `59.58`), Pairwise Win% (`80.8%` vs `74.6%`), Idiom (`3.69` vs `3.52`), Fluency (`3.69` vs `3.63`), and No-Omit (`55.9%` vs `52.4%`). Without seeing Korean at all, `Mono-Repair (raw mtl)` lifts raw `mtl` from `26.89 -> 48.20` (`+21.31` pts).
-2. **Yet MTL drafts systematically anchor Voice downward (4/4 suites) — and weak NLLB drafts drag Bilingual Repair down by `-5.9` to `-7.5` pts on OOD idioms & drama:** Even though `Bi-Repair` raises surface Fluency on **all 4 suites**, Voice drops on **all 4 suites** (`3.10->2.97/2.99`, `3.11->3.04`, `3.29->3.23`, `3.44->3.23`), and noisy NLLB drafts cut `No-Omit %` in half even with raw Korean sitting right in context. This directly motivates **Part 2**: localizing the translationese/anchoring direction in residual space and causally steering/ablating it out at inference time.
+2. **Yet MTL drafts systematically anchor Voice downward (4/4 suites) — and weak NLLB drafts drag Bilingual Repair down by `-5.9` to `-7.5` pts on OOD idioms & drama:** Even though `Bi-Repair` raises surface Fluency on **all 4 suites**, Voice drops on **all 4 suites** (`3.10->2.97/2.99`, `3.11->3.04`, `3.29->3.23`, `3.44->3.23`), and noisy NLLB drafts cut `No-Omit %` in half even with raw Korean sitting right in context.
+
+---
+
+## Milestone 2 Results — Mechanistic Interpretability on `google/gemma-4-E4B-it`
+
+Total Colab GPU compute across all 4 Part 2 stages (42-layer probing, token X-Ray, 24-arm causal steering, and Top-K SAE training): **`1.65 CU`** on Tesla T4 + **`$0.031`** `gemini-decision-2` API.
+
+### 1. 42-Layer Probing & Sub-Factor Geometry (`results/part2_gemma4/probe_sweep_gemma_4_e4b_it.json`)
+Trained on `320` fact-matched, length-balanced (`mean len_ratio = 0.998`) contrastive pairs and evaluated on `80` held-out pairs + `390` unseen real OOD pairs (`ood_wmt24pp_literary`, `ood_aihub_drama_test`, `ood_idiom_holdout`, `ko_webnovel_stress_v1`):
+- **Two-lobe localization across 42 layers:**
+  - **Early-mid lobe (`L10–L12`, ~26% depth):** `L10` peaks on OOD Linear Probe (**`0.724`** mean OOD AUROC; **`0.853`** eval, **`0.781`** WMT24++, **`0.749`** Idiom, **`0.844`** Stress raw MTL); `L11` peaks on OOD CAA (**`0.702`** mean OOD AUROC; **`0.799`** Stress CAA / **`0.849`** Stress probe).
+  - **Mid-upper lobe (`L26–L28`, ~62–67% depth):** `L26` peaks on the upper lobe (`0.708` OOD probe, `0.816` Stress probe).
+- **Sub-Factor Disentanglement (Cosine Similarity Matrix at `L10`):**
+
+| Sub-Factor Direction | `idiom_calque` | `dialogue_honorific` | `syntax_rhythm` | `overall_caa` |
+| :--- | ---: | ---: | ---: | ---: |
+| **`idiom_calque`** | `1.000` | **`0.082`** | `0.413` | `0.651` |
+| **`dialogue_honorific`** | **`0.082`** | `1.000` | `0.272` | `0.575` |
+| **`syntax_rhythm`** | `0.413` | `0.272` | `1.000` | `0.815` |
+
+> **Finding:** *"Translationese"* is **not** a single monolithic direction inside `Gemma-4-E4B-it`—**literal idioms/calques and robotic dialogue/honorifics are nearly orthogonal (`cos = 0.082`)**! That explains why MTL-Repair can lift surface fluency while leaving character voice anchored.
+
+### 2. Token-Level Translationese X-Ray & Anti-BS Validation (`results/part2_gemma4/xray_validation_all.md`)
+- **Mean internal stiffness mirrors Part 1 MTL anchoring** (zero supervision from Stress): `raw_mtl` **`+0.435`** $\to$ `Mono-Repair` `-0.140` $\to$ `Bi-Repair` `-0.386` $\to$ `From-Scratch` **`-0.402`**.
+- **Anti-BS Validation (`120` docs / `2,198` tokens across 5 tracks):**
+  - **Error-Span Token AUROC:** **`0.7523`** (**`+1.89σ`** stiffness lift on deterministic Hanja leaks, literal SFX, Romanized SFX, elder honorific downgrades, dangling conjunctions, and CJK leaks; `0.7204` on `raw_mtl` alone).
+  - **Surface Confounders (Pearson $r$):** `char_len = -0.272`, `is_punct = +0.154`, `log_freq = +0.234` (weak — not a trivial surface heuristic).
+
+### 3. Causal Activation Steering (Zero Weight Updates!)
+Applying `SteeringContext` (`apply_to="generation"`, leaving raw Korean prompt KV-cache unperturbed) on **`ko_webnovel_stress_v1`** (`24` segs) and **`ko_long_context_continuity_v1`** (`48` segs), scored on `gemini-decision-2` anchored against unsteered `Gemma-4-E4B Base (0.0)`:
+
+#### `ko_webnovel_stress_v1` (`results/part2_gemma4/eval_steer_stress.md`)
+
+| Mode / Arm (`0` weight updates) | Judge (0–100) | Idiom | Fluency | Voice | No-Omit % | Hard Leaks | Glossary | Win% vs Base `[95% CI]` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `FS L11 Rand +0.08` *(random ctrl)* | **49.76** | 3.27 | 3.61 | 2.65 | 44.4% | 1 | 20/20 | **24.9%** `[22.5–27.2%]` |
+| `FS L11 -0.10` *(negative ctrl)* | **54.44** | 3.29 | 3.40 | 2.90 | 48.7% | 1 | 20/20 | **35.3%** `[31.0–39.6%]` |
+| `FS L11 -0.20` *(strong negative)* | **57.60** | 3.53 | 3.31 | **2.62** | 88.0% | 1 | 20/20 | **38.2%** `[19.1–57.3%]` |
+| `FS Base (0.0)` *(anchor)* | **59.58** | 3.52 | 3.63 | 3.10 | 52.4% | 1 | 20/20 | **50.0%** |
+| **`FS L11 +0.12`** *(Voice peak)* | **63.14** | 3.58 | 3.63 | **3.70** | 53.6% | **0** | **20/20** | **57.9%** `[50.8–65.0%]` |
+| **`FS L26 +0.06`** *(Judge peak)* | **66.95** | **3.99** | **3.71** | 2.89 | **92.3%** | 1 | **20/20** | **67.8%** `[48.7–86.9%]` |
+| `Bi-Repair Base (raw mtl)` | 61.09 | 3.69 | 3.69 | 2.99 | 55.9% | 1 | 20/20 | 58.0% `[57.2–58.7%]` |
+| **`Bi-Repair L11 +0.06`** | **64.52** | **3.87** | **3.84** | **3.08** | **59.4%** | 1 | **20/20** | **60.5%** `[55.4–65.5%]` |
+| `Mono-Repair Base (raw mtl)` | 48.20 | 2.70 | 3.50 | 3.09 | 18.2% | 0 | 11/20 | 10.1% `[6.1–14.1%]` |
+| **`Mono-Repair L11 +0.06`** | **51.52** | 2.77 | 3.56 | **3.28** | 18.9% | **0** | 10/20 | **13.4%** `[12.1–14.7%]` |
+
+#### `ko_long_context_continuity_v1` — Unseen 48-Segment Replication (`results/part2_gemma4/eval_steer_continuity.md`)
+
+| Arm (`0` weight updates) | Judge (0–100) | Continuity | Fluency | Voice | Complete | Glossary | Win% vs Base `[95% CI]` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `L11 -0.10` *(negative ctrl)* | **51.26** (`-6.73`) | 3.17 | 2.93 | 2.78 | 3.34 | 21/21 | **27.2%** `[19.5–34.8%]` |
+| `L11 Rand +0.08` *(random ctrl)* | **51.86** (`-6.13`) | 2.92 | 3.31 | 2.96 | 3.06 | 21/21 | **34.4%** `[32.1–38.3%]` |
+| `FS Base (0.0)` *(anchor)* | **57.99** | 3.26 | 3.32 | 3.11 | 3.62 | 21/21 | **50.0%** |
+| `L11 +0.08` | **59.48** (`+1.49`) | 3.30 | 3.43 | 3.15 | 3.65 | 21/21 | **62.0%** `[47.0–77.6%]` |
+| **`L11 +0.12`** *(all 4 dims up!)* | **61.61** (**`+3.62`**) | **3.34** | **3.57** | **3.25** | **3.71** | **21/21** | **66.8%** **`[55.8–80.7%]`** |
+| `L26 +0.06` | **58.79** (`+0.80`) | 3.31 | 3.34 | 3.14 | 3.63 | 21/21 | **61.9%** `[51.6–72.2%]` |
+| `L26 +0.09` | **59.19** (`+1.20`) | 3.33 | 3.38 | 3.15 | 3.62 | 21/21 | **59.0%** `[49.3–68.8%]` |
+
+> **Highlights:** `L11 +0.12` achieves statistically significant wins on **both** benchmarks (`57.9%` `[50.8–65.0%]` Stress with **`+0.60` Voice** and robotic `"Startled!"` erased; `66.8%` `[55.8–80.7%]` Continuity lifting all 4 sub-metrics with `100%` glossary), while `L26 +0.06` reaches **`66.95`** on Stress (nearly matching `Gemma-4-12B-it`'s `67.14`!). Meanwhile, `Bi-Repair L11 +0.06` lifts Bilingual MTL-Repair to **`64.52`** (`+3.43`), and `Mono-Repair L11 +0.06` lifts English-only repair Voice to **`3.28`** (exceeding unsteered `From-Scratch`). Both negative controls and matched-norm random controls reliably degrade quality on both suites.
+
+### 4. Tiny Top-K SAE on Layer `L11` (`results/part2_gemma4/sae_catalog_gemma_4_e4b_it_L11.json`)
+Trained `TopKSAE(2560 -> 10240, k=32, AuxK=64)` over `80,000` `L11` token activations on Colab T4 (`171.7s`): **`R² = 0.7975`**, `MSE: 0.688 -> 0.180`, `L0 = 32.0`, **`dead = 0.20%`**. Top ranked monosemantic features on `probe_eval`:
+- **`#7036` (`stiff_mtl`, 6.0× higher on bad):** Hanja / parenthesized calque leaks (`weak meat strong eat ([[弱]]肉強食)`)
+- **`#5508` (`stiff_mtl`, 4.3× higher on bad):** leaked Hangul parenthetical glosses (`(자괴지심)[[ was]]`)
+- **`#9187` / `#7637` (`stiff_mtl`):** literal genitive & hyphenated Hanja-idiom calques (`strong-wood-receiving[[-]]life`)
+- **`#2424` / `#8316` (`natural_prose`, up to 7.0× higher on good):** natural English contractions (`It'[[s]]`) avoided by stiff MTL—directly echoed by `L11 +0.12` rewriting `"does not make a loud commotion"` $\to$ `"doesn't make a scene"`.
+
+### 5. Interactive Standalone HTML Demo (`docs/index.html`)
+Open [`docs/index.html`](docs/index.html) directly in any browser (or enable **GitHub Pages → `main` / `/docs`**) to explore:
+1. **Interactive Translationese X-Ray** (`14` synthetic Stress passages with token hover projections),
+2. **Live $\alpha$-Slider Gallery** (`L11 -0.20` $\to$ `Base` $\to$ `L11 +0.12` $\to$ `L26 +0.06` $\to$ `Human`),
+3. **42-Layer OOD Probe AUROC Chart & 3×3 Sub-Factor Cosine Matrix**, and
+4. **Top-K SAE Monosemantic Feature Explorer**.
 
 ---
 
@@ -127,13 +200,13 @@ python scripts/render_xray_demo.py \
 ## Roadmap
 
 - [x] **Milestone 1 (Core):** `repair.py`, `interp.py`, `Gemma-4-E4B-it` 42-layer hook verification, and 4-suite `gemini-decision-2` MTL-Repair benchmark establishing the Anchoring Paradox.
-- [x] **Milestone 2 (Local Prep):** `contrastive.py` + audited `400`-pair zero-leakage dataset (`mean len_ratio = 0.998`), `xray_eval.py`, `sae.py`, Colab runners, and standalone HTML demo renderer.
-- [ ] **Milestone 2 (GPU Runs on Colab):**
-  - Layer-by-layer OOD Probe AUROC sweep + 3×3 sub-factor cosine similarity matrix on `Gemma-4-E4B-it`
-  - Token-level Translationese X-Ray + Anti-BS error-span & confounder validation
-  - Causal steering Pareto sweep (CAA $\alpha$, directional MTL erasure, negative & random-vector controls)
-  - Tiny Top-K SAE (`d=2560 -> 20480`, `k=32`) feature discovery on layer $l^*$
-  - Confirmation sweep on `Qwen/Qwen3-8B` + live GitHub Pages interactive demo (`docs/index.html`)
+- [x] **Milestone 2 (`Gemma-4-E4B-it` Complete):**
+  - Audited `400`-pair zero-leakage contrastive dataset (`mean len_ratio = 0.998`) + 42-layer OOD Probe AUROC sweep + 3×3 sub-factor cosine matrix (`cos(idiom, dialogue) = 0.082`)
+  - Token-level Translationese X-Ray + Anti-BS validation (`0.7523` Error-Span AUROC, `+1.89σ` lift)
+  - Causal steering Pareto sweeps on Stress (`L26 +0.06`: `66.95`, `L11 +0.12`: `+0.60` Voice, `Bi L11 +0.06`: `64.52`, `Mono L11 +0.06`: `51.52`) and Continuity (`L11 +0.12`: `61.61`, `66.8%` win `[55.8–80.7%]`) with verified negative & random-vector controls
+  - Tiny Top-K SAE (`2560 -> 10240`, `k=32`, `R² = 0.7975`, `0.20%` dead) monosemantic feature catalog on `L11`
+  - Standalone GitHub Pages interactive demo ([`docs/index.html`](docs/index.html))
+- [ ] **Milestone 3 (Cross-Architecture Confirmation):** Replicate key probe/steering findings on `Qwen/Qwen3-8B` and publish final X thread + GitHub Pages site.
 
 ## License
 

@@ -1,0 +1,22 @@
+{
+  "raw_mtl": {
+    "mean_stiffness": 0.4354,
+    "p90_stiffness": 3.2048
+  },
+  "gemma4_from_scratch": {
+    "mean_stiffness": -0.402,
+    "p90_stiffness": 2.615
+  },
+  "gemma4_bi_repair": {
+    "mean_stiffness": -0.3862,
+    "p90_stiffness": 2.7978
+  },
+  "gemma4_mono_repair": {
+    "mean_stiffness": -0.1396,
+    "p90_stiffness": 2.6726
+  },
+  "human_ref": {
+    "mean_stiffness": -0.278,
+    "p90_stiffness": 2.6921
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:gemma4_bi_repair:18",
+  "layer_index": 11,
+  "max_stiffness": 3.317493,
+  "mean_stiffness": -1.288105,
+  "metadata": {
+    "seg_index": "18",
+    "track": "gemma4_bi_repair"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 1.082082,
+  "text": "They say you should test every stone bridge before crossing, but this time there was no room to hesitate.",
+  "tokens": [
+    {
+      "char_end": 4,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 17.189142,
+      "stiffness": 3.317493,
+      "text": "They",
+      "token_id": 7634,
+      "z_score": -3.317493
+    },
+    {
+      "char_end": 8,
+      "char_start": 4,
+      "index": 1,
+      "raw_score": 23.101793,
+      "stiffness": 0.624338,
+      "text": " say",
+      "token_id": 1879,
+      "z_score": -0.624338
+    },
+    {
+      "char_end": 12,
+      "char_start": 8,
+      "index": 2,
+      "raw_score": 23.825993,
+      "stiffness": 0.294472,
+      "text": " you",
+      "token_id": 611,
+      "z_score": -0.294472
+    },
+    {
+      "char_end": 19,
+      "char_start": 12,
+      "index": 3,
+      "raw_score": 26.984793,
+      "stiffness": -1.144331,
+      "text": " should",
+      "token_id": 1374,
+      "z_score": 1.144331
+    },
+    {
+      "char_end": 24,
+      "char_start": 19,
+      "index": 4,
+      "raw_score": 25.844763,
+      "stiffness": -0.625059,
+      "text": " test",
+      "token_id": 1594,
+      "z_score": 0.625059
+    },
+    {
+      "char_end": 30,
+      "char_start": 24,
+      "index": 5,
+      "raw_score": 30.816271,
+      "stiffness": -2.889532,
+      "text": " every",
+      "token_id": 1418,
+      "z_score": 2.889532
+    },
+    {
+      "char_end": 36,
+      "char_start": 30,
+      "index": 6,
+      "raw_score": 33.821254,
+      "stiffness": -4.258273,
+      "text": " stone",
+      "token_id": 10810,
+      "z_score": 4.258273
+    },
+    {
+      "char_end": 43,
+      "char_start": 36,
+      "index": 7,
+      "raw_score": 30.60492,
+      "stiffness": -2.793264,
+      "text": " bridge",
+      "token_id": 11825,
+      "z_score": 2.793264
+    },
+    {
+      "char_end": 50,
+      "char_start": 43,
+      "index": 8,
+      "raw_score": 33.618715,
+      "stiffness": -4.166018,
+      "text": " before",
+      "token_id": 1680,
+      "z_score": 4.166018
+    },
+    {
+      "char_end": 59,
+      "char_start": 50,
+      "index": 9,
+      "raw_score": 27.365016,
+      "stiffness": -1.317519,
+      "text": " crossing",
+      "token_id": 22353,
+      "z_score": 1.317519
+    },
+    {
+      "char_end": 60,
+      "char_start": 59,
+      "index": 10,
+      "raw_score": 24.452386,
+      "stiffness": 0.009156,
+      "text": ",",
+      "token_id": 236764,
+      "z_score": -0.009156
+    },
+    {
+      "char_end": 64,
+      "char_start": 60,
+      "index": 11,
+      "raw_score": 22.096845,
+      "stiffness": 1.082082,
+      "text": " but",
+      "token_id": 840,
+      "z_score": -1.082082
+    },
+    {
+      "char_end": 69,
+      "char_start": 64,
+      "index": 12,
+      "raw_score": 21.21115,
+      "stiffness": 1.485507,
+      "text": " this",
+      "token_id": 672,
+      "z_score": -1.485507
+    },
+    {
+      "char_end": 74,
+      "char_start": 69,
+      "index": 13,
+      "raw_score": 23.965795,
+      "stiffness": 0.230793,
+      "text": " time",
+      "token_id": 990,
+      "z_score": -0.230793
+    },
+    {
+      "char_end": 80,
+      "char_start": 74,
+      "index": 14,
+      "raw_score": 24.122207,
+      "stiffness": 0.159549,
+      "text": " there",
+      "token_id": 993,
+      "z_score": -0.159549
+    },
+    {
+      "char_end": 84,
+      "char_start": 80,
+      "index": 15,
+      "raw_score": 25.624023,
+      "stiffness": -0.524514,
+      "text": " was",
+      "token_id": 691,
+      "z_score": 0.524514
+    },
+    {
+      "char_end": 87,
+      "char_start": 84,
+      "index": 16,
+      "raw_score": 28.555956,
+      "stiffness": -1.859981,
+      "text": " no",
+      "token_id": 951,
+      "z_score": 1.859981
+    },
+    {
+      "char_end": 92,
+      "char_start": 87,
+      "index": 17,
+      "raw_score": 29.594476,
+      "stiffness": -2.333017,
+      "text": " room",
+      "token_id": 2978,
+      "z_score": 2.333017
+    },
+    {
+      "char_end": 95,
+      "char_start": 92,
+      "index": 18,
+      "raw_score": 31.445382,
+      "stiffness": -3.176086,
+      "text": " to",
+      "token_id": 531,
+      "z_score": 3.176086
+    },
+    {
+      "char_end": 104,
+      "char_start": 95,
+      "index": 19,
+      "raw_score": 37.68859,
+      "stiffness": -6.019807,
+      "text": " hesitate",
+      "token_id": 38376,
+      "z_score": 6.019807
+    },
+    {
+      "char_end": 105,
+      "char_start": 104,
+      "index": 20,
+      "raw_score": 31.379757,
+      "stiffness": -3.146195,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": 3.146195
+    }
+  ],
+  "type": "xray_document"
+}

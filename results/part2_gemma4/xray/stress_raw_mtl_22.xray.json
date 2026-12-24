@@ -1,0 +1,187 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:raw_mtl:22",
+  "layer_index": 11,
+  "max_stiffness": 3.54305,
+  "mean_stiffness": 0.611572,
+  "metadata": {
+    "seg_index": "22",
+    "track": "raw_mtl"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 2.84278,
+  "text": "A real knife guest doesn't hit a big mouth before pulling out the sword.",
+  "tokens": [
+    {
+      "char_end": 1,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.693946,
+      "stiffness": 3.54305,
+      "text": "A",
+      "token_id": 236776,
+      "z_score": -3.54305
+    },
+    {
+      "char_end": 6,
+      "char_start": 1,
+      "index": 1,
+      "raw_score": 20.505376,
+      "stiffness": 1.806981,
+      "text": " real",
+      "token_id": 1759,
+      "z_score": -1.806981
+    },
+    {
+      "char_end": 12,
+      "char_start": 6,
+      "index": 2,
+      "raw_score": 20.147266,
+      "stiffness": 1.970096,
+      "text": " knife",
+      "token_id": 21171,
+      "z_score": -1.970096
+    },
+    {
+      "char_end": 18,
+      "char_start": 12,
+      "index": 3,
+      "raw_score": 19.683725,
+      "stiffness": 2.181234,
+      "text": " guest",
+      "token_id": 15083,
+      "z_score": -2.181234
+    },
+    {
+      "char_end": 24,
+      "char_start": 18,
+      "index": 4,
+      "raw_score": 18.231343,
+      "stiffness": 2.84278,
+      "text": " doesn",
+      "token_id": 4038,
+      "z_score": -2.84278
+    },
+    {
+      "char_end": 25,
+      "char_start": 24,
+      "index": 5,
+      "raw_score": 19.533982,
+      "stiffness": 2.249441,
+      "text": "'",
+      "token_id": 236789,
+      "z_score": -2.249441
+    },
+    {
+      "char_end": 26,
+      "char_start": 25,
+      "index": 6,
+      "raw_score": 18.80966,
+      "stiffness": 2.579363,
+      "text": "t",
+      "token_id": 236745,
+      "z_score": -2.579363
+    },
+    {
+      "char_end": 30,
+      "char_start": 26,
+      "index": 7,
+      "raw_score": 25.121333,
+      "stiffness": -0.295543,
+      "text": " hit",
+      "token_id": 5524,
+      "z_score": 0.295543
+    },
+    {
+      "char_end": 32,
+      "char_start": 30,
+      "index": 8,
+      "raw_score": 25.668833,
+      "stiffness": -0.544924,
+      "text": " a",
+      "token_id": 496,
+      "z_score": 0.544924
+    },
+    {
+      "char_end": 36,
+      "char_start": 32,
+      "index": 9,
+      "raw_score": 27.121532,
+      "stiffness": -1.206614,
+      "text": " big",
+      "token_id": 2563,
+      "z_score": 1.206614
+    },
+    {
+      "char_end": 42,
+      "char_start": 36,
+      "index": 10,
+      "raw_score": 27.952081,
+      "stiffness": -1.584921,
+      "text": " mouth",
+      "token_id": 11203,
+      "z_score": 1.584921
+    },
+    {
+      "char_end": 49,
+      "char_start": 42,
+      "index": 11,
+      "raw_score": 28.186023,
+      "stiffness": -1.69148,
+      "text": " before",
+      "token_id": 1680,
+      "z_score": 1.69148
+    },
+    {
+      "char_end": 57,
+      "char_start": 49,
+      "index": 12,
+      "raw_score": 21.688951,
+      "stiffness": 1.267873,
+      "text": " pulling",
+      "token_id": 26231,
+      "z_score": -1.267873
+    },
+    {
+      "char_end": 61,
+      "char_start": 57,
+      "index": 13,
+      "raw_score": 26.922603,
+      "stiffness": -1.116004,
+      "text": " out",
+      "token_id": 855,
+      "z_score": 1.116004
+    },
+    {
+      "char_end": 65,
+      "char_start": 61,
+      "index": 14,
+      "raw_score": 25.29849,
+      "stiffness": -0.376236,
+      "text": " the",
+      "token_id": 506,
+      "z_score": 0.376236
+    },
+    {
+      "char_end": 71,
+      "char_start": 65,
+      "index": 15,
+      "raw_score": 26.096106,
+      "stiffness": -0.739543,
+      "text": " sword",
+      "token_id": 26114,
+      "z_score": 0.739543
+    },
+    {
+      "char_end": 72,
+      "char_start": 71,
+      "index": 16,
+      "raw_score": 25.545662,
+      "stiffness": -0.488821,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": 0.488821
+    }
+  ],
+  "type": "xray_document"
+}

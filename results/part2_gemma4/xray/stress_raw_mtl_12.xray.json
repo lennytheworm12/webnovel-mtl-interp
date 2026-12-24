@@ -1,0 +1,187 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:raw_mtl:12",
+  "layer_index": 11,
+  "max_stiffness": 5.360117,
+  "mean_stiffness": 0.207398,
+  "metadata": {
+    "seg_index": "12",
+    "track": "raw_mtl"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 3.412318,
+  "text": "Startled! He flinched at the iron sound from behind the stone pillar.",
+  "tokens": [
+    {
+      "char_end": 5,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.98096,
+      "stiffness": 3.412318,
+      "text": "Start",
+      "token_id": 6302,
+      "z_score": -3.412318
+    },
+    {
+      "char_end": 8,
+      "char_start": 5,
+      "index": 1,
+      "raw_score": 19.550117,
+      "stiffness": 2.242092,
+      "text": "led",
+      "token_id": 991,
+      "z_score": -2.242092
+    },
+    {
+      "char_end": 9,
+      "char_start": 8,
+      "index": 2,
+      "raw_score": 19.363839,
+      "stiffness": 2.326939,
+      "text": "!",
+      "token_id": 236888,
+      "z_score": -2.326939
+    },
+    {
+      "char_end": 12,
+      "char_start": 9,
+      "index": 3,
+      "raw_score": 12.70469,
+      "stiffness": 5.360117,
+      "text": " He",
+      "token_id": 1293,
+      "z_score": -5.360117
+    },
+    {
+      "char_end": 15,
+      "char_start": 12,
+      "index": 4,
+      "raw_score": 19.570035,
+      "stiffness": 2.233019,
+      "text": " fl",
+      "token_id": 1378,
+      "z_score": -2.233019
+    },
+    {
+      "char_end": 17,
+      "char_start": 15,
+      "index": 5,
+      "raw_score": 25.934845,
+      "stiffness": -0.66609,
+      "text": "in",
+      "token_id": 495,
+      "z_score": 0.66609
+    },
+    {
+      "char_end": 21,
+      "char_start": 17,
+      "index": 6,
+      "raw_score": 28.299599,
+      "stiffness": -1.743213,
+      "text": "ched",
+      "token_id": 3059,
+      "z_score": 1.743213
+    },
+    {
+      "char_end": 24,
+      "char_start": 21,
+      "index": 7,
+      "raw_score": 25.933826,
+      "stiffness": -0.665626,
+      "text": " at",
+      "token_id": 657,
+      "z_score": 0.665626
+    },
+    {
+      "char_end": 28,
+      "char_start": 24,
+      "index": 8,
+      "raw_score": 25.232552,
+      "stiffness": -0.346202,
+      "text": " the",
+      "token_id": 506,
+      "z_score": 0.346202
+    },
+    {
+      "char_end": 33,
+      "char_start": 28,
+      "index": 9,
+      "raw_score": 25.432343,
+      "stiffness": -0.437205,
+      "text": " iron",
+      "token_id": 8603,
+      "z_score": 0.437205
+    },
+    {
+      "char_end": 39,
+      "char_start": 33,
+      "index": 10,
+      "raw_score": 27.411444,
+      "stiffness": -1.338667,
+      "text": " sound",
+      "token_id": 5057,
+      "z_score": 1.338667
+    },
+    {
+      "char_end": 44,
+      "char_start": 39,
+      "index": 11,
+      "raw_score": 25.942658,
+      "stiffness": -0.669649,
+      "text": " from",
+      "token_id": 699,
+      "z_score": 0.669649
+    },
+    {
+      "char_end": 51,
+      "char_start": 44,
+      "index": 12,
+      "raw_score": 32.773773,
+      "stiffness": -3.781155,
+      "text": " behind",
+      "token_id": 4977,
+      "z_score": 3.781155
+    },
+    {
+      "char_end": 55,
+      "char_start": 51,
+      "index": 13,
+      "raw_score": 23.830517,
+      "stiffness": 0.292411,
+      "text": " the",
+      "token_id": 506,
+      "z_score": -0.292411
+    },
+    {
+      "char_end": 61,
+      "char_start": 55,
+      "index": 14,
+      "raw_score": 26.461917,
+      "stiffness": -0.906166,
+      "text": " stone",
+      "token_id": 10810,
+      "z_score": 0.906166
+    },
+    {
+      "char_end": 68,
+      "char_start": 61,
+      "index": 15,
+      "raw_score": 29.008328,
+      "stiffness": -2.066032,
+      "text": " pillar",
+      "token_id": 63475,
+      "z_score": 2.066032
+    },
+    {
+      "char_end": 69,
+      "char_start": 68,
+      "index": 16,
+      "raw_score": 23.860243,
+      "stiffness": 0.278871,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": -0.278871
+    }
+  ],
+  "type": "xray_document"
+}

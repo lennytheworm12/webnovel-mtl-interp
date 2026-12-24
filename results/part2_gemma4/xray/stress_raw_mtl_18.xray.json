@@ -1,0 +1,217 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:raw_mtl:18",
+  "layer_index": 11,
+  "max_stiffness": 3.317493,
+  "mean_stiffness": -0.722591,
+  "metadata": {
+    "seg_index": "18",
+    "track": "raw_mtl"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 0.624338,
+  "text": "They say knock on a stone bridge and cross, but this time there was no gap to hesitate.",
+  "tokens": [
+    {
+      "char_end": 4,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 17.189142,
+      "stiffness": 3.317493,
+      "text": "They",
+      "token_id": 7634,
+      "z_score": -3.317493
+    },
+    {
+      "char_end": 8,
+      "char_start": 4,
+      "index": 1,
+      "raw_score": 23.101793,
+      "stiffness": 0.624338,
+      "text": " say",
+      "token_id": 1879,
+      "z_score": -0.624338
+    },
+    {
+      "char_end": 14,
+      "char_start": 8,
+      "index": 2,
+      "raw_score": 21.940182,
+      "stiffness": 1.15344,
+      "text": " knock",
+      "token_id": 16760,
+      "z_score": -1.15344
+    },
+    {
+      "char_end": 17,
+      "char_start": 14,
+      "index": 3,
+      "raw_score": 24.305036,
+      "stiffness": 0.076272,
+      "text": " on",
+      "token_id": 580,
+      "z_score": -0.076272
+    },
+    {
+      "char_end": 19,
+      "char_start": 17,
+      "index": 4,
+      "raw_score": 24.568626,
+      "stiffness": -0.043791,
+      "text": " a",
+      "token_id": 496,
+      "z_score": 0.043791
+    },
+    {
+      "char_end": 25,
+      "char_start": 19,
+      "index": 5,
+      "raw_score": 26.62335,
+      "stiffness": -0.979698,
+      "text": " stone",
+      "token_id": 10810,
+      "z_score": 0.979698
+    },
+    {
+      "char_end": 32,
+      "char_start": 25,
+      "index": 6,
+      "raw_score": 30.130609,
+      "stiffness": -2.57722,
+      "text": " bridge",
+      "token_id": 11825,
+      "z_score": 2.57722
+    },
+    {
+      "char_end": 36,
+      "char_start": 32,
+      "index": 7,
+      "raw_score": 25.581428,
+      "stiffness": -0.505112,
+      "text": " and",
+      "token_id": 532,
+      "z_score": 0.505112
+    },
+    {
+      "char_end": 42,
+      "char_start": 36,
+      "index": 8,
+      "raw_score": 23.302722,
+      "stiffness": 0.532816,
+      "text": " cross",
+      "token_id": 4071,
+      "z_score": -0.532816
+    },
+    {
+      "char_end": 43,
+      "char_start": 42,
+      "index": 9,
+      "raw_score": 26.105163,
+      "stiffness": -0.743668,
+      "text": ",",
+      "token_id": 236764,
+      "z_score": 0.743668
+    },
+    {
+      "char_end": 47,
+      "char_start": 43,
+      "index": 10,
+      "raw_score": 24.51884,
+      "stiffness": -0.021114,
+      "text": " but",
+      "token_id": 840,
+      "z_score": 0.021114
+    },
+    {
+      "char_end": 52,
+      "char_start": 47,
+      "index": 11,
+      "raw_score": 25.490389,
+      "stiffness": -0.463645,
+      "text": " this",
+      "token_id": 672,
+      "z_score": 0.463645
+    },
+    {
+      "char_end": 57,
+      "char_start": 52,
+      "index": 12,
+      "raw_score": 28.401927,
+      "stiffness": -1.789822,
+      "text": " time",
+      "token_id": 990,
+      "z_score": 1.789822
+    },
+    {
+      "char_end": 63,
+      "char_start": 57,
+      "index": 13,
+      "raw_score": 24.325232,
+      "stiffness": 0.067073,
+      "text": " there",
+      "token_id": 993,
+      "z_score": -0.067073
+    },
+    {
+      "char_end": 67,
+      "char_start": 63,
+      "index": 14,
+      "raw_score": 25.967523,
+      "stiffness": -0.680974,
+      "text": " was",
+      "token_id": 691,
+      "z_score": 0.680974
+    },
+    {
+      "char_end": 70,
+      "char_start": 67,
+      "index": 15,
+      "raw_score": 30.35465,
+      "stiffness": -2.679268,
+      "text": " no",
+      "token_id": 951,
+      "z_score": 2.679268
+    },
+    {
+      "char_end": 74,
+      "char_start": 70,
+      "index": 16,
+      "raw_score": 29.281636,
+      "stiffness": -2.190521,
+      "text": " gap",
+      "token_id": 11302,
+      "z_score": 2.190521
+    },
+    {
+      "char_end": 77,
+      "char_start": 74,
+      "index": 17,
+      "raw_score": 32.225327,
+      "stiffness": -3.531344,
+      "text": " to",
+      "token_id": 531,
+      "z_score": 3.531344
+    },
+    {
+      "char_end": 86,
+      "char_start": 77,
+      "index": 18,
+      "raw_score": 28.296954,
+      "stiffness": -1.742008,
+      "text": " hesitate",
+      "token_id": 38376,
+      "z_score": 1.742008
+    },
+    {
+      "char_end": 87,
+      "char_start": 86,
+      "index": 19,
+      "raw_score": 29.467273,
+      "stiffness": -2.275077,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": 2.275077
+    }
+  ],
+  "type": "xray_document"
+}

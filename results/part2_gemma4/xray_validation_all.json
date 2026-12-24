@@ -1,0 +1,22 @@
+{
+  "type": "xray_validation_report",
+  "document_count": 120,
+  "total_tokens": 2198,
+  "error_token_count": 56,
+  "clean_token_count": 2142,
+  "error_span_auroc": 0.752259,
+  "mean_stiffness_error": 1.6427,
+  "mean_stiffness_clean": -0.24687,
+  "stiffness_lift": 1.88957,
+  "corr_token_char_len": -0.271736,
+  "corr_is_punctuation": 0.154226,
+  "corr_log_token_freq": 0.23393,
+  "error_counts_by_kind": {
+    "dangling_conjunction": 2,
+    "elder_honorific_downgrade": 4,
+    "hanja_paren_leak": 2,
+    "literal_sfx": 4,
+    "romanized_sfx": 4,
+    "untranslated_cjk": 2
+  }
+}
