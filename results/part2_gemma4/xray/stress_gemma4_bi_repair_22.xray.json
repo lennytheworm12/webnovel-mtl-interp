@@ -1,0 +1,197 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:gemma4_bi_repair:22",
+  "layer_index": 11,
+  "max_stiffness": 3.54305,
+  "mean_stiffness": -0.320893,
+  "metadata": {
+    "seg_index": "22",
+    "track": "gemma4_bi_repair"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 1.800546,
+  "text": "A true saber master does not make a loud scene before drawing their blade from the sheath.",
+  "tokens": [
+    {
+      "char_end": 1,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.693946,
+      "stiffness": 3.54305,
+      "text": "A",
+      "token_id": 236776,
+      "z_score": -3.54305
+    },
+    {
+      "char_end": 6,
+      "char_start": 1,
+      "index": 1,
+      "raw_score": 21.091536,
+      "stiffness": 1.53999,
+      "text": " true",
+      "token_id": 1847,
+      "z_score": -1.53999
+    },
+    {
+      "char_end": 12,
+      "char_start": 6,
+      "index": 2,
+      "raw_score": 20.821593,
+      "stiffness": 1.662947,
+      "text": " saber",
+      "token_id": 25589,
+      "z_score": -1.662947
+    },
+    {
+      "char_end": 19,
+      "char_start": 12,
+      "index": 3,
+      "raw_score": 20.519502,
+      "stiffness": 1.800546,
+      "text": " master",
+      "token_id": 7588,
+      "z_score": -1.800546
+    },
+    {
+      "char_end": 24,
+      "char_start": 19,
+      "index": 4,
+      "raw_score": 22.449718,
+      "stiffness": 0.921352,
+      "text": " does",
+      "token_id": 1677,
+      "z_score": -0.921352
+    },
+    {
+      "char_end": 28,
+      "char_start": 24,
+      "index": 5,
+      "raw_score": 22.203656,
+      "stiffness": 1.03343,
+      "text": " not",
+      "token_id": 711,
+      "z_score": -1.03343
+    },
+    {
+      "char_end": 33,
+      "char_start": 28,
+      "index": 6,
+      "raw_score": 23.163381,
+      "stiffness": 0.596285,
+      "text": " make",
+      "token_id": 1386,
+      "z_score": -0.596285
+    },
+    {
+      "char_end": 35,
+      "char_start": 33,
+      "index": 7,
+      "raw_score": 21.471358,
+      "stiffness": 1.366985,
+      "text": " a",
+      "token_id": 496,
+      "z_score": -1.366985
+    },
+    {
+      "char_end": 40,
+      "char_start": 35,
+      "index": 8,
+      "raw_score": 27.621988,
+      "stiffness": -1.434568,
+      "text": " loud",
+      "token_id": 18762,
+      "z_score": 1.434568
+    },
+    {
+      "char_end": 46,
+      "char_start": 40,
+      "index": 9,
+      "raw_score": 28.002093,
+      "stiffness": -1.607701,
+      "text": " scene",
+      "token_id": 8317,
+      "z_score": 1.607701
+    },
+    {
+      "char_end": 53,
+      "char_start": 46,
+      "index": 10,
+      "raw_score": 31.536975,
+      "stiffness": -3.217806,
+      "text": " before",
+      "token_id": 1680,
+      "z_score": 3.217806
+    },
+    {
+      "char_end": 61,
+      "char_start": 53,
+      "index": 11,
+      "raw_score": 28.80168,
+      "stiffness": -1.971905,
+      "text": " drawing",
+      "token_id": 10314,
+      "z_score": 1.971905
+    },
+    {
+      "char_end": 67,
+      "char_start": 61,
+      "index": 12,
+      "raw_score": 29.254761,
+      "stiffness": -2.17828,
+      "text": " their",
+      "token_id": 910,
+      "z_score": 2.17828
+    },
+    {
+      "char_end": 73,
+      "char_start": 67,
+      "index": 13,
+      "raw_score": 29.895115,
+      "stiffness": -2.469955,
+      "text": " blade",
+      "token_id": 26616,
+      "z_score": 2.469955
+    },
+    {
+      "char_end": 78,
+      "char_start": 73,
+      "index": 14,
+      "raw_score": 32.972631,
+      "stiffness": -3.871733,
+      "text": " from",
+      "token_id": 699,
+      "z_score": 3.871733
+    },
+    {
+      "char_end": 82,
+      "char_start": 78,
+      "index": 15,
+      "raw_score": 23.523709,
+      "stiffness": 0.432159,
+      "text": " the",
+      "token_id": 506,
+      "z_score": -0.432159
+    },
+    {
+      "char_end": 89,
+      "char_start": 82,
+      "index": 16,
+      "raw_score": 29.256976,
+      "stiffness": -2.179288,
+      "text": " sheath",
+      "token_id": 86036,
+      "z_score": 2.179288
+    },
+    {
+      "char_end": 90,
+      "char_start": 89,
+      "index": 17,
+      "raw_score": 23.905159,
+      "stiffness": 0.258412,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": -0.258412
+    }
+  ],
+  "type": "xray_document"
+}

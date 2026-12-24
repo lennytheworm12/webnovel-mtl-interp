@@ -1,0 +1,207 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:raw_mtl:00",
+  "layer_index": 11,
+  "max_stiffness": 3.773718,
+  "mean_stiffness": 0.850799,
+  "metadata": {
+    "seg_index": "0",
+    "track": "raw_mtl"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 3.632045,
+  "text": "Han Do-jin dreamed of a martial arts story, not imagining reality would be this harsh.",
+  "tokens": [
+    {
+      "char_end": 3,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.187529,
+      "stiffness": 3.773718,
+      "text": "Han",
+      "token_id": 55523,
+      "z_score": -3.773718
+    },
+    {
+      "char_end": 6,
+      "char_start": 3,
+      "index": 1,
+      "raw_score": 16.751427,
+      "stiffness": 3.516868,
+      "text": " Do",
+      "token_id": 3574,
+      "z_score": -3.516868
+    },
+    {
+      "char_end": 7,
+      "char_start": 6,
+      "index": 2,
+      "raw_score": 16.498563,
+      "stiffness": 3.632045,
+      "text": "-",
+      "token_id": 236772,
+      "z_score": -3.632045
+    },
+    {
+      "char_end": 10,
+      "char_start": 7,
+      "index": 3,
+      "raw_score": 17.679363,
+      "stiffness": 3.094202,
+      "text": "jin",
+      "token_id": 48113,
+      "z_score": -3.094202
+    },
+    {
+      "char_end": 18,
+      "char_start": 10,
+      "index": 4,
+      "raw_score": 20.188263,
+      "stiffness": 1.951422,
+      "text": " dreamed",
+      "token_id": 68121,
+      "z_score": -1.951422
+    },
+    {
+      "char_end": 21,
+      "char_start": 18,
+      "index": 5,
+      "raw_score": 22.292287,
+      "stiffness": 0.99306,
+      "text": " of",
+      "token_id": 529,
+      "z_score": -0.99306
+    },
+    {
+      "char_end": 23,
+      "char_start": 21,
+      "index": 6,
+      "raw_score": 22.924934,
+      "stiffness": 0.704895,
+      "text": " a",
+      "token_id": 496,
+      "z_score": -0.704895
+    },
+    {
+      "char_end": 31,
+      "char_start": 23,
+      "index": 7,
+      "raw_score": 22.218885,
+      "stiffness": 1.026494,
+      "text": " martial",
+      "token_id": 50165,
+      "z_score": -1.026494
+    },
+    {
+      "char_end": 36,
+      "char_start": 31,
+      "index": 8,
+      "raw_score": 20.782575,
+      "stiffness": 1.680719,
+      "text": " arts",
+      "token_id": 15653,
+      "z_score": -1.680719
+    },
+    {
+      "char_end": 42,
+      "char_start": 36,
+      "index": 9,
+      "raw_score": 26.283224,
+      "stiffness": -0.824773,
+      "text": " story",
+      "token_id": 3925,
+      "z_score": 0.824773
+    },
+    {
+      "char_end": 43,
+      "char_start": 42,
+      "index": 10,
+      "raw_score": 23.427506,
+      "stiffness": 0.475978,
+      "text": ",",
+      "token_id": 236764,
+      "z_score": -0.475978
+    },
+    {
+      "char_end": 47,
+      "char_start": 43,
+      "index": 11,
+      "raw_score": 23.251812,
+      "stiffness": 0.556006,
+      "text": " not",
+      "token_id": 711,
+      "z_score": -0.556006
+    },
+    {
+      "char_end": 57,
+      "char_start": 47,
+      "index": 12,
+      "raw_score": 28.670889,
+      "stiffness": -1.912332,
+      "text": " imagining",
+      "token_id": 107060,
+      "z_score": 1.912332
+    },
+    {
+      "char_end": 65,
+      "char_start": 57,
+      "index": 13,
+      "raw_score": 30.15991,
+      "stiffness": -2.590566,
+      "text": " reality",
+      "token_id": 9496,
+      "z_score": 2.590566
+    },
+    {
+      "char_end": 71,
+      "char_start": 65,
+      "index": 14,
+      "raw_score": 23.010112,
+      "stiffness": 0.666098,
+      "text": " would",
+      "token_id": 1093,
+      "z_score": -0.666098
+    },
+    {
+      "char_end": 74,
+      "char_start": 71,
+      "index": 15,
+      "raw_score": 25.035256,
+      "stiffness": -0.256336,
+      "text": " be",
+      "token_id": 577,
+      "z_score": 0.256336
+    },
+    {
+      "char_end": 79,
+      "char_start": 74,
+      "index": 16,
+      "raw_score": 22.503966,
+      "stiffness": 0.896642,
+      "text": " this",
+      "token_id": 672,
+      "z_score": -0.896642
+    },
+    {
+      "char_end": 85,
+      "char_start": 79,
+      "index": 17,
+      "raw_score": 26.377897,
+      "stiffness": -0.867896,
+      "text": " harsh",
+      "token_id": 31084,
+      "z_score": 0.867896
+    },
+    {
+      "char_end": 86,
+      "char_start": 85,
+      "index": 18,
+      "raw_score": 25.243238,
+      "stiffness": -0.35107,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": 0.35107
+    }
+  ],
+  "type": "xray_document"
+}

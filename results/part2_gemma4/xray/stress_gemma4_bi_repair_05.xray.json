@@ -1,0 +1,167 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:gemma4_bi_repair:05",
+  "layer_index": 11,
+  "max_stiffness": 3.612528,
+  "mean_stiffness": -0.629992,
+  "metadata": {
+    "seg_index": "5",
+    "track": "gemma4_bi_repair"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 3.443213,
+  "text": "Was this truly the regression that the old ones only whispered about in legends?",
+  "tokens": [
+    {
+      "char_end": 3,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.913131,
+      "stiffness": 3.443213,
+      "text": "Was",
+      "token_id": 31403,
+      "z_score": -3.443213
+    },
+    {
+      "char_end": 8,
+      "char_start": 3,
+      "index": 1,
+      "raw_score": 16.541412,
+      "stiffness": 3.612528,
+      "text": " this",
+      "token_id": 672,
+      "z_score": -3.612528
+    },
+    {
+      "char_end": 14,
+      "char_start": 8,
+      "index": 2,
+      "raw_score": 25.85963,
+      "stiffness": -0.63183,
+      "text": " truly",
+      "token_id": 9995,
+      "z_score": 0.63183
+    },
+    {
+      "char_end": 18,
+      "char_start": 14,
+      "index": 3,
+      "raw_score": 25.957842,
+      "stiffness": -0.676565,
+      "text": " the",
+      "token_id": 506,
+      "z_score": 0.676565
+    },
+    {
+      "char_end": 29,
+      "char_start": 18,
+      "index": 4,
+      "raw_score": 25.995082,
+      "stiffness": -0.693527,
+      "text": " regression",
+      "token_id": 21055,
+      "z_score": 0.693527
+    },
+    {
+      "char_end": 34,
+      "char_start": 29,
+      "index": 5,
+      "raw_score": 27.49871,
+      "stiffness": -1.378416,
+      "text": " that",
+      "token_id": 600,
+      "z_score": 1.378416
+    },
+    {
+      "char_end": 38,
+      "char_start": 34,
+      "index": 6,
+      "raw_score": 18.884568,
+      "stiffness": 2.545243,
+      "text": " the",
+      "token_id": 506,
+      "z_score": -2.545243
+    },
+    {
+      "char_end": 42,
+      "char_start": 38,
+      "index": 7,
+      "raw_score": 24.103303,
+      "stiffness": 0.16816,
+      "text": " old",
+      "token_id": 2255,
+      "z_score": -0.16816
+    },
+    {
+      "char_end": 47,
+      "char_start": 42,
+      "index": 8,
+      "raw_score": 30.459867,
+      "stiffness": -2.727194,
+      "text": " ones",
+      "token_id": 5906,
+      "z_score": 2.727194
+    },
+    {
+      "char_end": 52,
+      "char_start": 47,
+      "index": 9,
+      "raw_score": 26.522003,
+      "stiffness": -0.933535,
+      "text": " only",
+      "token_id": 1186,
+      "z_score": 0.933535
+    },
+    {
+      "char_end": 62,
+      "char_start": 52,
+      "index": 10,
+      "raw_score": 31.073449,
+      "stiffness": -3.006674,
+      "text": " whispered",
+      "token_id": 71787,
+      "z_score": 3.006674
+    },
+    {
+      "char_end": 68,
+      "char_start": 62,
+      "index": 11,
+      "raw_score": 33.69082,
+      "stiffness": -4.198862,
+      "text": " about",
+      "token_id": 1003,
+      "z_score": 4.198862
+    },
+    {
+      "char_end": 71,
+      "char_start": 68,
+      "index": 12,
+      "raw_score": 30.28714,
+      "stiffness": -2.648518,
+      "text": " in",
+      "token_id": 528,
+      "z_score": 2.648518
+    },
+    {
+      "char_end": 79,
+      "char_start": 71,
+      "index": 13,
+      "raw_score": 27.679247,
+      "stiffness": -1.460648,
+      "text": " legends",
+      "token_id": 48840,
+      "z_score": 1.460648
+    },
+    {
+      "char_end": 80,
+      "char_start": 79,
+      "index": 14,
+      "raw_score": 26.367712,
+      "stiffness": -0.863257,
+      "text": "?",
+      "token_id": 236881,
+      "z_score": 0.863257
+    }
+  ],
+  "type": "xray_document"
+}

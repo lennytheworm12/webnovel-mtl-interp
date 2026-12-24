@@ -133,7 +133,7 @@ def test_slop_tense_drift_and_mattr() -> None:
     assert (
         compute_narration_tense_drift(
             [
-                "Vincent walked into the cabin and sat down.",
+                "Do-jin walked into the cabin and sat down.",
                 "He looked at the ledger and closed the door.",
             ]
         )
@@ -142,7 +142,7 @@ def test_slop_tense_drift_and_mattr() -> None:
     assert (
         compute_narration_tense_drift(
             [
-                "Vincent walked into the cabin and sat down.",
+                "Do-jin walked into the cabin and sat down.",
                 "He walks toward the window and opens the shutter.",
             ]
         )

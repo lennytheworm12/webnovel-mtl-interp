@@ -1,0 +1,217 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:human_ref:16",
+  "layer_index": 11,
+  "max_stiffness": 4.852818,
+  "mean_stiffness": -0.334293,
+  "metadata": {
+    "seg_index": "16",
+    "track": "human_ref"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 3.700169,
+  "text": "\"Wait a minute, Senior Sister. Shouldn't we report this to the Magic Tower first?\"",
+  "tokens": [
+    {
+      "char_end": 1,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.349,
+      "stiffness": 3.700169,
+      "text": "\"",
+      "token_id": 236775,
+      "z_score": -3.700169
+    },
+    {
+      "char_end": 5,
+      "char_start": 1,
+      "index": 1,
+      "raw_score": 13.818434,
+      "stiffness": 4.852818,
+      "text": "Wait",
+      "token_id": 20470,
+      "z_score": -4.852818
+    },
+    {
+      "char_end": 7,
+      "char_start": 5,
+      "index": 2,
+      "raw_score": 15.96624,
+      "stiffness": 3.874513,
+      "text": " a",
+      "token_id": 496,
+      "z_score": -3.874513
+    },
+    {
+      "char_end": 14,
+      "char_start": 7,
+      "index": 3,
+      "raw_score": 26.60611,
+      "stiffness": -0.971845,
+      "text": " minute",
+      "token_id": 9641,
+      "z_score": 0.971845
+    },
+    {
+      "char_end": 15,
+      "char_start": 14,
+      "index": 4,
+      "raw_score": 19.767428,
+      "stiffness": 2.143108,
+      "text": ",",
+      "token_id": 236764,
+      "z_score": -2.143108
+    },
+    {
+      "char_end": 22,
+      "char_start": 15,
+      "index": 5,
+      "raw_score": 21.5712,
+      "stiffness": 1.321508,
+      "text": " Senior",
+      "token_id": 19563,
+      "z_score": -1.321508
+    },
+    {
+      "char_end": 29,
+      "char_start": 22,
+      "index": 6,
+      "raw_score": 24.186195,
+      "stiffness": 0.130403,
+      "text": " Sister",
+      "token_id": 55094,
+      "z_score": -0.130403
+    },
+    {
+      "char_end": 30,
+      "char_start": 29,
+      "index": 7,
+      "raw_score": 24.996284,
+      "stiffness": -0.238585,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": 0.238585
+    },
+    {
+      "char_end": 38,
+      "char_start": 30,
+      "index": 8,
+      "raw_score": 20.901464,
+      "stiffness": 1.626566,
+      "text": " Shouldn",
+      "token_id": 200734,
+      "z_score": -1.626566
+    },
+    {
+      "char_end": 39,
+      "char_start": 38,
+      "index": 9,
+      "raw_score": 23.543103,
+      "stiffness": 0.423325,
+      "text": "'",
+      "token_id": 236789,
+      "z_score": -0.423325
+    },
+    {
+      "char_end": 40,
+      "char_start": 39,
+      "index": 10,
+      "raw_score": 26.93887,
+      "stiffness": -1.123414,
+      "text": "t",
+      "token_id": 236745,
+      "z_score": 1.123414
+    },
+    {
+      "char_end": 43,
+      "char_start": 40,
+      "index": 11,
+      "raw_score": 31.914033,
+      "stiffness": -3.389552,
+      "text": " we",
+      "token_id": 692,
+      "z_score": 3.389552
+    },
+    {
+      "char_end": 50,
+      "char_start": 43,
+      "index": 12,
+      "raw_score": 30.639403,
+      "stiffness": -2.808971,
+      "text": " report",
+      "token_id": 2072,
+      "z_score": 2.808971
+    },
+    {
+      "char_end": 55,
+      "char_start": 50,
+      "index": 13,
+      "raw_score": 29.74259,
+      "stiffness": -2.400481,
+      "text": " this",
+      "token_id": 672,
+      "z_score": 2.400481
+    },
+    {
+      "char_end": 58,
+      "char_start": 55,
+      "index": 14,
+      "raw_score": 33.592155,
+      "stiffness": -4.153921,
+      "text": " to",
+      "token_id": 531,
+      "z_score": 4.153921
+    },
+    {
+      "char_end": 62,
+      "char_start": 58,
+      "index": 15,
+      "raw_score": 26.57168,
+      "stiffness": -0.956162,
+      "text": " the",
+      "token_id": 506,
+      "z_score": 0.956162
+    },
+    {
+      "char_end": 68,
+      "char_start": 62,
+      "index": 16,
+      "raw_score": 25.692591,
+      "stiffness": -0.555746,
+      "text": " Magic",
+      "token_id": 28406,
+      "z_score": 0.555746
+    },
+    {
+      "char_end": 74,
+      "char_start": 68,
+      "index": 17,
+      "raw_score": 29.178289,
+      "stiffness": -2.143447,
+      "text": " Tower",
+      "token_id": 25822,
+      "z_score": 2.143447
+    },
+    {
+      "char_end": 80,
+      "char_start": 74,
+      "index": 18,
+      "raw_score": 34.595046,
+      "stiffness": -4.610728,
+      "text": " first",
+      "token_id": 1171,
+      "z_score": 4.610728
+    },
+    {
+      "char_end": 82,
+      "char_start": 80,
+      "index": 19,
+      "raw_score": 27.558011,
+      "stiffness": -1.405426,
+      "text": "?\"",
+      "token_id": 7462,
+      "z_score": 1.405426
+    }
+  ],
+  "type": "xray_document"
+}

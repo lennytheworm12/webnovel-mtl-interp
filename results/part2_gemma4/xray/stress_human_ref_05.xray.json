@@ -1,0 +1,157 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:human_ref:05",
+  "layer_index": 11,
+  "max_stiffness": 2.315028,
+  "mean_stiffness": -0.722325,
+  "metadata": {
+    "seg_index": "5",
+    "track": "human_ref"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 2.235038,
+  "text": "Could this really be the regression the old elders whispered about in legends?",
+  "tokens": [
+    {
+      "char_end": 5,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 19.389991,
+      "stiffness": 2.315028,
+      "text": "Could",
+      "token_id": 30092,
+      "z_score": -2.315028
+    },
+    {
+      "char_end": 10,
+      "char_start": 5,
+      "index": 1,
+      "raw_score": 19.565602,
+      "stiffness": 2.235038,
+      "text": " this",
+      "token_id": 672,
+      "z_score": -2.235038
+    },
+    {
+      "char_end": 17,
+      "char_start": 10,
+      "index": 2,
+      "raw_score": 27.49101,
+      "stiffness": -1.374908,
+      "text": " really",
+      "token_id": 2126,
+      "z_score": 1.374908
+    },
+    {
+      "char_end": 20,
+      "char_start": 17,
+      "index": 3,
+      "raw_score": 31.79239,
+      "stiffness": -3.334145,
+      "text": " be",
+      "token_id": 577,
+      "z_score": 3.334145
+    },
+    {
+      "char_end": 24,
+      "char_start": 20,
+      "index": 4,
+      "raw_score": 31.166798,
+      "stiffness": -3.049194,
+      "text": " the",
+      "token_id": 506,
+      "z_score": 3.049194
+    },
+    {
+      "char_end": 35,
+      "char_start": 24,
+      "index": 5,
+      "raw_score": 22.708677,
+      "stiffness": 0.803398,
+      "text": " regression",
+      "token_id": 21055,
+      "z_score": -0.803398
+    },
+    {
+      "char_end": 39,
+      "char_start": 35,
+      "index": 6,
+      "raw_score": 22.491969,
+      "stiffness": 0.902106,
+      "text": " the",
+      "token_id": 506,
+      "z_score": -0.902106
+    },
+    {
+      "char_end": 43,
+      "char_start": 39,
+      "index": 7,
+      "raw_score": 20.052064,
+      "stiffness": 2.013459,
+      "text": " old",
+      "token_id": 2255,
+      "z_score": -2.013459
+    },
+    {
+      "char_end": 50,
+      "char_start": 43,
+      "index": 8,
+      "raw_score": 26.051278,
+      "stiffness": -0.719124,
+      "text": " elders",
+      "token_id": 60953,
+      "z_score": 0.719124
+    },
+    {
+      "char_end": 60,
+      "char_start": 50,
+      "index": 9,
+      "raw_score": 28.953999,
+      "stiffness": -2.041286,
+      "text": " whispered",
+      "token_id": 71787,
+      "z_score": 2.041286
+    },
+    {
+      "char_end": 66,
+      "char_start": 60,
+      "index": 10,
+      "raw_score": 31.40793,
+      "stiffness": -3.159027,
+      "text": " about",
+      "token_id": 1003,
+      "z_score": 3.159027
+    },
+    {
+      "char_end": 69,
+      "char_start": 66,
+      "index": 11,
+      "raw_score": 30.45185,
+      "stiffness": -2.723542,
+      "text": " in",
+      "token_id": 528,
+      "z_score": 2.723542
+    },
+    {
+      "char_end": 77,
+      "char_start": 69,
+      "index": 12,
+      "raw_score": 26.305862,
+      "stiffness": -0.835085,
+      "text": " legends",
+      "token_id": 48840,
+      "z_score": 0.835085
+    },
+    {
+      "char_end": 78,
+      "char_start": 77,
+      "index": 13,
+      "raw_score": 26.986854,
+      "stiffness": -1.14527,
+      "text": "?",
+      "token_id": 236881,
+      "z_score": 1.14527
+    }
+  ],
+  "type": "xray_document"
+}

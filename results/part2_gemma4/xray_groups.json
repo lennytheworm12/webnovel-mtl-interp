@@ -1,0 +1,166 @@
+[
+  {
+    "id": "pair_11",
+    "title": "1. Robotic SFX ('Shiver!') -> Natural Atmosphere (Before vs. After)",
+    "raw_ko": "오싹! 고요하던 안마당에 순식간에 음산한 한기가 스며들었다.",
+    "note": "Notice how the robotic MTL sound effect 'Shiver!' (and the token right after it) flashes bright red (+4.15σ / +5.07σ). Once rewritten into smooth narrative prose, the average stiffness drops from +0.49 to -0.95 (Mono-Repair) and -0.30 (Human Reference).",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:11"
+      },
+      {
+        "badge": "After · Gemma-4 Mono-Repair",
+        "badge_kind": "llm",
+        "doc_id": "stress:gemma4_mono_repair:11"
+      },
+      {
+        "badge": "Reference · Human Literary Prose",
+        "badge_kind": "good",
+        "doc_id": "stress:human_ref:11"
+      }
+    ]
+  },
+  {
+    "id": "pair_06",
+    "title": "2. Leaked Hanja '(內功)' in Raw MTL (Layer-11 Alarm Spotlight)",
+    "raw_ko": "단전 속에 깃든 내공(內功)이 당장이라도 터질 듯 끓어올랐다.",
+    "note": "This is the raw rough MTL (Before repair). Gemma's Layer-11 compass immediately flags the untranslated Hanja parenthetical '(內功)' and the following token ('in') at +4.02σ to +4.66σ. Scroll down to Step 2 (Passage #6) to see how causal steering transforms this exact Korean line into vivid literary English.",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:06"
+      }
+    ]
+  },
+  {
+    "id": "pair_07",
+    "title": "3. Literal Calque & Gloss ('knife guests (saber masters)') -> Clean Murim Prose",
+    "raw_ko": "삼베옷을 입은 저 조용한 사내가 실은 무림맹 십대 도객(刀客) 중 한 명이었다.",
+    "note": "Raw MTL mixes 'Wulin Alliance', literal 'knife guests', and a clunky parenthetical '(saber masters)' (avg +0.11). Both Bilingual Repair (-0.41) and Human Reference (-0.54) shift solidly green.",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:07"
+      },
+      {
+        "badge": "After · Gemma-4 Bilingual Repair",
+        "badge_kind": "llm",
+        "doc_id": "stress:gemma4_bi_repair:07"
+      },
+      {
+        "badge": "Reference · Human Literary Prose",
+        "badge_kind": "good",
+        "doc_id": "stress:human_ref:07"
+      }
+    ]
+  },
+  {
+    "id": "pair_22",
+    "title": "4. Broken Korean Idiom ('hit a big mouth') -> Natural Fiction",
+    "raw_ko": "진정한 도객은 칼집에서 칼을 뽑기도 전에 큰소리부터 치지 않는 법이다.",
+    "note": "Raw MTL translates 큰소리치다 ('to boast') word-for-word as 'hit a big mouth' (+0.61 avg stiffness). Bilingual Repair drops stiffness to -0.32 and Human Reference drops to -1.04.",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:22"
+      },
+      {
+        "badge": "After · Gemma-4 Bilingual Repair",
+        "badge_kind": "llm",
+        "doc_id": "stress:gemma4_bi_repair:22"
+      },
+      {
+        "badge": "Reference · Human Literary Prose",
+        "badge_kind": "good",
+        "doc_id": "stress:human_ref:22"
+      }
+    ]
+  },
+  {
+    "id": "pair_16",
+    "title": "5. Flat Speech Register ('Hey, senior sister.') -> Polite Honorific Voice",
+    "raw_ko": "\"잠깐만요, 사저. 이 일은 먼저 마탑에 보고드려야 하지 않을까요?\"",
+    "note": "Raw MTL flattens polite Korean speech (-죠?) into an abrupt 'Hey, senior sister' (+0.65 avg, peak +4.43). Restoring deferential voice cools the sentence to -0.08 (Bilingual Repair) and -0.33 (Human Reference).",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:16"
+      },
+      {
+        "badge": "After · Gemma-4 Bilingual Repair",
+        "badge_kind": "llm",
+        "doc_id": "stress:gemma4_bi_repair:16"
+      },
+      {
+        "badge": "Reference · Human Literary Prose",
+        "badge_kind": "good",
+        "doc_id": "stress:human_ref:16"
+      }
+    ]
+  },
+  {
+    "id": "pair_00",
+    "title": "6. Stiff Opening Clause & Genre Term -> Fluent Opening",
+    "raw_ko": "한도진은 선협 이야기를 꿈꿨지만, 현실이 이토록 가혹할 줄은 몰랐다.",
+    "note": "Raw MTL renders 선협 as generic 'martial arts' with a clunky participial clause (+0.85 avg). Bilingual Repair restores 'xianxia' and fluent past-perfect pacing (-0.19).",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:00"
+      },
+      {
+        "badge": "After · Gemma-4 Bilingual Repair",
+        "badge_kind": "llm",
+        "doc_id": "stress:gemma4_bi_repair:00"
+      },
+      {
+        "badge": "Reference · Human Literary Prose",
+        "badge_kind": "good",
+        "doc_id": "stress:human_ref:00"
+      }
+    ]
+  },
+  {
+    "id": "pair_05",
+    "title": "7. Parenthetical Gloss ('return (regression)') -> Clean Glossary",
+    "raw_ko": "이것이 정말 노인들이 전설로만 속삭이던 회귀(回歸)란 말인가?",
+    "note": "Notice how the parenthetical 'regression' spikes (+2.37σ) in the raw MTL duplicate 'return (regression)', then smooths out once the duplicate gloss is removed (-0.63 / -0.72).",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:05"
+      },
+      {
+        "badge": "After · Gemma-4 Bilingual Repair",
+        "badge_kind": "llm",
+        "doc_id": "stress:gemma4_bi_repair:05"
+      },
+      {
+        "badge": "Reference · Human Literary Prose",
+        "badge_kind": "good",
+        "doc_id": "stress:human_ref:05"
+      }
+    ]
+  },
+  {
+    "id": "pair_12",
+    "title": "8. Robotic SFX ('Startled!') in Raw MTL (Paired with Step-2 Steering Slider)",
+    "raw_ko": "흠칫! 돌기둥 너머에서 들려온 쇠붙이 긁히는 소리에 몸이 굳었다.",
+    "note": "Raw MTL opens with standalone 'Startled!' (+3.41σ) and triggers a +5.36σ alarm on the next token ('He'). Scroll to Step 2 (Passage #12) to watch α-steering erase the robotic SFX with zero retraining.",
+    "cards": [
+      {
+        "badge": "Before · Raw Rough MTL",
+        "badge_kind": "mtl",
+        "doc_id": "stress:raw_mtl:12"
+      }
+    ]
+  }
+]

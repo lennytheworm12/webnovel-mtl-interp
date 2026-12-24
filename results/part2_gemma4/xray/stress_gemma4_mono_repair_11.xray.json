@@ -1,0 +1,117 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:gemma4_mono_repair:11",
+  "layer_index": 11,
+  "max_stiffness": 3.887548,
+  "mean_stiffness": -0.947967,
+  "metadata": {
+    "seg_index": "11",
+    "track": "gemma4_mono_repair"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 0.437517,
+  "text": "The quiet yard suddenly plunged into darkness and chill.",
+  "tokens": [
+    {
+      "char_end": 3,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 15.937623,
+      "stiffness": 3.887548,
+      "text": "The",
+      "token_id": 818,
+      "z_score": -3.887548
+    },
+    {
+      "char_end": 9,
+      "char_start": 3,
+      "index": 1,
+      "raw_score": 26.19366,
+      "stiffness": -0.783978,
+      "text": " quiet",
+      "token_id": 12010,
+      "z_score": 0.783978
+    },
+    {
+      "char_end": 14,
+      "char_start": 9,
+      "index": 2,
+      "raw_score": 25.881732,
+      "stiffness": -0.641898,
+      "text": " yard",
+      "token_id": 16656,
+      "z_score": 0.641898
+    },
+    {
+      "char_end": 23,
+      "char_start": 14,
+      "index": 3,
+      "raw_score": 28.628832,
+      "stiffness": -1.893175,
+      "text": " suddenly",
+      "token_id": 15937,
+      "z_score": 1.893175
+    },
+    {
+      "char_end": 31,
+      "char_start": 23,
+      "index": 4,
+      "raw_score": 31.400534,
+      "stiffness": -3.155659,
+      "text": " plunged",
+      "token_id": 96756,
+      "z_score": 3.155659
+    },
+    {
+      "char_end": 36,
+      "char_start": 31,
+      "index": 5,
+      "raw_score": 29.581074,
+      "stiffness": -2.326912,
+      "text": " into",
+      "token_id": 1131,
+      "z_score": 2.326912
+    },
+    {
+      "char_end": 45,
+      "char_start": 36,
+      "index": 6,
+      "raw_score": 33.672169,
+      "stiffness": -4.190366,
+      "text": " darkness",
+      "token_id": 29151,
+      "z_score": 4.190366
+    },
+    {
+      "char_end": 49,
+      "char_start": 45,
+      "index": 7,
+      "raw_score": 26.995313,
+      "stiffness": -1.149123,
+      "text": " and",
+      "token_id": 532,
+      "z_score": 1.149123
+    },
+    {
+      "char_end": 55,
+      "char_start": 49,
+      "index": 8,
+      "raw_score": 23.733998,
+      "stiffness": 0.336375,
+      "text": " chill",
+      "token_id": 44323,
+      "z_score": -0.336375
+    },
+    {
+      "char_end": 56,
+      "char_start": 55,
+      "index": 9,
+      "raw_score": 23.511946,
+      "stiffness": 0.437517,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": -0.437517
+    }
+  ],
+  "type": "xray_document"
+}

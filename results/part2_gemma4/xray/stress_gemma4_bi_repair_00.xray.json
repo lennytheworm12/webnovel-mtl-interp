@@ -1,0 +1,247 @@
+{
+  "direction_label": "overall_caa",
+  "doc_id": "stress:gemma4_bi_repair:00",
+  "layer_index": 11,
+  "max_stiffness": 3.773718,
+  "mean_stiffness": -0.19384,
+  "metadata": {
+    "seg_index": "0",
+    "track": "gemma4_bi_repair"
+  },
+  "model_id": "google/gemma-4-E4B-it",
+  "p90_stiffness": 3.516868,
+  "text": "Han Do-jin had dreamed of tales of xianxia, but he never imagined reality would be so brutal.",
+  "tokens": [
+    {
+      "char_end": 3,
+      "char_start": 0,
+      "index": 0,
+      "raw_score": 16.187529,
+      "stiffness": 3.773718,
+      "text": "Han",
+      "token_id": 55523,
+      "z_score": -3.773718
+    },
+    {
+      "char_end": 6,
+      "char_start": 3,
+      "index": 1,
+      "raw_score": 16.751427,
+      "stiffness": 3.516868,
+      "text": " Do",
+      "token_id": 3574,
+      "z_score": -3.516868
+    },
+    {
+      "char_end": 7,
+      "char_start": 6,
+      "index": 2,
+      "raw_score": 16.498563,
+      "stiffness": 3.632045,
+      "text": "-",
+      "token_id": 236772,
+      "z_score": -3.632045
+    },
+    {
+      "char_end": 10,
+      "char_start": 7,
+      "index": 3,
+      "raw_score": 17.679363,
+      "stiffness": 3.094202,
+      "text": "jin",
+      "token_id": 48113,
+      "z_score": -3.094202
+    },
+    {
+      "char_end": 14,
+      "char_start": 10,
+      "index": 4,
+      "raw_score": 17.476134,
+      "stiffness": 3.186771,
+      "text": " had",
+      "token_id": 1053,
+      "z_score": -3.186771
+    },
+    {
+      "char_end": 22,
+      "char_start": 14,
+      "index": 5,
+      "raw_score": 24.795356,
+      "stiffness": -0.147064,
+      "text": " dreamed",
+      "token_id": 68121,
+      "z_score": 0.147064
+    },
+    {
+      "char_end": 25,
+      "char_start": 22,
+      "index": 6,
+      "raw_score": 27.091344,
+      "stiffness": -1.192864,
+      "text": " of",
+      "token_id": 529,
+      "z_score": 1.192864
+    },
+    {
+      "char_end": 31,
+      "char_start": 25,
+      "index": 7,
+      "raw_score": 26.284206,
+      "stiffness": -0.825221,
+      "text": " tales",
+      "token_id": 34123,
+      "z_score": 0.825221
+    },
+    {
+      "char_end": 34,
+      "char_start": 31,
+      "index": 8,
+      "raw_score": 26.782109,
+      "stiffness": -1.052011,
+      "text": " of",
+      "token_id": 529,
+      "z_score": 1.052011
+    },
+    {
+      "char_end": 36,
+      "char_start": 34,
+      "index": 9,
+      "raw_score": 21.231244,
+      "stiffness": 1.476355,
+      "text": " x",
+      "token_id": 1123,
+      "z_score": -1.476355
+    },
+    {
+      "char_end": 39,
+      "char_start": 36,
+      "index": 10,
+      "raw_score": 26.078775,
+      "stiffness": -0.731649,
+      "text": "ian",
+      "token_id": 1037,
+      "z_score": 0.731649
+    },
+    {
+      "char_end": 42,
+      "char_start": 39,
+      "index": 11,
+      "raw_score": 21.769422,
+      "stiffness": 1.23122,
+      "text": "xia",
+      "token_id": 61047,
+      "z_score": -1.23122
+    },
+    {
+      "char_end": 43,
+      "char_start": 42,
+      "index": 12,
+      "raw_score": 22.041117,
+      "stiffness": 1.107465,
+      "text": ",",
+      "token_id": 236764,
+      "z_score": -1.107465
+    },
+    {
+      "char_end": 47,
+      "char_start": 43,
+      "index": 13,
+      "raw_score": 23.002325,
+      "stiffness": 0.669645,
+      "text": " but",
+      "token_id": 840,
+      "z_score": -0.669645
+    },
+    {
+      "char_end": 50,
+      "char_start": 47,
+      "index": 14,
+      "raw_score": 23.958177,
+      "stiffness": 0.234263,
+      "text": " he",
+      "token_id": 668,
+      "z_score": -0.234263
+    },
+    {
+      "char_end": 56,
+      "char_start": 50,
+      "index": 15,
+      "raw_score": 28.954155,
+      "stiffness": -2.041356,
+      "text": " never",
+      "token_id": 2752,
+      "z_score": 2.041356
+    },
+    {
+      "char_end": 65,
+      "char_start": 56,
+      "index": 16,
+      "raw_score": 34.898208,
+      "stiffness": -4.748815,
+      "text": " imagined",
+      "token_id": 40850,
+      "z_score": 4.748815
+    },
+    {
+      "char_end": 73,
+      "char_start": 65,
+      "index": 17,
+      "raw_score": 28.539049,
+      "stiffness": -1.85228,
+      "text": " reality",
+      "token_id": 9496,
+      "z_score": 1.85228
+    },
+    {
+      "char_end": 79,
+      "char_start": 73,
+      "index": 18,
+      "raw_score": 27.208959,
+      "stiffness": -1.246436,
+      "text": " would",
+      "token_id": 1093,
+      "z_score": 1.246436
+    },
+    {
+      "char_end": 82,
+      "char_start": 79,
+      "index": 19,
+      "raw_score": 27.75088,
+      "stiffness": -1.493276,
+      "text": " be",
+      "token_id": 577,
+      "z_score": 1.493276
+    },
+    {
+      "char_end": 85,
+      "char_start": 82,
+      "index": 20,
+      "raw_score": 34.330759,
+      "stiffness": -4.490348,
+      "text": " so",
+      "token_id": 834,
+      "z_score": 4.490348
+    },
+    {
+      "char_end": 92,
+      "char_start": 85,
+      "index": 21,
+      "raw_score": 33.409093,
+      "stiffness": -4.070538,
+      "text": " brutal",
+      "token_id": 40097,
+      "z_score": 4.070538
+    },
+    {
+      "char_end": 93,
+      "char_start": 92,
+      "index": 22,
+      "raw_score": 29.936933,
+      "stiffness": -2.489002,
+      "text": ".",
+      "token_id": 236761,
+      "z_score": 2.489002
+    }
+  ],
+  "type": "xray_document"
+}

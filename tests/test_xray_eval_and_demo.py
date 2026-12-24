@@ -189,9 +189,21 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
         ),
     )
 
+    xray_groups = [
+        {
+            "id": "pair_demo",
+            "title": "Demo Before vs. After",
+            "raw_ko": "오싹! 고요하던 안마당에 한기가 스며들었다.",
+            "note": "Check Shiver! turning green.",
+            "cards": [
+                {"badge": "Before · Raw Rough MTL", "badge_kind": "mtl", "doc_id": "demo_1"},
+            ],
+        }
+    ]
     rendered = demo_renderer.render_xray_demo_html(
         title="Translationese <X-Ray> Demo",
         xray_docs=[xdoc],
+        xray_groups=xray_groups,
         alpha_gallery=gallery,
         probe_sweep=probe_sweep,
         sae_catalog=sae_cat,
@@ -204,3 +216,7 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
     assert 'class="auroc-svg"' in rendered
     assert 'id="alpha-slider"' in rendered
     assert 'id="sae-section"' in rendered
+    assert 'id="xray-grid"' in rendered
+    assert 'class="how-box"' in rendered
+    assert "Before · Raw Rough MTL" in rendered
+    assert "hl-bad" in rendered
