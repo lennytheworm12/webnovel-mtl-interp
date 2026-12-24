@@ -2,6 +2,8 @@
 
 **MTL-Repair Benchmarks, Residual-Stream Translationese X-Ray, Causal Activation Steering, and Tiny Top-K SAE Feature Discovery for Korean-to-English Webnovel Translation**
 
+**[Live Interactive Demo (GitHub Pages)](https://lennytheworm12.github.io/webnovel-mtl-interp/)** — explore the token-level Translationese X-Ray, live $\alpha$-slider causal steering gallery, 42-layer OOD AUROC curve, 3×3 sub-factor cosine matrix, and `L11` Top-K SAE feature explorer directly in your browser.
+
 > **Privacy boundary:** This public repository contains only pure library code, unit tests, original synthetic Korean benchmarks (`benchmarks/`), reproducible experiment scripts (`scripts/`), and aggregate evaluation reports (`results/`). No copyrighted novel raws, private chapters, API keys, or model weights are tracked.
 
 ---
