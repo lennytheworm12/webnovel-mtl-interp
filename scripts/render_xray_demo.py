@@ -28,6 +28,11 @@ if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
 from webnovel_tl.interp import XRayDocument, assert_valid_xray_document, load_xray_json  # noqa: E402
+from webnovel_tl.neurons import (  # noqa: E402
+    NeuronPoleCatalog,
+    assert_valid_neuron_pole_catalog,
+    load_neuron_pole_catalog_json,
+)
 from webnovel_tl.sae import SAEFeatureCatalog, assert_valid_sae_catalog, load_sae_catalog_json  # noqa: E402
 
 
@@ -107,6 +112,10 @@ def render_xray_demo_html(
     alpha_gallery: Sequence[Mapping[str, Any]] = (),
     probe_sweep: Mapping[str, Any] | None = None,
     sae_catalog: SAEFeatureCatalog | None = None,
+    neuron_catalogs: Sequence[NeuronPoleCatalog] = (),
+    tail_kl_reports: Sequence[Mapping[str, Any]] = (),
+    neuron_eval_stress: Mapping[str, Any] | None = None,
+    neuron_eval_continuity: Mapping[str, Any] | None = None,
     repo_url: str = "https://github.com/lennytheworm12/webnovel-mtl-interp",
 ) -> str:
     """Build a complete self-contained HTML string from verified interpretability artifacts."""
@@ -116,6 +125,8 @@ def render_xray_demo_html(
         assert_valid_xray_document(doc)
     if sae_catalog is not None:
         assert_valid_sae_catalog(sae_catalog)
+    for ncat in neuron_catalogs:
+        assert_valid_neuron_pole_catalog(ncat)
 
     # Auto-synthesize simple single-document groups when explicit Before/After groups aren't supplied.
     resolved_groups: list[dict[str, Any]]
@@ -139,6 +150,42 @@ def render_xray_demo_html(
             for doc in xray_docs
         ]
 
+    def _compact_neuron_catalog(ncat: NeuronPoleCatalog, per_pol: int = 8) -> dict[str, Any]:
+        stiff = [p.to_dict() for p in ncat.poles if p.polarity == "stiff_mtl"][:per_pol]
+        good = [p.to_dict() for p in ncat.poles if p.polarity == "natural_prose"][:per_pol]
+        return {
+            "layer_index": ncat.layer_index,
+            "mlp_dim": ncat.mlp_dim,
+            "sparse_eval_curve": [pt.to_dict() for pt in ncat.sparse_eval_curve],
+            "poles": stiff + good,
+        }
+
+    def _compact_eval_tracks(raw_eval: Mapping[str, Any] | None) -> list[dict[str, Any]]:
+        if not raw_eval:
+            return []
+        rows = []
+        for tr in raw_eval.get("tracks", ()):
+            lbl = str(tr.get("label", ""))
+            if lbl == "mtl":
+                continue
+            rub = tr.get("rubric") or {}
+            pw = tr.get("pairwise") or {}
+            rows.append(
+                {
+                    "label": lbl,
+                    "judge": rub.get("judge_score"),
+                    "fluency": rub.get("english_fluency"),
+                    "voice": rub.get("dialogue_voice"),
+                    "idiom": rub.get("idiom_fidelity"),
+                    "continuity": rub.get("cross_chunk_continuity"),
+                    "no_omit": rub.get("no_omission_hallucination"),
+                    "win_rate": pw.get("win_rate"),
+                    "ci_low": pw.get("ci_low"),
+                    "ci_high": pw.get("ci_high"),
+                }
+            )
+        return rows
+
     payload = {
         "xray_docs": {d.doc_id: d.to_dict() for d in xray_docs},
         "xray_groups": resolved_groups,
@@ -146,6 +193,12 @@ def render_xray_demo_html(
         "cosine_matrix": (probe_sweep or {}).get("subfactor_cosine_matrix", {}),
         "sae_features": [f.to_dict() for f in sae_catalog.features] if sae_catalog else [],
         "sae_training": sae_catalog.training.to_dict() if sae_catalog else None,
+        "neuron_catalogs": [_compact_neuron_catalog(nc) for nc in neuron_catalogs],
+        "tail_kl": [dict(k) for k in tail_kl_reports],
+        "neuron_eval": {
+            "stress": _compact_eval_tracks(neuron_eval_stress),
+            "continuity": _compact_eval_tracks(neuron_eval_continuity),
+        },
     }
     probe_svg = _render_probe_svg((probe_sweep or {}).get("layers", ()))
     escaped_title = html.escape(title)
@@ -234,6 +287,47 @@ def render_xray_demo_html(
       <div id="sae-list"></div>
     </section>"""
         if sae_catalog is not None
+        else ""
+    )
+
+    neuron_section = (
+        """
+    <section class="card" id="neuron-section">
+      <div class="sec-kicker">Step 5 &middot; Empirical Showdown: Goodfire (&ldquo;Neurons Are Clean&rdquo;) vs. Leo Gao (SAE / Superposition)</div>
+      <h2>Raw Gated-MLP Neuron-Poles vs. Top-K SAE vs. Dense CAA</h2>
+      <p class="sub">
+        Do we even need an SAE or dense residual vector, or do native gated-MLP <strong>neuron-poles</strong>
+        (<code>+pole</code> / <code>&minus;pole</code> right before <code>mlp.down_proj</code>) already cleanly separate and control translationese?
+        We tested <strong>20,480 raw neuron-poles</strong> on Layers 11 &amp; 26 head-to-head against our SAE and Dense CAA on the exact same <code>gemini-decision-2</code> benchmarks.
+      </p>
+      <div class="proof-strip" style="margin-bottom:14px">
+        <div class="proof-item good">
+          <strong>Where Goodfire Held Up (Statistical &amp; Tail Sparsity):</strong>
+          At L11, the top <strong>5% (<code>p95</code>)</strong> spikes carry <strong>62.8%</strong> of full pole-ablation KL (<code>28.7%</code> in top 1%),
+          and 128 raw poles hit <strong>0.784</strong> eval AUROC. At L26, just <strong>4 raw poles</strong> hit <strong>0.741</strong> OOD Stress AUROC (<code>0.790</code> at K=128) and trigger <strong>9&times;</strong> more KL than random poles.
+        </div>
+        <div class="proof-item bad">
+          <strong>Where Leo Gao / Superposition Won (Causal &amp; Readability):</strong>
+          Raw L11 neurons fire densely (<code>33&ndash;73%</code> of tokens vs. <code>&lt;3%</code> for SAE features) with small per-neuron CAA overlap (<code>|cos| &approx; 0.08&ndash;0.14</code>).
+          Causally, <strong>all 19 native neuron-pole ablation &amp; steering arms sat at 47&ndash;53% win rate</strong> (matching random controls), while <strong>Dense CAA</strong> hit <strong>57.9%&ndash;67.8%</strong> on Stress and <strong>66.8%</strong> on unseen Continuity!
+        </div>
+      </div>
+      <div class="kl-grid" id="neuron-kl-grid"></div>
+      <div class="sae-tabs" id="neuron-eval-tabs">
+        <button class="tab active" data-suite="stress">Causal Showdown: Stress (24 segs)</button>
+        <button class="tab" data-suite="continuity">Causal Showdown: Unseen Continuity (48 segs)</button>
+      </div>
+      <div class="table-scroll"><table class="showdown" id="neuron-showdown-tbl"></table></div>
+      <h3 style="margin:18px 0 6px;font-size:1.02rem;">Inspect Native MLP Neuron-Poles (Backward + Forward Next-Token Context &amp; Logit Lens)</h3>
+      <p class="sub" style="margin-bottom:10px;">Compare raw neuron firing density and multilingual logit-lens tokens against the sparse Top-K SAE features in Step 4.</p>
+      <div class="sae-tabs" id="neuron-layer-tabs"></div>
+      <div class="sae-tabs" id="neuron-pol-tabs">
+        <button class="tab active" data-npol="stiff_mtl">Stiff MTL Neuron-Poles (d &gt; 0, Negative CAA cos)</button>
+        <button class="tab" data-npol="natural_prose">Natural Prose Neuron-Poles (d &lt; 0, Positive CAA cos)</button>
+      </div>
+      <div id="neuron-list"></div>
+    </section>"""
+        if neuron_catalogs
         else ""
     )
 
@@ -360,6 +454,19 @@ def render_xray_demo_html(
     color: #cbd5e1; margin: 5px 0; line-height: 1.5; }}
   .hl-bad {{ background: rgba(239,68,68,0.38); color: #fff; padding: 1px 4px; border-radius: 4px; font-weight: 700; }}
   .hl-good {{ background: rgba(34,197,94,0.35); color: #fff; padding: 1px 4px; border-radius: 4px; font-weight: 700; }}
+  .kl-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-bottom: 14px; }}
+  .kl-box {{ background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.84rem; color: #cbd5e1; }}
+  .kl-box strong {{ color: var(--text); }}
+  .table-scroll {{ overflow-x: auto; margin-bottom: 12px; }}
+  table.showdown {{ width: 100%; border-collapse: collapse; font-size: 0.83rem; }}
+  table.showdown th, table.showdown td {{ border: 1px solid var(--border); padding: 6px 9px; text-align: right; white-space: nowrap; }}
+  table.showdown th:first-child, table.showdown td:first-child {{ text-align: left; }}
+  table.showdown th {{ background: var(--panel); color: #cbd5e1; }}
+  table.showdown tr.winner {{ background: rgba(34,197,94,0.11); }}
+  table.showdown tr.base-row {{ background: rgba(56,189,248,0.08); }}
+  .ll-row {{ font-size: 0.8rem; color: var(--muted); margin: 4px 0 6px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }}
+  .tok-chip {{ background: #1e293b; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; color: #e2e8f0; }}
+  .next-tag {{ color: #38bdf8; font-weight: 600; margin-left: 6px; }}
 </style>
 </head>
 <body>
@@ -422,6 +529,7 @@ def render_xray_demo_html(
   {gallery_section}
   {probe_section}
   {sae_section}
+  {neuron_section}
 </div>
 <script>
 const DATA = {data_json};
@@ -708,6 +816,179 @@ function renderXRayGroup(idx) {{
   }});
   draw("stiff_mtl");
 }})();
+
+(function initNeurons() {{
+  if (!DATA.neuron_catalogs || !DATA.neuron_catalogs.length) return;
+  const klGrid = document.getElementById("neuron-kl-grid");
+  const evalTbl = document.getElementById("neuron-showdown-tbl");
+  const layerTabs = document.getElementById("neuron-layer-tabs");
+  const listEl = document.getElementById("neuron-list");
+
+  function appendHighlighted(parent, snippet, pol) {{
+    const parts = snippet.split(/(\\[\\[.*?\\]\\])/g);
+    parts.forEach((part) => {{
+      if (part.startsWith("[[") && part.endsWith("]]")) {{
+        const span = document.createElement("span");
+        span.className = pol === "stiff_mtl" ? "hl-bad" : "hl-good";
+        span.textContent = part.slice(2, -2);
+        parent.appendChild(span);
+      }} else {{
+        parent.appendChild(document.createTextNode(part));
+      }}
+    }});
+  }}
+
+  if (klGrid) {{
+    klGrid.innerHTML = "";
+    DATA.neuron_catalogs.forEach((cat) => {{
+      const kl = (DATA.tail_kl || []).find((k) => k.layer_index === cat.layer_index);
+      const lastPt = (cat.sparse_eval_curve || []).slice(-1)[0];
+      const firstPt = (cat.sparse_eval_curve || [])[0];
+      const box = document.createElement("div");
+      box.className = "kl-box";
+      let htmlParts = `<strong>Layer ${{cat.layer_index}} Native MLP (${{cat.mlp_dim.toLocaleString()}} neurons = ${{(cat.mlp_dim * 2).toLocaleString()}} poles)</strong><br/>`;
+      if (firstPt && lastPt) {{
+        htmlParts += `Sparse AUROC: <strong>K=${{firstPt.top_k}}</strong> &rarr; eval ${{firstPt.eval_auroc_full.toFixed(3)}}` +
+          (firstPt.ood_auroc_full != null ? ` (OOD ${{firstPt.ood_auroc_full.toFixed(3)}})` : "") +
+          ` &middot; <strong>K=${{lastPt.top_k}}</strong> &rarr; eval ${{lastPt.eval_auroc_full.toFixed(3)}} (p99 tail ${{lastPt.eval_auroc_tail_p99.toFixed(3)}}` +
+          (lastPt.ood_auroc_full != null ? `, OOD ${{lastPt.ood_auroc_full.toFixed(3)}}` : "") + `)<br/>`;
+      }}
+      if (kl) {{
+        const ratio = kl.kl_bad_random_full > 1e-9 ? (kl.kl_bad_full / kl.kl_bad_random_full).toFixed(1) : "n/a";
+        htmlParts += `KL Extreme Sparsity (top ${{kl.top_k}} stiff poles): <strong>${{(kl.kl_bad_p99_fraction * 100).toFixed(1)}}%</strong> in top 1% (p99), <strong>${{(kl.kl_bad_p95_fraction * 100).toFixed(1)}}%</strong> in top 5% (p95) &middot; <strong>${{ratio}}&times;</strong> random-pole KL`;
+      }}
+      box.innerHTML = htmlParts;
+      klGrid.appendChild(box);
+    }});
+  }}
+
+  function drawEvalTable(suite) {{
+    if (!evalTbl) return;
+    const rows = (DATA.neuron_eval && DATA.neuron_eval[suite]) || [];
+    if (!rows.length) {{
+      evalTbl.innerHTML = "";
+      return;
+    }}
+    const isCont = suite === "continuity";
+    evalTbl.innerHTML = "";
+    const thead = document.createElement("tr");
+    const cols = isCont
+      ? ["Method / Arm", "Judge (0-100)", "Continuity", "Fluency", "Voice", "Win% vs Base [95% CI]"]
+      : ["Method / Arm", "Judge (0-100)", "Idiom", "Fluency", "Voice", "No-Omit %", "Win% vs Base [95% CI]"];
+    cols.forEach((c) => {{
+      const th = document.createElement("th");
+      th.textContent = c;
+      thead.appendChild(th);
+    }});
+    evalTbl.appendChild(thead);
+    rows.forEach((r) => {{
+      const tr = document.createElement("tr");
+      if (r.label.startsWith("Dense CAA")) tr.className = "winner";
+      else if (r.label.startsWith("FS Base")) tr.className = "base-row";
+      const ci = (r.ci_low != null && r.ci_high != null) ? ` [${{r.ci_low.toFixed(1)}}–${{r.ci_high.toFixed(1)}}%]` : "";
+      const winStr = r.win_rate != null ? `${{r.win_rate.toFixed(1)}}%${{ci}}` : "-";
+      const cells = isCont
+        ? [r.label, r.judge != null ? r.judge.toFixed(2) : "-", r.continuity != null ? r.continuity.toFixed(2) : "-", r.fluency != null ? r.fluency.toFixed(2) : "-", r.voice != null ? r.voice.toFixed(2) : "-", winStr]
+        : [r.label, r.judge != null ? r.judge.toFixed(2) : "-", r.idiom != null ? r.idiom.toFixed(2) : "-", r.fluency != null ? r.fluency.toFixed(2) : "-", r.voice != null ? r.voice.toFixed(2) : "-", r.no_omit != null ? `${{(r.no_omit * 100).toFixed(1)}}%` : "-", winStr];
+      cells.forEach((val, idx) => {{
+        const td = document.createElement("td");
+        if (idx === 0 || idx === 1) {{
+          const st = document.createElement("strong");
+          st.textContent = val;
+          td.appendChild(st);
+        }} else {{
+          td.textContent = val;
+        }}
+        tr.appendChild(td);
+      }});
+      evalTbl.appendChild(tr);
+    }});
+  }}
+
+  document.querySelectorAll("#neuron-eval-tabs .tab").forEach((btn) => {{
+    btn.addEventListener("click", () => {{
+      document.querySelectorAll("#neuron-eval-tabs .tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      drawEvalTable(btn.dataset.suite);
+    }});
+  }});
+  drawEvalTable("stress");
+
+  let activeLayer = DATA.neuron_catalogs[0].layer_index;
+  let activePol = "stiff_mtl";
+
+  function drawPoles() {{
+    const cat = DATA.neuron_catalogs.find((c) => c.layer_index === activeLayer) || DATA.neuron_catalogs[0];
+    listEl.innerHTML = "";
+    cat.poles.filter((p) => p.polarity === activePol).slice(0, 6).forEach((p) => {{
+      const card = document.createElement("div");
+      card.className = "sae-card";
+      const hd = document.createElement("div");
+      hd.className = "sae-head";
+      hd.innerHTML =
+        `<strong>Layer ${{cat.layer_index}} &middot; ${{p.pole_label}}</strong>` +
+        `<span>d=${{p.cohens_d >= 0 ? "+" : ""}}${{p.cohens_d.toFixed(3)}} &middot; CAA cos=${{p.caa_cosine >= 0 ? "+" : ""}}${{p.caa_cosine.toFixed(3)}} &middot; ` +
+        `fires on ${{(p.fire_rate_bad * 100).toFixed(1)}}% MTL vs ${{(p.fire_rate_good * 100).toFixed(1)}}% prose &middot; p99=${{p.p99.toFixed(2)}}</span>`;
+      card.appendChild(hd);
+      if (p.top_promoted_tokens && p.top_promoted_tokens.length) {{
+        const ll = document.createElement("div");
+        ll.className = "ll-row";
+        const lbl = document.createElement("span");
+        lbl.textContent = "Logit Lens promotes next:";
+        ll.appendChild(lbl);
+        p.top_promoted_tokens.slice(0, 6).forEach((tok) => {{
+          const chip = document.createElement("span");
+          chip.className = "tok-chip";
+          chip.textContent = tok;
+          ll.appendChild(chip);
+        }});
+        card.appendChild(ll);
+      }}
+      (p.examples || []).slice(0, 3).forEach((ex) => {{
+        const row = document.createElement("div");
+        row.className = "sae-ex";
+        const act = document.createElement("span");
+        act.style.color = "#64748b";
+        act.textContent = `[act ${{ex.activation.toFixed(2)}}] `;
+        row.appendChild(act);
+        appendHighlighted(row, ex.context_snippet, activePol);
+        if (ex.next_token_text) {{
+          const nxt = document.createElement("span");
+          nxt.className = "next-tag";
+          nxt.textContent = `→ next: "${{ex.next_token_text}}"`;
+          row.appendChild(nxt);
+        }}
+        card.appendChild(row);
+      }});
+      listEl.appendChild(card);
+    }});
+  }}
+
+  if (layerTabs) {{
+    layerTabs.innerHTML = "";
+    DATA.neuron_catalogs.forEach((cat, i) => {{
+      const btn = document.createElement("button");
+      btn.className = "tab" + (i === 0 ? " active" : "");
+      btn.textContent = `Layer ${{cat.layer_index}} Native MLP`;
+      btn.addEventListener("click", () => {{
+        layerTabs.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLayer = cat.layer_index;
+        drawPoles();
+      }});
+      layerTabs.appendChild(btn);
+    }});
+  }}
+  document.querySelectorAll("#neuron-pol-tabs .tab").forEach((btn) => {{
+    btn.addEventListener("click", () => {{
+      document.querySelectorAll("#neuron-pol-tabs .tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activePol = btn.dataset.npol;
+      drawPoles();
+    }});
+  }});
+  drawPoles();
+}})();
 </script>
 </body>
 </html>
@@ -721,6 +1002,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--gallery-json", default=None, help="Optional alpha-slider gallery JSON.")
     parser.add_argument("--probe-sweep-json", default=None, help="Optional probe_sweep_*.json.")
     parser.add_argument("--sae-catalog-json", default=None, help="Optional sae_catalog_*.json.")
+    parser.add_argument("--neuron-catalog-json", action="append", default=[], help="Optional neuron_poles_*.json (repeatable).")
+    parser.add_argument("--tail-kl-json", action="append", default=[], help="Optional tail_kl_*.json (repeatable).")
+    parser.add_argument("--neuron-eval-stress-json", default=None, help="Optional eval_neurons_stress.json.")
+    parser.add_argument("--neuron-eval-continuity-json", default=None, help="Optional eval_neurons_continuity.json.")
     parser.add_argument("--title", default="Translationese X-Ray & Causal Steering Demo")
     parser.add_argument("--output-html", required=True)
     args = parser.parse_args(argv)
@@ -748,6 +1033,24 @@ def main(argv: list[str] | None = None) -> int:
         if args.sae_catalog_json
         else None
     )
+    neuron_catalogs = [
+        load_neuron_pole_catalog_json(Path(p).read_text(encoding="utf-8-sig"))
+        for p in args.neuron_catalog_json
+    ]
+    tail_kl_reports = [
+        json.loads(Path(p).read_text(encoding="utf-8-sig"))
+        for p in args.tail_kl_json
+    ]
+    neuron_eval_stress = (
+        json.loads(Path(args.neuron_eval_stress_json).read_text(encoding="utf-8-sig"))
+        if args.neuron_eval_stress_json
+        else None
+    )
+    neuron_eval_continuity = (
+        json.loads(Path(args.neuron_eval_continuity_json).read_text(encoding="utf-8-sig"))
+        if args.neuron_eval_continuity_json
+        else None
+    )
 
     rendered = render_xray_demo_html(
         title=args.title,
@@ -756,6 +1059,10 @@ def main(argv: list[str] | None = None) -> int:
         alpha_gallery=gallery,
         probe_sweep=probe_sweep,
         sae_catalog=sae_catalog,
+        neuron_catalogs=neuron_catalogs,
+        tail_kl_reports=tail_kl_reports,
+        neuron_eval_stress=neuron_eval_stress,
+        neuron_eval_continuity=neuron_eval_continuity,
     )
     out_path = Path(args.output_html)
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -132,11 +132,38 @@ Trained `TopKSAE(2560 -> 10240, k=32, AuxK=64)` over `80,000` `L11` token activa
 - **`#2424` / `#8316` (`natural_prose`, up to 7.0× higher on good):** natural English contractions (`It'[[s]]`) avoided by stiff MTL—directly echoed by `L11 +0.12` rewriting `"does not make a loud commotion"` $\to$ `"doesn't make a scene"`.
 
 ### 5. Interactive Standalone HTML Demo (`docs/index.html`)
-Open [`docs/index.html`](docs/index.html) directly in any browser (or enable **GitHub Pages → `main` / `/docs`**) to explore:
-1. **Interactive Translationese X-Ray** (`14` synthetic Stress passages with token hover projections),
+Open [`docs/index.html`](docs/index.html) directly in any browser (or visit **[GitHub Pages](https://lennytheworm12.github.io/webnovel-mtl-interp/)**) to explore:
+1. **Interactive Before/After Translationese X-Ray** (paired synthetic Stress passages with token hover verdicts & plain-English guide),
 2. **Live $\alpha$-Slider Gallery** (`L11 -0.20` $\to$ `Base` $\to$ `L11 +0.12` $\to$ `L26 +0.06` $\to$ `Human`),
-3. **42-Layer OOD Probe AUROC Chart & 3×3 Sub-Factor Cosine Matrix**, and
-4. **Top-K SAE Monosemantic Feature Explorer**.
+3. **42-Layer OOD Probe AUROC Chart & 3×3 Sub-Factor Cosine Matrix**,
+4. **Top-K SAE Monosemantic Feature Explorer**, and
+5. **Native Gated-MLP Neuron-Poles vs. Top-K SAE vs. Dense CAA Showdown** (Goodfire vs. Leo Gao empirical test).
+
+---
+
+## Experiment 3 — Goodfire (*"Neurons Are Clean"*) vs. Leo Gao (SAE / Superposition) Empirical Showdown
+
+Inspired by Goodfire's *"Neurons as an Interpretable Basis"* (Nov 2026) and Leo Gao's SAE/superposition rebuttal, we tested whether native gated-MLP **neuron-poles** (`+pole` / `-pole` hooked directly at `mlp.down_proj` input, `mlp_dim = 10,240` $\to$ `20,480` poles per layer) can match or replace our Top-K SAE and Dense CAA steering on `Gemma-4-E4B-it` (`results/part3_neurons/`):
+
+### 1. Statistical & KL Extreme-Sparsity Results (Where Goodfire Held Up)
+- **Layer 11 (`L11`):** Just `128` raw neuron-poles reach **`0.784`** held-out eval AUROC (`0.707` OOD Stress), and **100% of top stiff poles align negatively with Dense CAA (`cos = -0.06..-0.13`)** while **100% of top natural poles align positively (`cos = +0.01..+0.14`)**. Ablating top-32 stiff poles **only on their top `5%` (`p95`) extreme spikes** accounts for **`62.8%`** of full pole-ablation output KL (`28.7%` in the top `1%` `p99` alone).
+- **Layer 26 (`L26`):** Just **4 raw neuron-poles** reach **`0.741`** OOD Stress AUROC (`128` poles $\to$ **`0.790`**), the **`p99` extreme tail alone (`0.686`) outperforms full activations (`0.668`)** on eval AUROC, and ablating top-32 stiff poles causes **`9.0×` more output KL than 32 random poles** (`0.00036` vs `0.00004`).
+
+### 2. Causal Downstream Showdown (`gemini-decision-2`, Anchor = `FS Base (0.0)`) — Where Leo Gao / Superposition Won
+
+| Method / Arm (`0` weight updates) | Stress Judge | Stress Voice | Stress Win% | Continuity Judge | Continuity Voice | Continuity Win% `[95% CI]` |
+| :--- | ---: | ---: | ---: | ---: | ---: | --- |
+| `FS Base (0.0)` *(anchor)* | `59.58` | `3.10` | `50.0%` | `57.99` | `3.11` | `50.0%` |
+| **`Dense CAA L11 +0.12`** *(2,560-D superposed)* | **`63.14`** | **`3.70`** | **`57.9%`** | **`61.61`** | **`3.25`** | **`66.8%` `[55.8–80.7%]`** |
+| **`Dense CAA L26 +0.06`** *(2,560-D superposed)* | **`66.95`** | `2.89` | **`67.8%`** | `58.79` | `3.14` | **`61.9%` `[51.6–72.2%]`** |
+| `Neuron L11 Tail-Zero p99 (K=32)` | `59.34` | `2.99` | `51.4%` | `57.54` | `3.17` | `48.0%` `[41.2–54.9%]` |
+| `Neuron L11 Tail-Zero p95 (K=32)` | `59.34` | `2.99` | `51.4%` | `57.83` | `3.19` | `50.8%` `[44.4–57.1%]` |
+| `Neuron L11 Full Ablate (K=32)` | `59.94` | `2.95` | `51.4%` | `57.82` | `3.15` | `52.4%` `[46.0–58.1%]` |
+| `Neuron L11 Dual-Pole K32 (+1.2)` | `60.98` | `3.01` | `52.7%` | `58.78` | `3.16` | `48.5%` `[37.8–56.8%]` |
+| `Neuron L11 Rand Control K32 (+1.2)` | `59.11` | `2.97` | `52.8%` | `58.13` | `3.12` | `48.8%` `[37.3–56.9%]` |
+| `Neuron L26 Dual-Pole K32 (+0.4)` | `59.64` | `2.93` | `51.5%` | `59.18` | `3.23` | `46.8%` `[38.5–55.3%]` |
+
+> **Verdict:** Goodfire's extreme-tail sparsity shows up clearly in single-layer statistics (`62.8%` of L11 pole KL in top 5% spikes; `9×` KL specificity at L26). **However**, high-level literary style / translationese is genuinely **superposed across hundreds of small neuron projections** (`|cos| ≈ 0.08–0.14` per neuron, firing densely on `33–73%` of tokens vs `<3%` for our Top-K SAE features): all 19 native neuron-pole ablation and steering arms sat at **`47–53%` win rate** (indistinguishable from random-pole controls), failing to replicate Dense CAA's **`66.8%`** Continuity / **`67.8%`** Stress causal lift.
 
 ---
 
@@ -153,6 +180,7 @@ src/webnovel_tl/
 ├── contrastive.py   # Matched ContrastivePair IR, length-balance & zero-leakage auditor
 ├── xray_eval.py     # Anti-BS X-Ray validation (error-span AUROC + surface confounder checks)
 ├── sae.py           # Tiny Top-K Sparse Autoencoder (AuxK revival, Cohen's d feature ranking)
+├── neurons.py       # Native gated-MLP neuron-pole discovery, logit lens, KL sparsity & causal hooks
 ├── bench.py         # Pure-stdlib chrF++ and deterministic webnovel failure detectors
 ├── readability.py   # Layer 1 static readability, honorific, pronoun & POV checks
 └── judge.py         # Layer 2 calibrated gemini-decision-2 rubric & swapped pairwise A/B
@@ -163,6 +191,7 @@ scripts/
 ├── build_contrastive_pairs.py # Zero-leakage matched contrastive pair builder (4 sub-factors)
 ├── run_interp_colab.py        # Part 2 probe-sweep, xray-dump, and causal steer-sweep
 ├── run_sae_colab.py           # Step 5 layer-l* activation caching + Top-K SAE training
+├── run_neurons_colab.py       # Experiment 3 native gated-MLP neuron-pole discovery & causal showdown
 ├── render_xray_demo.py        # Zero-dependency standalone HTML interactive X-Ray / slider demo
 └── run_readability_eval.py    # Layer 1 static + Layer 2 gemini-decision-2 scorer
 
@@ -208,7 +237,8 @@ python scripts/render_xray_demo.py \
   - Causal steering Pareto sweeps on Stress (`L26 +0.06`: `66.95`, `L11 +0.12`: `+0.60` Voice, `Bi L11 +0.06`: `64.52`, `Mono L11 +0.06`: `51.52`) and Continuity (`L11 +0.12`: `61.61`, `66.8%` win `[55.8–80.7%]`) with verified negative & random-vector controls
   - Tiny Top-K SAE (`2560 -> 10240`, `k=32`, `R² = 0.7975`, `0.20%` dead) monosemantic feature catalog on `L11`
   - Standalone GitHub Pages interactive demo ([`docs/index.html`](docs/index.html))
-- [ ] **Milestone 3 (Cross-Architecture Confirmation):** Replicate key probe/steering findings on `Qwen/Qwen3-8B` and publish final X thread + GitHub Pages site.
+- [x] **Experiment 3 (Goodfire vs. Leo Gao Empirical Showdown):** Native gated-MLP neuron-pole discovery (`L11` & `L26`, `20,480` poles/layer), KL-divergence extreme-sparsity audit (`62.8%` in top 5% spikes at L11; `9×` random KL at L26), and 19-arm causal showdown showing dense superposed CAA decisively outperforms 32–64 raw neuron-poles on `gemini-decision-2`.
+- [ ] **Milestone 4 (Cross-Architecture Confirmation):** Replicate key probe/steering findings on `Qwen/Qwen3-8B` and publish final X thread + GitHub Pages site.
 
 ## License
 

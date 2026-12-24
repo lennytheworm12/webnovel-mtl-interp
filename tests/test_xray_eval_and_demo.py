@@ -200,6 +200,37 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
             ],
         }
     ]
+    from webnovel_tl.neurons import NeuronPoleCatalog, NeuronPoleSummary, SparseEvalPoint
+
+    ncat = NeuronPoleCatalog(
+        model_id="google/gemma-4-E4B-it",
+        layer_index=11,
+        mlp_dim=64,
+        num_train_tokens_bad=100,
+        num_train_tokens_good=100,
+        poles=(
+            NeuronPoleSummary(
+                neuron_id=5,
+                sign=1,
+                polarity="stiff_mtl",
+                cohens_d=0.42,
+                mean_bad=1.2,
+                mean_good=0.4,
+                std_all=0.5,
+                fire_rate_bad=0.5,
+                fire_rate_good=0.2,
+                p90=0.9,
+                p95=1.3,
+                p99=2.1,
+                max_act=3.4,
+                caa_cosine=-0.12,
+                top_promoted_tokens=("(", "內"),
+            ),
+        ),
+        sparse_eval_curve=(
+            SparseEvalPoint(top_k=32, eval_auroc_full=0.73, eval_auroc_tail_p95=0.69, eval_auroc_tail_p99=0.65, ood_auroc_full=0.66),
+        ),
+    )
     rendered = demo_renderer.render_xray_demo_html(
         title="Translationese <X-Ray> Demo",
         xray_docs=[xdoc],
@@ -207,6 +238,8 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
         alpha_gallery=gallery,
         probe_sweep=probe_sweep,
         sae_catalog=sae_cat,
+        neuron_catalogs=[ncat],
+        tail_kl_reports=[{"layer_index": 11, "top_k": 32, "kl_bad_p99_fraction": 0.287, "kl_bad_p95_fraction": 0.628, "kl_bad_full": 0.031, "kl_bad_random_full": 0.021}],
     )
     assert "<!DOCTYPE html>" in rendered
     assert "Translationese &lt;X-Ray&gt; Demo" in rendered
@@ -216,6 +249,7 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
     assert 'class="auroc-svg"' in rendered
     assert 'id="alpha-slider"' in rendered
     assert 'id="sae-section"' in rendered
+    assert 'id="neuron-section"' in rendered
     assert 'id="xray-grid"' in rendered
     assert 'class="how-box"' in rendered
     assert "Before · Raw Rough MTL" in rendered

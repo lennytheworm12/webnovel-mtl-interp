@@ -1,0 +1,19 @@
+{
+  "type": "tail_kl_report",
+  "layer_index": 26,
+  "top_k": 32,
+  "num_tokens_bad": 2209,
+  "num_tokens_good": 2215,
+  "kl_bad_p99": 3.8e-05,
+  "kl_bad_p95": 0.000101,
+  "kl_bad_full": 0.000356,
+  "kl_bad_p99_fraction": 0.105362,
+  "kl_bad_p95_fraction": 0.284254,
+  "kl_good_p99": 2.5e-05,
+  "kl_good_p95": 7e-05,
+  "kl_good_full": 0.000276,
+  "kl_bad_random_full": 3.6e-05,
+  "spikes_bad_p99": 6275,
+  "spikes_bad_p95": 11647,
+  "spikes_bad_full": 73903
+}
