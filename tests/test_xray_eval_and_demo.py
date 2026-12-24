@@ -231,6 +231,21 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
             SparseEvalPoint(top_k=32, eval_auroc_full=0.73, eval_auroc_tail_p95=0.69, eval_auroc_tail_p99=0.65, ood_auroc_full=0.66),
         ),
     )
+    from webnovel_tl.circuits import CircuitAttributionReport, HeadAttribution, LayerComponentAttribution
+
+    crep = CircuitAttributionReport(
+        model_id="google/gemma-4-E4B-it",
+        target_layer=1,
+        direction_label="overall_caa",
+        comparison_kind="contrastive_eval",
+        num_layers=2,
+        num_examples=80,
+        layers=(
+            LayerComponentAttribution(0, attn_contrib=0.4, mlp_contrib=1.2),
+            LayerComponentAttribution(1, attn_contrib=0.8, mlp_contrib=2.4),
+        ),
+        heads=(HeadAttribution(1, 4, contrib=0.5),),
+    )
     rendered = demo_renderer.render_xray_demo_html(
         title="Translationese <X-Ray> Demo",
         xray_docs=[xdoc],
@@ -240,6 +255,7 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
         sae_catalog=sae_cat,
         neuron_catalogs=[ncat],
         tail_kl_reports=[{"layer_index": 11, "top_k": 32, "kl_bad_p99_fraction": 0.287, "kl_bad_p95_fraction": 0.628, "kl_bad_full": 0.031, "kl_bad_random_full": 0.021}],
+        circuit_reports=[crep],
     )
     assert "<!DOCTYPE html>" in rendered
     assert "Translationese &lt;X-Ray&gt; Demo" in rendered
@@ -250,6 +266,7 @@ def test_render_xray_demo_html_self_contained_and_escaped() -> None:
     assert 'id="alpha-slider"' in rendered
     assert 'id="sae-section"' in rendered
     assert 'id="neuron-section"' in rendered
+    assert 'id="circuit-section"' in rendered
     assert 'id="xray-grid"' in rendered
     assert 'class="how-box"' in rendered
     assert "Before · Raw Rough MTL" in rendered

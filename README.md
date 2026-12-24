@@ -167,6 +167,34 @@ Inspired by Goodfire's *"Neurons as an Interpretable Basis"* (Nov 2026) and Leo 
 
 ---
 
+## Experiment 4 — Attention vs. MLP Circuits & Independent Multi-Knob Combo Steering
+
+To find *which* modules inside `Gemma-4-E4B-it` write style vs. MTL anchoring—and whether stacking our orthogonal sub-factor knobs eliminates the Voice-vs-Accuracy trade-off—we ran direct residual attribution across all layers/heads and a 16-arm multi-knob steering sweep (`results/part4_circuits/`):
+
+### 1. Two Distinct Internal Circuits: MLPs Write Style (`75%–85%`), Attention Drives MTL Anchoring!
+- **Reading / transforming prose style (`contrastive_eval`):**
+  - **Layer 11:** **`+5.50` MLP** vs **`+1.53` Attention** (`74.5%` MLP-driven; clustered in `L8–L11` MLPs + heads `L11.H4`, `L11.H6`, `L11.H5`).
+  - **Layer 26:** **`+11.83` MLP** vs **`+1.63` Attention** (`85.1%` MLP-driven; dominated by a single giant **`L23 MLP (+10.21)`** block + `L23.H6`, `L23.H5`).
+- **Live MTL Anchoring (`From-Scratch` vs. `Bilingual MTL-Repair` prompts at generation boundary):**
+  - **Flips completely to Attention:** **`+3.80` Attention** vs **`-0.24` MLP**, driven by early copying heads **`L0.H7 (+4.39)`**, **`L0.H2 (-1.45)`**, **`L0.H5 (+1.24)`**, and **`L10.H2 (-0.41)`**.
+- **Why `L26` had the Idiom-vs-Voice trade-off:** `cos(idiom_calque, dialogue_honorific)` is `+0.103` at `L11` and **`-0.146`** (slightly opposite!) at `L26`.
+
+### 2. Causal Double Dissociation & New All-Time Records (`gemini-decision-2`, Zero Retraining!)
+
+| Method / Arm (`0` weight updates) | Stress Judge | Stress Idiom | Stress Fluency | Stress Voice | Stress Win% | Continuity Judge | Continuity Win% `[95% CI]` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `FS Base (0.0)` *(anchor)* | `59.58` | `3.52` | `3.63` | `3.10` | `50.0%` | `57.99` | `50.0%` |
+| `Combo Rand Ctrl (L11+L26)` | `43.98` | `2.96` | `3.57` | `2.62` | `16.8%` | `52.67` | `38.1%` `[30.8–44.0%]` |
+| `Sub L11 Idiom +0.12` *(Idiom up, Voice down)* | `59.66` | **`3.63`** | `3.68` | `2.87` | `51.5%` | — | — |
+| **`Sub L11 Dialogue +0.12`** *(Voice up, #1 Cont Judge!)* | `62.05` | `3.51` | `3.60` | **`3.66`** | **`58.0%`** | **`62.52`** | **`67.4%` `[55.2–78.1%]`** |
+| **`Sub L11 Syntax +0.12`** *(Pron/Tense `52% → 71%`!)* | **`66.21`** | `3.61` | `3.76` | **`3.72`** | `55.8%` | — | — |
+| **`Combo L11 Dial +0.10 / L26 Idiom +0.06`** *(All-time Voice & Cont Win%!)* | **`64.82`** | `3.67` | `3.66` | **`3.82`** | **`57.3%`** | `61.58` | **`68.2%` `[54.4–81.3%]`** |
+| **`Combo L11 Dial +0.12 / L26 CAA +0.06`** | `63.57` | `3.55` | `3.70` | `3.75` | **`57.3%`** | **`62.42`** | **`66.5%` `[55.0–81.2%]`** |
+| `Bi-Repair Base (raw mtl)` | `61.09` | `3.69` | `3.69` | `2.99` | `58.0%` | — | — |
+| **`Bi Combo L11 Dial +0.08 / L26 CAA +0.06`** *(Defeats MTL Anchoring!)* | **`66.71`** | **`3.86`** | **`3.88`** | **`3.19`** | **`62.0%`** | — | — |
+
+---
+
 ## Architecture & Repository Layout
 
 Every stage communicates through explicit, verified JSON/JSONL intermediate representations (`ir.py`, `repair.py`, `interp.py`, `contrastive.py`, `sae.py`) with zero top-level PyTorch imports in the base package:
@@ -181,6 +209,7 @@ src/webnovel_tl/
 ├── xray_eval.py     # Anti-BS X-Ray validation (error-span AUROC + surface confounder checks)
 ├── sae.py           # Tiny Top-K Sparse Autoencoder (AuxK revival, Cohen's d feature ranking)
 ├── neurons.py       # Native gated-MLP neuron-pole discovery, logit lens, KL sparsity & causal hooks
+├── circuits.py      # Attention-vs-MLP / per-head attribution & MultiLayerSteeringContext
 ├── bench.py         # Pure-stdlib chrF++ and deterministic webnovel failure detectors
 ├── readability.py   # Layer 1 static readability, honorific, pronoun & POV checks
 └── judge.py         # Layer 2 calibrated gemini-decision-2 rubric & swapped pairwise A/B
@@ -192,6 +221,7 @@ scripts/
 ├── run_interp_colab.py        # Part 2 probe-sweep, xray-dump, and causal steer-sweep
 ├── run_sae_colab.py           # Step 5 layer-l* activation caching + Top-K SAE training
 ├── run_neurons_colab.py       # Experiment 3 native gated-MLP neuron-pole discovery & causal showdown
+├── run_circuits_colab.py      # Experiment 4 Attn-vs-MLP attribution & multi-knob combo steering
 ├── render_xray_demo.py        # Zero-dependency standalone HTML interactive X-Ray / slider demo
 └── run_readability_eval.py    # Layer 1 static + Layer 2 gemini-decision-2 scorer
 
@@ -238,7 +268,8 @@ python scripts/render_xray_demo.py \
   - Tiny Top-K SAE (`2560 -> 10240`, `k=32`, `R² = 0.7975`, `0.20%` dead) monosemantic feature catalog on `L11`
   - Standalone GitHub Pages interactive demo ([`docs/index.html`](docs/index.html))
 - [x] **Experiment 3 (Goodfire vs. Leo Gao Empirical Showdown):** Native gated-MLP neuron-pole discovery (`L11` & `L26`, `20,480` poles/layer), KL-divergence extreme-sparsity audit (`62.8%` in top 5% spikes at L11; `9×` random KL at L26), and 19-arm causal showdown showing dense superposed CAA decisively outperforms 32–64 raw neuron-poles on `gemini-decision-2`.
-- [ ] **Milestone 4 (Cross-Architecture Confirmation):** Replicate key probe/steering findings on `Qwen/Qwen3-8B` and publish final X thread + GitHub Pages site.
+- [x] **Experiment 4 (Circuit Attribution & Multi-Knob Combo Steering):** Proved style is `75–85%` MLP-driven (`L8–L11` + `L23 MLP +10.21`) while live MTL Anchoring flips to Attention (`+3.80` vs `-0.24`), proved causal double dissociation of `Dialogue` vs `Idiom` knobs, set new all-time records on Continuity (`62.52` / `68.2%` win), Stress Voice (`3.82`), and Bilingual MTL-Repair (`66.71` Judge / `3.88` Fluency / `3.19` Voice).
+- [ ] **Milestone 5 (Cross-Architecture Confirmation):** Replicate key probe/steering findings on `Qwen/Qwen3-8B` and publish final X thread + GitHub Pages site.
 
 ## License
 

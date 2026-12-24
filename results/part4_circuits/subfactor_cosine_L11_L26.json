@@ -1,0 +1,54 @@
+{
+  "L11": {
+    "overall_caa": {
+      "overall_caa": 1.0,
+      "idiom_calque": 0.70552,
+      "dialogue_honorific": 0.556498,
+      "syntax_rhythm": 0.837541
+    },
+    "idiom_calque": {
+      "overall_caa": 0.70552,
+      "idiom_calque": 1.0,
+      "dialogue_honorific": 0.103181,
+      "syntax_rhythm": 0.497576
+    },
+    "dialogue_honorific": {
+      "overall_caa": 0.556498,
+      "idiom_calque": 0.103181,
+      "dialogue_honorific": 1.0,
+      "syntax_rhythm": 0.276503
+    },
+    "syntax_rhythm": {
+      "overall_caa": 0.837541,
+      "idiom_calque": 0.497576,
+      "dialogue_honorific": 0.276503,
+      "syntax_rhythm": 1.0
+    }
+  },
+  "L26": {
+    "overall_caa": {
+      "overall_caa": 1.0,
+      "idiom_calque": 0.610623,
+      "dialogue_honorific": 0.474289,
+      "syntax_rhythm": 0.74983
+    },
+    "idiom_calque": {
+      "overall_caa": 0.610623,
+      "idiom_calque": 1.0,
+      "dialogue_honorific": -0.146452,
+      "syntax_rhythm": 0.327691
+    },
+    "dialogue_honorific": {
+      "overall_caa": 0.474289,
+      "idiom_calque": -0.146452,
+      "dialogue_honorific": 1.0,
+      "syntax_rhythm": 0.206916
+    },
+    "syntax_rhythm": {
+      "overall_caa": 0.74983,
+      "idiom_calque": 0.327691,
+      "dialogue_honorific": 0.206916,
+      "syntax_rhythm": 1.0
+    }
+  }
+}

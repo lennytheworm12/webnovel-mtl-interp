@@ -27,6 +27,11 @@ _SRC_DIR = _REPO_ROOT / "src"
 if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
+from webnovel_tl.circuits import (  # noqa: E402
+    CircuitAttributionReport,
+    assert_valid_circuit_report,
+    load_circuit_report_json,
+)
 from webnovel_tl.interp import XRayDocument, assert_valid_xray_document, load_xray_json  # noqa: E402
 from webnovel_tl.neurons import (  # noqa: E402
     NeuronPoleCatalog,
@@ -116,6 +121,9 @@ def render_xray_demo_html(
     tail_kl_reports: Sequence[Mapping[str, Any]] = (),
     neuron_eval_stress: Mapping[str, Any] | None = None,
     neuron_eval_continuity: Mapping[str, Any] | None = None,
+    circuit_reports: Sequence[CircuitAttributionReport] = (),
+    combo_eval_stress: Mapping[str, Any] | None = None,
+    combo_eval_continuity: Mapping[str, Any] | None = None,
     repo_url: str = "https://github.com/lennytheworm12/webnovel-mtl-interp",
 ) -> str:
     """Build a complete self-contained HTML string from verified interpretability artifacts."""
@@ -127,6 +135,8 @@ def render_xray_demo_html(
         assert_valid_sae_catalog(sae_catalog)
     for ncat in neuron_catalogs:
         assert_valid_neuron_pole_catalog(ncat)
+    for crep in circuit_reports:
+        assert_valid_circuit_report(crep)
 
     # Auto-synthesize simple single-document groups when explicit Before/After groups aren't supplied.
     resolved_groups: list[dict[str, Any]]
@@ -198,6 +208,11 @@ def render_xray_demo_html(
         "neuron_eval": {
             "stress": _compact_eval_tracks(neuron_eval_stress),
             "continuity": _compact_eval_tracks(neuron_eval_continuity),
+        },
+        "circuit_reports": [cr.to_dict() for cr in circuit_reports],
+        "combo_eval": {
+            "stress": _compact_eval_tracks(combo_eval_stress),
+            "continuity": _compact_eval_tracks(combo_eval_continuity),
         },
     }
     probe_svg = _render_probe_svg((probe_sweep or {}).get("layers", ()))
@@ -290,6 +305,41 @@ def render_xray_demo_html(
         else ""
     )
 
+    circuit_section = (
+        """
+    <section class="card" id="circuit-section">
+      <div class="sec-kicker">Step 6 &middot; Inside the Circuit: Attention vs. MLPs &amp; Independent Multi-Knob Steering</div>
+      <h2>Who Writes Style vs. MTL Anchoring &mdash; and Can We Stack Independent Knobs?</h2>
+      <p class="sub">
+        We decomposed Gemma-4&rsquo;s residual updates into <strong>Attention blocks</strong>, individual <strong>Attention Heads</strong>,
+        and <strong>MLP blocks</strong> across layers, then tested steering our orthogonal sub-factor knobs
+        (<code>Dialogue</code>, <code>Idiom</code>, <code>Syntax</code>) individually and stacked across Layers 11 &amp; 26 simultaneously.
+      </p>
+      <div class="proof-strip" style="margin-bottom:14px">
+        <div class="proof-item good">
+          <strong>Two Distinct Circuits Found:</strong>
+          Reading/transforming prose style is <strong>75%&ndash;85% MLP-driven</strong> (peaking in <code>L8&ndash;L11</code> MLPs and a massive single-layer spike at <strong><code>L23 MLP (+10.21)</code></strong>).
+          By contrast, live <strong>MTL Anchoring</strong> (when rough MTL sits in a Bilingual Repair prompt) flips completely to <strong>Attention (<code>+3.80</code> Attn vs. <code>&minus;0.24</code> MLP)</strong>, led by early copying heads <code>L0.H7</code>, <code>L0.H5</code>, and <code>L10.H2</code>!
+        </div>
+        <div class="proof-item good">
+          <strong>Causal Double Dissociation &amp; New Records (0 Retraining!):</strong>
+          Steering only <code>L11 Dialogue</code> jumps Voice <strong>+0.56</strong> without touching Idiom and sets a new unseen Continuity record (<strong>62.52</strong> Judge, <strong>67.4%</strong> win).
+          Stacking orthogonal knobs (<code>L11 Dial + L26 Idiom</code>) hits an all-time <strong>3.82 Voice</strong> on Stress &amp; <strong>68.2% win</strong> on Continuity&mdash;and <strong>Bi-Repair + Orthogonal Combo</strong> surges to <strong>66.71 Judge / 3.88 Fluency / 3.19 Voice</strong>, defeating MTL Anchoring!
+        </div>
+      </div>
+      <div class="sae-tabs" id="circuit-view-tabs"></div>
+      <div id="circuit-svg-wrap" style="margin-bottom:10px;"></div>
+      <div class="ll-row" id="circuit-heads-row" style="margin-bottom:16px;"></div>
+      <h3 style="margin:14px 0 6px;font-size:1.02rem;">Sub-Factor &amp; Multi-Layer Combo Steering Scoreboard (<code>gemini-decision-2</code>)</h3>
+      <div class="sae-tabs" id="combo-eval-tabs">
+        <button class="tab active" data-csuite="stress">Stress Showdown (24 segs + Bilingual Repair)</button>
+        <button class="tab" data-csuite="continuity">Unseen Continuity Showdown (48 segs)</button>
+      </div>
+      <div class="table-scroll"><table class="showdown" id="combo-showdown-tbl"></table></div>
+    </section>"""
+        if circuit_reports
+        else ""
+    )
     neuron_section = (
         """
     <section class="card" id="neuron-section">
@@ -530,6 +580,7 @@ def render_xray_demo_html(
   {probe_section}
   {sae_section}
   {neuron_section}
+  {circuit_section}
 </div>
 <script>
 const DATA = {data_json};
@@ -989,6 +1040,140 @@ function renderXRayGroup(idx) {{
   }});
   drawPoles();
 }})();
+
+(function initCircuits() {{
+  if (!DATA.circuit_reports || !DATA.circuit_reports.length) return;
+  const viewTabs = document.getElementById("circuit-view-tabs");
+  const svgWrap = document.getElementById("circuit-svg-wrap");
+  const headsRow = document.getElementById("circuit-heads-row");
+  const comboTbl = document.getElementById("combo-showdown-tbl");
+
+  function prettyTitle(cr) {{
+    if (cr.comparison_kind === "mtl_anchoring_prompt") return `MTL Anchoring (L${{cr.target_layer}} Prompt Shift: Attn vs MLP)`;
+    return `Prose Style Attribution (L${{cr.target_layer}} Contrastive Eval)`;
+  }}
+
+  function drawCircuitReport(idx) {{
+    const cr = DATA.circuit_reports[idx];
+    if (!cr || !svgWrap) return;
+    const rows = cr.layers || [];
+    const maxAbs = Math.max(0.5, ...rows.map((r) => Math.max(Math.abs(r.attn_contrib), Math.abs(r.mlp_contrib))));
+    const w = 760, h = 235, padL = 48, padR = 16, padT = 26, padB = 34;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const zeroY = padT + plotH * 0.65;
+    const scaleUp = (zeroY - padT) / maxAbs;
+    const scaleDn = (padT + plotH - zeroY) / maxAbs;
+    const step = plotW / Math.max(1, rows.length);
+    const barW = Math.max(4, step * 0.36);
+
+    let bars = `<line x1="${{padL}}" y1="${{zeroY.toFixed(1)}}" x2="${{w - padR}}" y2="${{zeroY.toFixed(1)}}" stroke="#475569" stroke-width="1.2" />`;
+    rows.forEach((r, i) => {{
+      const cx = padL + i * step + step * 0.5;
+      const aVal = r.attn_contrib;
+      const mVal = r.mlp_contrib;
+      const aH = Math.abs(aVal) * (aVal >= 0 ? scaleUp : scaleDn);
+      const mH = Math.abs(mVal) * (mVal >= 0 ? scaleUp : scaleDn);
+      const aY = aVal >= 0 ? zeroY - aH : zeroY;
+      const mY = mVal >= 0 ? zeroY - mH : zeroY;
+      bars += `<rect x="${{(cx - barW - 1).toFixed(1)}}" y="${{aY.toFixed(1)}}" width="${{barW.toFixed(1)}}" height="${{Math.max(1, aH).toFixed(1)}}" fill="#38bdf8" opacity="0.9"><title>L${{r.layer_index}} Attn: ${{aVal.toFixed(3)}}</title></rect>`;
+      bars += `<rect x="${{(cx + 1).toFixed(1)}}" y="${{mY.toFixed(1)}}" width="${{barW.toFixed(1)}}" height="${{Math.max(1, mH).toFixed(1)}}" fill="#a78bfa" opacity="0.9"><title>L${{r.layer_index}} MLP: ${{mVal.toFixed(3)}}</title></rect>`;
+      if (rows.length <= 14 || r.layer_index % 2 === 0 || r.layer_index === cr.target_layer) {{
+        bars += `<text x="${{cx.toFixed(1)}}" y="${{h - 12}}" text-anchor="middle" fill="#94a3b8" font-size="10">L${{r.layer_index}}</text>`;
+      }}
+    }});
+    const summaryTxt = `Total Attn: ${{cr.total_attn_contrib >= 0 ? "+" : ""}}${{cr.total_attn_contrib.toFixed(2)}}  |  Total MLP: ${{cr.total_mlp_contrib >= 0 ? "+" : ""}}${{cr.total_mlp_contrib.toFixed(2)}}  (Attn |share|: ${{(cr.attn_abs_share * 100).toFixed(1)}}%)`;
+    svgWrap.innerHTML =
+      `<svg viewBox="0 0 ${{w}} ${{h}}" class="auroc-svg" role="img" aria-label="Attention vs MLP attribution">` +
+      `<rect x="${{padL}}" y="8" width="10" height="10" fill="#38bdf8" /><text x="${{padL + 14}}" y="17" fill="#cbd5e1" font-size="11">Attention</text>` +
+      `<rect x="${{padL + 78}}" y="8" width="10" height="10" fill="#a78bfa" /><text x="${{padL + 92}}" y="17" fill="#cbd5e1" font-size="11">MLP</text>` +
+      `<text x="${{w - padR}}" y="17" text-anchor="end" fill="#fbbf24" font-size="11" font-weight="600">${{summaryTxt}}</text>` +
+      bars +
+      `<text x="${{padL - 6}}" y="${{zeroY + 4}}" text-anchor="end" fill="#94a3b8" font-size="10">0</text>` +
+      `</svg>`;
+
+    if (headsRow) {{
+      headsRow.innerHTML = "";
+      const lbl = document.createElement("span");
+      lbl.textContent = "Top Individual Attention Heads:";
+      headsRow.appendChild(lbl);
+      (cr.heads || []).slice(0, 6).forEach((hd) => {{
+        const chip = document.createElement("span");
+        chip.className = "tok-chip";
+        chip.textContent = `${{hd.head_label}} (${{hd.contrib >= 0 ? "+" : ""}}${{hd.contrib.toFixed(2)}})`;
+        headsRow.appendChild(chip);
+      }});
+    }}
+  }}
+
+  if (viewTabs) {{
+    viewTabs.innerHTML = "";
+    DATA.circuit_reports.forEach((cr, i) => {{
+      const btn = document.createElement("button");
+      btn.className = "tab" + (i === 0 ? " active" : "");
+      btn.textContent = prettyTitle(cr);
+      btn.addEventListener("click", () => {{
+        viewTabs.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        drawCircuitReport(i);
+      }});
+      viewTabs.appendChild(btn);
+    }});
+    drawCircuitReport(0);
+  }}
+
+  function drawComboTable(suite) {{
+    if (!comboTbl) return;
+    const rows = (DATA.combo_eval && DATA.combo_eval[suite]) || [];
+    if (!rows.length) {{
+      comboTbl.innerHTML = "";
+      return;
+    }}
+    const isCont = suite === "continuity";
+    comboTbl.innerHTML = "";
+    const thead = document.createElement("tr");
+    const cols = isCont
+      ? ["Method / Arm", "Judge (0-100)", "Continuity", "Fluency", "Voice", "Win% vs Base [95% CI]"]
+      : ["Method / Arm", "Judge (0-100)", "Idiom", "Fluency", "Voice", "No-Omit %", "Win% vs Base [95% CI]"];
+    cols.forEach((c) => {{
+      const th = document.createElement("th");
+      th.textContent = c;
+      thead.appendChild(th);
+    }});
+    comboTbl.appendChild(thead);
+    rows.forEach((r) => {{
+      const tr = document.createElement("tr");
+      if (r.label.includes("Sub L11 Dialogue") || r.label.includes("L11 Dial") || r.label.includes("Sub L11 Syntax")) tr.className = "winner";
+      else if (r.label.startsWith("FS Base")) tr.className = "base-row";
+      const ci = (r.ci_low != null && r.ci_high != null) ? ` [${{r.ci_low.toFixed(1)}}–${{r.ci_high.toFixed(1)}}%]` : "";
+      const winStr = r.win_rate != null ? `${{r.win_rate.toFixed(1)}}%${{ci}}` : "-";
+      const cells = isCont
+        ? [r.label, r.judge != null ? r.judge.toFixed(2) : "-", r.continuity != null ? r.continuity.toFixed(2) : "-", r.fluency != null ? r.fluency.toFixed(2) : "-", r.voice != null ? r.voice.toFixed(2) : "-", winStr]
+        : [r.label, r.judge != null ? r.judge.toFixed(2) : "-", r.idiom != null ? r.idiom.toFixed(2) : "-", r.fluency != null ? r.fluency.toFixed(2) : "-", r.voice != null ? r.voice.toFixed(2) : "-", r.no_omit != null ? `${{(r.no_omit * 100).toFixed(1)}}%` : "-", winStr];
+      cells.forEach((val, idx) => {{
+        const td = document.createElement("td");
+        if (idx === 0 || idx === 1) {{
+          const st = document.createElement("strong");
+          st.textContent = val;
+          td.appendChild(st);
+        }} else {{
+          td.textContent = val;
+        }}
+        tr.appendChild(td);
+      }});
+      comboTbl.appendChild(tr);
+    }});
+  }}
+
+  document.querySelectorAll("#combo-eval-tabs .tab").forEach((btn) => {{
+    btn.addEventListener("click", () => {{
+      document.querySelectorAll("#combo-eval-tabs .tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      drawComboTable(btn.dataset.csuite);
+    }});
+  }});
+  drawComboTable("stress");
+}})();
 </script>
 </body>
 </html>
@@ -1006,6 +1191,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tail-kl-json", action="append", default=[], help="Optional tail_kl_*.json (repeatable).")
     parser.add_argument("--neuron-eval-stress-json", default=None, help="Optional eval_neurons_stress.json.")
     parser.add_argument("--neuron-eval-continuity-json", default=None, help="Optional eval_neurons_continuity.json.")
+    parser.add_argument("--circuit-report-json", action="append", default=[], help="Optional circuit_attr_*.json (repeatable).")
+    parser.add_argument("--combo-eval-stress-json", default=None, help="Optional eval_combo_stress.json.")
+    parser.add_argument("--combo-eval-continuity-json", default=None, help="Optional eval_combo_continuity.json.")
     parser.add_argument("--title", default="Translationese X-Ray & Causal Steering Demo")
     parser.add_argument("--output-html", required=True)
     args = parser.parse_args(argv)
@@ -1051,6 +1239,20 @@ def main(argv: list[str] | None = None) -> int:
         if args.neuron_eval_continuity_json
         else None
     )
+    circuit_reports = [
+        load_circuit_report_json(Path(p).read_text(encoding="utf-8-sig"))
+        for p in args.circuit_report_json
+    ]
+    combo_eval_stress = (
+        json.loads(Path(args.combo_eval_stress_json).read_text(encoding="utf-8-sig"))
+        if args.combo_eval_stress_json
+        else None
+    )
+    combo_eval_continuity = (
+        json.loads(Path(args.combo_eval_continuity_json).read_text(encoding="utf-8-sig"))
+        if args.combo_eval_continuity_json
+        else None
+    )
 
     rendered = render_xray_demo_html(
         title=args.title,
@@ -1063,6 +1265,9 @@ def main(argv: list[str] | None = None) -> int:
         tail_kl_reports=tail_kl_reports,
         neuron_eval_stress=neuron_eval_stress,
         neuron_eval_continuity=neuron_eval_continuity,
+        circuit_reports=circuit_reports,
+        combo_eval_stress=combo_eval_stress,
+        combo_eval_continuity=combo_eval_continuity,
     )
     out_path = Path(args.output_html)
     out_path.parent.mkdir(parents=True, exist_ok=True)

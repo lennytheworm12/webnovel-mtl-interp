@@ -1,0 +1,130 @@
+[
+  {
+    "suite": "stress",
+    "tag": "L11_sub_dialogue_pos0p12",
+    "mode": "from_scratch",
+    "elapsed_s": 80.2,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_L11_sub_dialogue_pos0p12.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "L11_sub_idiom_pos0p12",
+    "mode": "from_scratch",
+    "elapsed_s": 80.3,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_L11_sub_idiom_pos0p12.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "L11_sub_syntax_pos0p12",
+    "mode": "from_scratch",
+    "elapsed_s": 80.5,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_L11_sub_syntax_pos0p12.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "Combo_L11caa0p08_L26caa0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 81.3,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_Combo_L11caa0p08_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "Combo_L11caa0p12_L26caa0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 80.7,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_Combo_L11caa0p12_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "Combo_L11dial0p10_L26idiom0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 80.9,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_Combo_L11dial0p10_L26idiom0p06.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "Combo_L11dial0p12_L26caa0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 79.3,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_Combo_L11dial0p12_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "Combo_Rand_L11p10_L26p06",
+    "mode": "from_scratch",
+    "elapsed_s": 76.3,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_Combo_Rand_L11p10_L26p06.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "Bi_Combo_L11dial0p08_L26caa0p06",
+    "mode": "bilingual",
+    "elapsed_s": 79.7,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_Bi_Combo_L11dial0p08_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "stress",
+    "tag": "Bi_Combo_L11caa0p06_L26caa0p06",
+    "mode": "bilingual",
+    "elapsed_s": 80.3,
+    "warnings": 0,
+    "output_file": "stress_gemma_4_e4b_it_Bi_Combo_L11caa0p06_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "continuity",
+    "tag": "L11_sub_dialogue_pos0p12",
+    "mode": "from_scratch",
+    "elapsed_s": 162.7,
+    "warnings": 0,
+    "output_file": "continuity_gemma_4_e4b_it_L11_sub_dialogue_pos0p12.jsonl"
+  },
+  {
+    "suite": "continuity",
+    "tag": "Combo_L11caa0p08_L26caa0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 163.0,
+    "warnings": 0,
+    "output_file": "continuity_gemma_4_e4b_it_Combo_L11caa0p08_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "continuity",
+    "tag": "Combo_L11caa0p12_L26caa0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 162.4,
+    "warnings": 0,
+    "output_file": "continuity_gemma_4_e4b_it_Combo_L11caa0p12_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "continuity",
+    "tag": "Combo_L11dial0p10_L26idiom0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 162.0,
+    "warnings": 0,
+    "output_file": "continuity_gemma_4_e4b_it_Combo_L11dial0p10_L26idiom0p06.jsonl"
+  },
+  {
+    "suite": "continuity",
+    "tag": "Combo_L11dial0p12_L26caa0p06",
+    "mode": "from_scratch",
+    "elapsed_s": 162.1,
+    "warnings": 0,
+    "output_file": "continuity_gemma_4_e4b_it_Combo_L11dial0p12_L26caa0p06.jsonl"
+  },
+  {
+    "suite": "continuity",
+    "tag": "Combo_Rand_L11p10_L26p06",
+    "mode": "from_scratch",
+    "elapsed_s": 152.4,
+    "warnings": 0,
+    "output_file": "continuity_gemma_4_e4b_it_Combo_Rand_L11p10_L26p06.jsonl"
+  }
+]
