@@ -338,6 +338,10 @@ def _run(args: argparse.Namespace, repo_root: Path) -> int:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    import torch
+
+    # L4 runs in bf16 and T4 in fp16, so arms from different GPUs are not comparable.
+    gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
     adapter_dir = resolve_adapter_dir(Path(args.adapter), Path(args.adapter_extract_dir))
     base_id = json.loads((adapter_dir / "adapter_config.json").read_text(encoding="utf-8")).get(
         "base_model_name_or_path"
@@ -349,6 +353,7 @@ def _run(args: argparse.Namespace, repo_root: Path) -> int:
         {
             "model": args.model,
             "revision": args.revision,
+            "gpu": gpu,
             "adapter_sha256": _sha256(adapter_dir / "adapter_model.safetensors"),
             "pairs_sha256": _sha256(Path(args.pairs_jsonl)),
             "random_seed": args.random_seed,
@@ -375,9 +380,6 @@ def _run(args: argparse.Namespace, repo_root: Path) -> int:
     directions = fit_directions(model, tokenizer, args, out_dir)
     backend = _build_greedy_backend(model, tokenizer, pad_id, args)
 
-    import torch
-
-    gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
     for done, (suite, arm) in enumerate(todo):
         elapsed_min = (time.perf_counter() - started) / 60.0
         if args.max_minutes is not None and elapsed_min >= args.max_minutes:
