@@ -203,6 +203,7 @@ def render_xray_demo_html(
     dpo_shift_e4b: Mapping[str, Any] | None = None,
     dpo_shift_12b: Mapping[str, Any] | None = None,
     dpo_gate_summary: Mapping[str, Any] | None = None,
+    exp7_summary: Mapping[str, Any] | None = None,
     repo_url: str = "https://github.com/lennytheworm12/webnovel-mtl-interp",
 ) -> str:
     """Build a complete self-contained HTML string from verified interpretability artifacts."""
@@ -293,6 +294,7 @@ def render_xray_demo_html(
             "stress": _compact_eval_tracks(combo_eval_stress),
             "continuity": _compact_eval_tracks(combo_eval_continuity),
         },
+        "exp7_summary": dict(exp7_summary) if exp7_summary else None,
     }
     probe_svg = _render_probe_svg((probe_sweep or {}).get("layers", ()))
     escaped_title = html.escape(title)
@@ -418,6 +420,44 @@ def render_xray_demo_html(
                 + "</table></div>"
             )
         dpo_gate_tables = "".join(parts)
+
+    exp7_section = (
+        """
+    <section class="card" id="exp7-section">
+      <div class="sec-kicker">Step 8 &middot; Experiment 7 (arXiv:2505.16612): State-Dependent LoReFT vs. Sparse SAE Steering vs. 20-Shot Prompting</div>
+      <h2>Can Dynamic Steering Beat 20-Shot Prompting on Post-Trained Stage 3 DPO R2 Models?</h2>
+      <p class="sub">
+        Following <a href="https://arxiv.org/abs/2505.16612" target="_blank" rel="noopener">Scalena et al. (2025, arXiv:2505.16612)</a>,
+        we ran a 7-arm apples-to-apples showdown across <strong>232 segments (160 strictly blind OOD)</strong> on both
+        <code>Gemma-4-E4B-it R2 DPO</code> (<code>L11+L26</code>) and <code>Gemma-4-12B-it R2 DPO</code> (<code>L9+L36</code>):
+        unsteered baseline, zero-leakage <strong>20-Shot Direct / Contrastive Prompting</strong>, residual-preserving
+        <strong>Sparse SAE Latent Steering</strong> (<code>AblateStiff</code>, <code>DualSteer</code>, equal-sparsity <code>RandCtrl</code>),
+        and state-dependent <strong>QR-orthonormalized LoReFT</strong> (<code>rank=8</code>, frozen DPO weights, <code>1.0&times;</code> prompt tokens).
+      </p>
+      <div class="proof-strip" style="margin-bottom:14px">
+        <div class="proof-item good">
+          <strong>E4B R2 DPO (Under-Shifted Upper Layers &rarr; Dynamic Steering Shines):</strong>
+          <code>LoReFT</code> (<code>81.9K</code> params, <code>1.0&times;</code> tokens) wins <strong>#1 Blind OOD (64.98, +1.60)</strong>,
+          <strong>#1 Pairwise Win% (57.9%)</strong>, and <strong>#1 Fluency (3.91; 4.11 on OOD Idiom)</strong>&mdash;beating 20-Shot at 1/6th the prompt tokens!
+          Because single-sentence LoReFT over-rewrote multi-chunk Continuity (<code>55.56</code>), strictly subtractive <code>SAE_AblateStiff</code> cleanly complements it as <strong>#1 Continuity (68.75, +1.95)</strong> &amp; <strong>#1 Drama (67.79, +1.28)</strong>.
+        </div>
+        <div class="proof-item bad">
+          <strong>12B R2 DPO (Deeply Rotated Manifold &rarr; Only Subtractive SAE &amp; Prompting Stay Safe):</strong>
+          On saturated 12B R2, uncapped additive/learned pushes destabilize generation (<code>SAE_DualSteer 14.59</code>, 4-epoch <code>L9 LoReFT 43.55</code>).
+          Only <strong>scale-safe subtractive <code>SAE_AblateStiff</code></strong> stays <code>warn=0</code> everywhere (<strong>72.04</strong> 4-Suite Avg, <strong>+1.12</strong> vs RandCtrl; <strong>+2.63</strong> vs RandCtrl on Blind OOD!) alongside <strong>20-Shot Prompting</strong> (<code>72.34</code> Direct / <code>74.64</code> Contrastive Drama at <code>3.8&ndash;5.4&times;</code> tokens).
+        </div>
+      </div>
+      <div class="kl-grid" id="exp7-meta-grid"></div>
+      <div class="sae-tabs" id="exp7-model-tabs"></div>
+      <div class="table-scroll"><table class="showdown" id="exp7-showdown-tbl"></table></div>
+      <p class="sub" style="margin-top:8px;margin-bottom:0;font-size:0.83rem;">
+        <strong>Inverted LoReFT Layer Asymmetry:</strong> On E4B R2 (under-shifted upper layers), LoReFT learned 17&times; heavier edits at <code>L26</code> (<code>35.30</code>) than <code>L11</code> (<code>2.04</code>).
+        On 12B R2 (already DPO-rotated upper layers), it inverted to a tiny, +14% stiff-selective touch at <code>L36</code> (<code>0.82</code> fluent vs <code>0.93</code> stiff, ratio <code>1.140</code>) and <code>4.80</code> at early <code>L9</code> (which triggered sporadic casing/spacing drift on 12B).
+      </p>
+    </section>"""
+        if exp7_summary
+        else ""
+    )
 
     dpo_section = (
         f"""
@@ -729,6 +769,7 @@ def render_xray_demo_html(
   {neuron_section}
   {circuit_section}
   {dpo_section}
+  {exp7_section}
 </div>
 <script>
 const DATA = {data_json};
@@ -1322,6 +1363,97 @@ function renderXRayGroup(idx) {{
   }});
   drawComboTable("stress");
 }})();
+
+(function initExp7() {{
+  const exp7 = DATA.exp7_summary;
+  if (!exp7 || !exp7.models || !exp7.models.length) return;
+  const metaGrid = document.getElementById("exp7-meta-grid");
+  const tabsEl = document.getElementById("exp7-model-tabs");
+  const tbl = document.getElementById("exp7-showdown-tbl");
+
+  if (metaGrid) {{
+    metaGrid.innerHTML = "";
+    exp7.models.forEach((m) => {{
+      const lr = m.loreft_summary || {{}};
+      const saes = (m.sae_summary || []).map((s) => `L${{s.layer}} EV=${{(s.explained_variance * 100).toFixed(1)}}% (dead ${{(s.dead_latent_fraction * 100).toFixed(1)}}%)`).join(" &middot; ");
+      const dGood = Object.entries(lr.mean_delta_norm_good || {{}}).map(([k, v]) => `L${{k}}=${{Number(v).toFixed(2)}}`).join(", ");
+      const ratios = Object.entries(lr.stiff_over_good_delta_ratio || {{}}).map(([k, v]) => `L${{k}}=${{Number(v).toFixed(3)}}`).join(", ");
+      const box = document.createElement("div");
+      box.className = "kl-box";
+      box.innerHTML =
+        `<strong>${{m.label}}</strong><br/>` +
+        `Top-K SAEs (4&times;, k=32): ${{saes}}<br/>` +
+        `QR LoReFT (<code>r=${{lr.rank}}</code>, <code>${{(lr.trainable_params || 0).toLocaleString()}}</code> params): ` +
+        `loss <code>${{Number(lr.initial_loss).toFixed(3)}} &rarr; ${{Number(lr.final_loss).toFixed(3)}}</code> ` +
+        `(eval <code>${{Number(lr.initial_eval_loss).toFixed(3)}} &rarr; ${{Number(lr.eval_loss).toFixed(3)}}</code>)<br/>` +
+        `&Vert;&Delta;h&Vert;<sub>good</sub>: <code>${{dGood}}</code> &middot; stiff/good ratio: <code>${{ratios}}</code>`;
+      metaGrid.appendChild(box);
+    }});
+  }}
+
+  function drawModel(idx) {{
+    const m = exp7.models[idx];
+    if (!m || !tbl) return;
+    tbl.innerHTML = "";
+    const thead = document.createElement("tr");
+    ["Arm (232 segs)", "Prompt Tok", "Warn", "Stress (24)", "Cont (48)", "OOD Idiom (60)", "Drama (100)", "Blind OOD (160)", "4-Suite Avg", "4-Suite Win%"].forEach((c) => {{
+      const th = document.createElement("th");
+      th.textContent = c;
+      thead.appendChild(th);
+    }});
+    tbl.appendChild(thead);
+    const baseOod = (m.arms[0] && m.arms[0].avg_ood_judge) || 0;
+    m.arms.forEach((a) => {{
+      const tr = document.createElement("tr");
+      const isBase = a.arm === "Unsteered_0p0";
+      const isBestOod = a.avg_ood_judge >= baseOod + 0.5 && a.total_warnings === 0 && !a.arm.includes("RandCtrl");
+      const isSafeSae = a.arm.startsWith("SAE_AblateStiff") && a.total_warnings === 0;
+      if (isBase) tr.className = "base-row";
+      else if (isBestOod || isSafeSae) tr.className = "winner";
+      const s = a.suites;
+      const cells = [
+        a.arm,
+        `${{a.prompt_token_mult.toFixed(2)}}x`,
+        String(a.total_warnings),
+        s.stress.judge.toFixed(2),
+        s.continuity.judge.toFixed(2),
+        s.ood_idiom.judge.toFixed(2),
+        s.ood_drama.judge.toFixed(2),
+        `${{a.avg_ood_judge.toFixed(2)}} (${{(a.avg_ood_judge - baseOod) >= 0 ? "+" : ""}}${{(a.avg_ood_judge - baseOod).toFixed(2)}})`,
+        a.avg_4suite_judge.toFixed(2),
+        `${{a.avg_4suite_win.toFixed(1)}}%`,
+      ];
+      cells.forEach((val, ci) => {{
+        const td = document.createElement("td");
+        if (ci === 0 || ci === 7 || ci === 8) {{
+          const st = document.createElement("strong");
+          st.textContent = val;
+          td.appendChild(st);
+        }} else {{
+          td.textContent = val;
+        }}
+        tr.appendChild(td);
+      }});
+      tbl.appendChild(tr);
+    }});
+  }}
+
+  if (tabsEl) {{
+    tabsEl.innerHTML = "";
+    exp7.models.forEach((m, i) => {{
+      const btn = document.createElement("button");
+      btn.className = "tab" + (i === 0 ? " active" : "");
+      btn.textContent = m.label;
+      btn.addEventListener("click", () => {{
+        tabsEl.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        drawModel(i);
+      }});
+      tabsEl.appendChild(btn);
+    }});
+    drawModel(0);
+  }}
+}})();
 </script>
 </body>
 </html>
@@ -1345,6 +1477,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dpo-shift-e4b-json", default=None, help="Optional E4B 42-layer DPO shift JSON.")
     parser.add_argument("--dpo-shift-12b-json", default=None, help="Optional 12B 48-layer DPO shift JSON.")
     parser.add_argument("--dpo-gate-json", default=None, help="Optional 4-suite DPO anti-overfitting gate summary JSON.")
+    parser.add_argument("--exp7-summary-json", default=None, help="Optional Experiment 7 (arXiv:2505.16612) showdown summary JSON.")
     parser.add_argument("--title", default="Translationese X-Ray & Causal Steering Demo")
     parser.add_argument("--output-html", required=True)
     args = parser.parse_args(argv)
@@ -1419,6 +1552,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.dpo_gate_json
         else None
     )
+    exp7_summary = (
+        json.loads(Path(args.exp7_summary_json).read_text(encoding="utf-8-sig"))
+        if args.exp7_summary_json
+        else None
+    )
 
     rendered = render_xray_demo_html(
         title=args.title,
@@ -1437,6 +1575,7 @@ def main(argv: list[str] | None = None) -> int:
         dpo_shift_e4b=dpo_shift_e4b,
         dpo_shift_12b=dpo_shift_12b,
         dpo_gate_summary=dpo_gate_summary,
+        exp7_summary=exp7_summary,
     )
     out_path = Path(args.output_html)
     out_path.parent.mkdir(parents=True, exist_ok=True)

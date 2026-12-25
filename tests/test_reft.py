@@ -108,7 +108,7 @@ def test_loreft_exact_zero_init_identity_and_orthonormality() -> None:
     h = torch.randn(2, 5, 16)
     for l_idx in (1, 3):
         blk = mod.get_block(l_idx)
-        r_mat = blk.rotate_layer.weight
+        r_mat = blk.get_orthonormal_rows()
         gram = r_mat @ r_mat.t()
         assert torch.allclose(gram, torch.eye(4), atol=1e-5)
         out = blk(h)
@@ -144,9 +144,17 @@ def test_loreft_training_dpo_sft_freezes_base_and_converges(tmp_path: Path) -> N
         seed=42,
     )
     assert report.objective == "dpo_sft"
-    assert report.final_loss < report.initial_loss
+    assert report.final_loss < report.initial_loss - 0.1
     assert report.eval_loss is not None
     assert report.trainable_params > 0
+    # Regression guard for PyTorch householder orthogonal() + AdamW weight-decay zero-out bug:
+    # R_l must remain strictly orthonormal and post-training deltas must be strictly non-zero!
+    for l_idx in (1, 3):
+        r_mat = loreft.get_block(l_idx).get_orthonormal_rows()
+        assert torch.allclose(r_mat @ r_mat.t(), torch.eye(4), atol=1e-4)
+        assert report.mean_delta_norm_good[l_idx] > 1e-3
+        assert report.mean_delta_norm_stiff[l_idx] > 1e-3
+        assert l_idx in report.stiff_over_good_delta_ratio
 
     # Base model weights must remain 100% untouched and no hooks may leak.
     for k, orig in base_snapshot.items():
@@ -170,7 +178,7 @@ def test_loreft_inference_context_scoping_and_hook_cleanup() -> None:
     cfg = LoReFTConfig(model_id="toy-lm", layer_indices=(2,), hidden_size=16, rank=4, dropout=0.0)
     loreft = build_loreft_intervention(cfg)
     with torch.no_grad():
-        loreft.get_block(2).learned_source.bias.fill_(0.5)
+        loreft.get_block(2).delta_source.bias.fill_(0.5)
 
     ids_prefill = torch.tensor([[0, 5, 6, 7]], dtype=torch.long)
     with torch.no_grad():

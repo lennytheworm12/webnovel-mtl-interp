@@ -1,0 +1,45 @@
+{
+  "type": "loreft_training_report",
+  "config": {
+    "type": "loreft_config",
+    "model_id": "google/gemma-4-E4B-it",
+    "layer_indices": [
+      11,
+      26
+    ],
+    "hidden_size": 2560,
+    "rank": 8,
+    "dropout": 0.0,
+    "apply_to": "generation",
+    "init_zero_delta": true,
+    "label": "L11_L26_r8"
+  },
+  "objective": "dpo_sft",
+  "train_examples": 320,
+  "eval_examples": 80,
+  "epochs": 4,
+  "steps": 320,
+  "trainable_params": 81936,
+  "initial_loss": 1.07598,
+  "final_loss": 0.347906,
+  "eval_loss": 0.48235,
+  "mean_delta_norm_stiff": {
+    "11": 2.126653,
+    "26": 35.414395
+  },
+  "mean_delta_norm_good": {
+    "11": 2.041937,
+    "26": 35.29831
+  },
+  "stiff_over_good_delta_ratio": {
+    "11": 1.0415,
+    "26": 1.0033
+  },
+  "metadata": {
+    "batched_pair_used": "True",
+    "dpo_beta": "0.1",
+    "initial_eval_loss": "1.065899",
+    "lr": "0.0002",
+    "sft_coef": "0.25"
+  }
+}

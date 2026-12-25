@@ -231,7 +231,48 @@ We swept **all 42 layers** of fine-tuned `Gemma-4-E4B-it Stage 3 DPO` and **all 
 | **AIHub Drama (100, blind)** | 65.28 | 71.29 | 71.24 (**`52.7%`** win) | **71.41** (`49.6%`) | -0.05 | -0.17 |
 | **4-Suite Avg (232 segs)** | `64.50` | `71.68` | `71.80` | `72.31` | `+0.12` | **`-0.51`** |
 
-> **Honest Verdict & Three-Regime Scaling Law:** Constant inference-time steering (`CAA`) delivers huge causal gains on **Base E4B** (`+13–20` pts over Random Control), remains causally effective on **E4B Stage 3 DPO** (**`+4.78`** pts over Random Control / `+1.15` over unsteered DPO across 232 segments, rescuing Stress `+7.79` & blind OOD Idiom `+0.32` while gently over-steering already-saturated Drama/Continuity), and **saturates into noise on `12B Stage 3 DPO`** (`71.80` vs. `72.31` equal-norm Random Control) once DPO has rotated and absorbed the global linear style axis directly into its weights. This cleanly motivates the next research phase: **state-dependent representation editing (`LoReFT`)** and **sparse SAE latent steering** that intervene selectively only when activations fall into the stiff translationese regime.
+> **Honest Verdict & Three-Regime Scaling Law:** Constant inference-time steering (`CAA`) delivers huge causal gains on **Base E4B** (`+13–20` pts over Random Control), remains causally effective on **E4B Stage 3 DPO** (**`+4.78`** pts over Random Control / `+1.15` over unsteered DPO across 232 segments, rescuing Stress `+7.79` & blind OOD Idiom `+0.32` while gently over-steering already-saturated Drama/Continuity), and **saturates into noise on `12B Stage 3 DPO`** (`71.80` vs. `72.31` equal-norm Random Control) once DPO has rotated and absorbed the global linear style axis directly into its weights. This cleanly motivates Experiment 7 below.
+
+---
+
+## Experiment 7 — Dynamic Steering Showdown (`arXiv:2505.16612`): State-Dependent `LoReFT` vs. Sparse `SAE` Steering vs. 20-Shot Prompting
+
+Inspired by Scalena et al. (2025, [`arXiv:2505.16612`](https://arxiv.org/abs/2505.16612), *"Steering Large Language Models for Machine Translation Personalization"*), we tested whether **input-dependent** representation interventions (`LoReFT` and residual-preserving sparse `SAE` latent steering) can beat **20-shot prompting** on post-trained **Stage 3 DPO Round 2** checkpoints (`Gemma-4-E4B-it R2 DPO` at `L11+L26` and `Gemma-4-12B-it R2 DPO` at `L9+L36`, 4-bit NF4, `232` segments / `160` strictly blind OOD, `results/part7_axbench/`):
+
+- **PyTorch `orthogonal()` + `AdamW` Gotcha Caught & Fixed:** PyTorch's default non-square `orthogonal()` parametrization uses Householder reflections with `X.diagonal().int()`, so the first `AdamW(weight_decay=1e-2)` step decayed `±1.0 → ±0.99998`, which `.int()` truncated to `0`—silently zeroing out `R_l`! Replacing it with differentiable reduced-QR orthonormalization (`R_l R_l^T = I_r`), trust-region decay on `ΔW_l`, warmup+cosine LR (`2e-4`), and batched `(good, bad)` pair passes resolved the bug cleanly (`tests/test_reft.py`).
+- **Inverted Mechanistic Layer Asymmetry (Mirroring Exps 5 & 6):**
+  - On **`E4B R2`** (`81,936` params, `loss 1.076 → 0.348`, `eval 1.066 → 0.482`): LoReFT put **17× heavier edits at `L26`** (`||Δh|| = 35.30`) than `L11` (`2.04`, stiff/good ratio `1.042`), directly compensating for E4B DPO's under-shifted upper layers.
+  - On **`12B R2`** (`122,896` params, `loss 0.928 → 0.289`, `eval 0.908 → 0.502`): LoReFT **inverted completely**—placing an ultra-surgical `0.82` fluent / `0.93` stiff touch at `L36` (**`+14.0%` stiff selectivity**) and `4.80` at early `L9`.
+
+### 1. `Gemma-4-E4B-it` Stage 3 DPO R2 (`L11 + L26`, 4-bit NF4)
+
+| Arm (`0` base/DPO weight updates) | Prompt Tok | Warn | Stress (24) | Cont (48) | **OOD Idiom (60)** | **Drama (100)** | **Blind OOD (160)** | **4-Suite Avg** | **4-Suite Win%** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Unsteered_0p0` *(R2 DPO anchor)* | `1.00×` | 0 | 55.08 | 66.80 | 60.24 | 66.51 | 63.38 | 62.16 | 50.0% |
+| `SAE_RandCtrl_L11_L26` *(equal-sparsity null)* | `1.00×` | 0 | 67.93\* | 66.32 | 61.25 | 65.40 | 63.33 (`-0.05`) | 65.22\* | 54.5%\* |
+| `FewShot20_Direct` *(zero-leakage)* | `3.83×` | 0 | 51.38 | 63.99 | 63.68 | 64.86 | 64.27 (`+0.89`) | 60.98 | 44.3% |
+| `FewShot20_Contrastive` *(zero-leakage)* | `5.45×` | 0 | 58.29 | 60.46 | **64.40** | 64.40 | 64.40 (`+1.02`) | 61.89 | 44.5% |
+| **`SAE_AblateStiff_L11_L26`** *(zero-edit when fluent)* | **`1.00×`** | **0** | 53.81 | **68.75** | 60.04 | **67.79** | 63.92 (`+0.54`) | 62.60 | 50.3% |
+| **`SAE_DualSteer_L11_L26`** *(ablate + floor-clamp)* | **`1.00×`** | **0** | 54.86 | 67.10 | 63.71 | 65.14 | 64.42 (`+1.04`) | 62.70 | 51.8% |
+| **`LoReFT_L11_L26_r8`** *(`81.9K` params)* | **`1.00×`** | **0** | **67.42** | 55.56 | **64.36** | 65.60 | **64.98 (`+1.60`)** | **63.23** | **57.9%** |
+
+*\*On 24-segment `Stress`, `SAE_RandCtrl` perturbed only 3/24 lines, where one lucky greedy flip fixed `seg 16` `"Grandfather" → "Senior Sister"`; across the 160 blind OOD segments it sits at exact null (`-0.05`).*
+
+### 2. `Gemma-4-12B-it` Stage 3 DPO R2 (`L9 + L36`, 4-bit NF4)
+
+| Arm (`0` base/DPO weight updates) | Prompt Tok | Warn | Stress (24) | Cont (48) | **OOD Idiom (60)** | **Drama (100)** | **Blind OOD (160)** | **4-Suite Avg** | **4-Suite Win%** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Unsteered_0p0` *(R2 DPO anchor)* | `1.00×` | 1 | 76.31 | **70.79** | **67.75** | 72.01 | 69.88 | 71.72 | 50.0% |
+| `SAE_RandCtrl_L9_L36` *(equal-sparsity null)* | `1.00×` | 2 | 79.04 | 69.96 | 67.15 | 67.54 | 67.34 (`-2.54`) | 70.92 | 44.8% |
+| **`FewShot20_Direct`** *(zero-leakage)* | `3.81×` | **0** | 78.29 | 70.63 | 67.24 | 73.19 | 70.22 (`+0.34`) | **72.34** | 49.6% |
+| **`FewShot20_Contrastive`** *(zero-leakage)* | `5.41×` | **0** | **78.72** | 66.35 | 67.08 | **74.64** | **70.86 (`+0.98`)** | 71.70 | 49.0% |
+| **`SAE_AblateStiff_L9_L36`** *(subtractive only)* | **`1.00×`** | **0** | 78.52 | 69.70 | 67.21 | 72.72 | 69.97 (`+0.09`, `+2.63` vs Rand) | **72.04** | 49.8% |
+| `SAE_DualSteer_L9_L36` *(clamping collapse)* | `1.68×` | 30 | 13.42 | 11.71 | 13.83 | 19.38 | 16.61 | 14.59 | 1.1% |
+| `LoReFT_L9_L36_r8` *(early-L9 casing drift)* | `1.04×` | 21 | 51.19 | 28.90 | 52.24 | 41.89 | 47.06 | 43.55 | 7.0% |
+
+> **Honest Final Verdict across All 7 Experiments:**
+> 1. **Under-shifted post-trained model (`E4B R2 DPO`):** **`LoReFT` (`81.9K` params, `1.0×` tokens)** wins **#1 Blind OOD (`64.98`, `+1.60`)**, **#1 Pairwise Win% (`57.9%`)**, and **#1 Fluency on all 4 suites (`3.91`, `4.11` OOD Idiom)**—beating 20-shot prompting at 1/6th the prompt tokens. Its single-sentence training caused pronoun/embellishment drift on multi-chunk `Continuity` (`55.56`), where strictly subtractive **`SAE_AblateStiff`** stepped in as **#1 Continuity (`68.75`, `+1.95`)** & **#1 Drama (`67.79`, `+1.28`)** by editing only `11/48` sentences!
+> 2. **Saturated, deeply rotated model (`12B R2 DPO`):** Additive clamping (`SAE_DualSteer`) and unconstrained early-layer `LoReFT` (`L9 ||Δh||=4.80`) destabilize the tightly tuned 12B manifold (repetition/casing drift). **Subtractive `SAE_AblateStiff`** is the *only* zero-overhead representation method that stays **100% stable (`warn=0` on all 4 suites)** and improves on both unsteered `12B R2` (`71.72 → 72.04`, `Stress +2.21`, `Drama +0.71`) and equal-sparsity `SAE_RandCtrl` (`+1.12` 4-Suite / **`+2.63` Blind OOD**). Meanwhile, confirming `arXiv:2505.16612`, **20-Shot Prompting** remains the highest-ceiling lever on saturated `12B R2` (`FewShot20_Direct 72.34` 4-Suite Avg; `FewShot20_Contrastive 74.64` Drama / `70.86` Blind OOD), at a steep **`3.8×–5.4×` token overhead** and `-4.44` Continuity cost.
 
 ---
 
@@ -250,6 +291,8 @@ src/webnovel_tl/
 ├── sae.py           # Tiny Top-K Sparse Autoencoder (AuxK revival, Cohen's d feature ranking)
 ├── neurons.py       # Native gated-MLP neuron-pole discovery, logit lens, KL sparsity & causal hooks
 ├── circuits.py      # Attention-vs-MLP / per-head attribution & MultiLayerSteeringContext
+├── reft.py          # State-dependent QR-orthonormalized LoReFT & residual-preserving SAE steering
+├── fewshot.py       # Zero-leakage stratified 20-shot direct & contrastive prompt baseline
 ├── bench.py         # Pure-stdlib chrF++ and deterministic webnovel failure detectors
 ├── readability.py   # Layer 1 static readability, honorific, pronoun & POV checks
 └── judge.py         # Layer 2 calibrated gemini-decision-2 rubric & swapped pairwise A/B
@@ -262,6 +305,9 @@ scripts/
 ├── run_sae_colab.py           # Step 5 layer-l* activation caching + Top-K SAE training
 ├── run_neurons_colab.py       # Experiment 3 native gated-MLP neuron-pole discovery & causal showdown
 ├── run_circuits_colab.py      # Experiment 4 Attn-vs-MLP attribution & multi-knob combo steering
+├── run_dpo_interp_colab.py    # Experiment 5 E4B Stage 3 DPO 42-layer subspace shift
+├── run_dpo_full_protocol_colab.py # Experiment 6 12B DPO 48-layer shift & 4-suite anti-overfitting gate
+├── run_exp7_axbench_colab.py  # Experiment 7 LoReFT vs. Sparse SAE steering vs. 20-Shot showdown
 ├── render_xray_demo.py        # Zero-dependency standalone HTML interactive X-Ray / slider demo
 └── run_readability_eval.py    # Layer 1 static + Layer 2 gemini-decision-2 scorer
 

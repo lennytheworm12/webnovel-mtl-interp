@@ -1,0 +1,1045 @@
+{
+  "type": "exp7_axbench_showdown_summary",
+  "paper_ref": "arXiv:2505.16612 (Steering Large Language Models for Machine Translation Personalization)",
+  "judge_model": "gemini-decision-2",
+  "suites": [
+    {
+      "id": "stress",
+      "label": "Webnovel Stress",
+      "segments": 24,
+      "split": "dev"
+    },
+    {
+      "id": "continuity",
+      "label": "Continuity",
+      "segments": 48,
+      "split": "dev"
+    },
+    {
+      "id": "ood_idiom",
+      "label": "OOD Idiom",
+      "segments": 60,
+      "split": "blind_ood"
+    },
+    {
+      "id": "ood_drama",
+      "label": "AIHub Drama",
+      "segments": 100,
+      "split": "blind_ood"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "google/gemma-4-E4B-it",
+      "label": "Gemma-4-E4B-it Stage 3 DPO R2 (42L, L11+L26)",
+      "slug": "gemma_4_e4b_dpo_r2",
+      "layers": [
+        11,
+        26
+      ],
+      "sae_summary": [
+        {
+          "layer": 11,
+          "d_in": 2560,
+          "d_latent": 10240,
+          "k": 32,
+          "explained_variance": 0.8355,
+          "dead_latent_fraction": 0.0678,
+          "num_tokens": 18957
+        },
+        {
+          "layer": 26,
+          "d_in": 2560,
+          "d_latent": 10240,
+          "k": 32,
+          "explained_variance": 0.8104,
+          "dead_latent_fraction": 0.0466,
+          "num_tokens": 18957
+        }
+      ],
+      "loreft_summary": {
+        "trainable_params": 81936,
+        "rank": 8,
+        "initial_loss": 1.07598,
+        "final_loss": 0.347906,
+        "initial_eval_loss": 1.065899,
+        "eval_loss": 0.48235,
+        "mean_delta_norm_good": {
+          "11": 2.041937,
+          "26": 35.29831
+        },
+        "mean_delta_norm_stiff": {
+          "11": 2.126653,
+          "26": 35.414395
+        },
+        "stiff_over_good_delta_ratio": {
+          "11": 1.0415,
+          "26": 1.0033
+        }
+      },
+      "arms": [
+        {
+          "arm": "Unsteered_0p0",
+          "prompt_tokens_total": 17240,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 0,
+          "avg_4suite_judge": 62.16,
+          "avg_ood_judge": 63.38,
+          "avg_4suite_win": 50.0,
+          "avg_ood_win": 50.0,
+          "avg_fluency": 3.71,
+          "suites": {
+            "stress": {
+              "judge": 55.08,
+              "fluency": 3.77,
+              "voice": 2.92,
+              "idiom_or_cont": 3.39,
+              "no_omit_or_comp": 0.1812,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 2239,
+              "warnings": 0,
+              "elapsed_s": 113.3
+            },
+            "continuity": {
+              "judge": 66.8,
+              "fluency": 3.76,
+              "voice": 3.4,
+              "idiom_or_cont": 3.54,
+              "no_omit_or_comp": 4.01,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 4326,
+              "warnings": 0,
+              "elapsed_s": 230.6
+            },
+            "ood_idiom": {
+              "judge": 60.24,
+              "fluency": 3.82,
+              "voice": 3.38,
+              "idiom_or_cont": 2.7,
+              "no_omit_or_comp": 0.597,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 4093,
+              "warnings": 0,
+              "elapsed_s": 72.8
+            },
+            "ood_drama": {
+              "judge": 66.51,
+              "fluency": 3.51,
+              "voice": 3.62,
+              "idiom_or_cont": 3.87,
+              "no_omit_or_comp": 0.6407,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 6582,
+              "warnings": 0,
+              "elapsed_s": 149.7
+            }
+          }
+        },
+        {
+          "arm": "FewShot20_Direct",
+          "prompt_tokens_total": 66048,
+          "prompt_token_mult": 3.83,
+          "total_warnings": 0,
+          "avg_4suite_judge": 60.98,
+          "avg_ood_judge": 64.27,
+          "avg_4suite_win": 44.3,
+          "avg_ood_win": 48.7,
+          "avg_fluency": 3.67,
+          "suites": {
+            "stress": {
+              "judge": 51.38,
+              "fluency": 3.68,
+              "voice": 2.52,
+              "idiom_or_cont": 3.18,
+              "no_omit_or_comp": 0.3064,
+              "win_rate": 35.9,
+              "ci_low": 30.9,
+              "ci_high": 40.9,
+              "prompt_tokens": 7123,
+              "warnings": 0,
+              "elapsed_s": 114.6
+            },
+            "continuity": {
+              "judge": 63.99,
+              "fluency": 3.69,
+              "voice": 3.37,
+              "idiom_or_cont": 3.42,
+              "no_omit_or_comp": 3.76,
+              "win_rate": 43.9,
+              "ci_low": 29.2,
+              "ci_high": 62.1,
+              "prompt_tokens": 14083,
+              "warnings": 0,
+              "elapsed_s": 230.6
+            },
+            "ood_idiom": {
+              "judge": 63.68,
+              "fluency": 3.85,
+              "voice": 3.33,
+              "idiom_or_cont": 2.95,
+              "no_omit_or_comp": 0.6913,
+              "win_rate": 54.1,
+              "ci_low": 50.9,
+              "ci_high": 56.8,
+              "prompt_tokens": 17109,
+              "warnings": 0,
+              "elapsed_s": 75.3
+            },
+            "ood_drama": {
+              "judge": 64.86,
+              "fluency": 3.45,
+              "voice": 3.54,
+              "idiom_or_cont": 3.87,
+              "no_omit_or_comp": 0.631,
+              "win_rate": 43.2,
+              "ci_low": 39.1,
+              "ci_high": 47.2,
+              "prompt_tokens": 27733,
+              "warnings": 0,
+              "elapsed_s": 152.9
+            }
+          }
+        },
+        {
+          "arm": "FewShot20_Contrastive",
+          "prompt_tokens_total": 93976,
+          "prompt_token_mult": 5.45,
+          "total_warnings": 0,
+          "avg_4suite_judge": 61.89,
+          "avg_ood_judge": 64.4,
+          "avg_4suite_win": 44.5,
+          "avg_ood_win": 48.9,
+          "avg_fluency": 3.63,
+          "suites": {
+            "stress": {
+              "judge": 58.29,
+              "fluency": 3.59,
+              "voice": 2.99,
+              "idiom_or_cont": 3.5,
+              "no_omit_or_comp": 0.5293,
+              "win_rate": 40.2,
+              "ci_low": 33.2,
+              "ci_high": 47.1,
+              "prompt_tokens": 9915,
+              "warnings": 0,
+              "elapsed_s": 116.1
+            },
+            "continuity": {
+              "judge": 60.46,
+              "fluency": 3.65,
+              "voice": 3.13,
+              "idiom_or_cont": 3.26,
+              "no_omit_or_comp": 3.59,
+              "win_rate": 40.0,
+              "ci_low": 25.3,
+              "ci_high": 57.8,
+              "prompt_tokens": 19668,
+              "warnings": 0,
+              "elapsed_s": 233.3
+            },
+            "ood_idiom": {
+              "judge": 64.4,
+              "fluency": 3.83,
+              "voice": 3.37,
+              "idiom_or_cont": 3.08,
+              "no_omit_or_comp": 0.6936,
+              "win_rate": 51.0,
+              "ci_low": 47.5,
+              "ci_high": 54.6,
+              "prompt_tokens": 24557,
+              "warnings": 0,
+              "elapsed_s": 75.9
+            },
+            "ood_drama": {
+              "judge": 64.4,
+              "fluency": 3.44,
+              "voice": 3.56,
+              "idiom_or_cont": 3.83,
+              "no_omit_or_comp": 0.6244,
+              "win_rate": 46.7,
+              "ci_low": 41.1,
+              "ci_high": 52.5,
+              "prompt_tokens": 39836,
+              "warnings": 0,
+              "elapsed_s": 155.8
+            }
+          }
+        },
+        {
+          "arm": "SAE_AblateStiff_L11_L26",
+          "prompt_tokens_total": 17235,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 0,
+          "avg_4suite_judge": 62.6,
+          "avg_ood_judge": 63.92,
+          "avg_4suite_win": 50.3,
+          "avg_ood_win": 46.9,
+          "avg_fluency": 3.71,
+          "suites": {
+            "stress": {
+              "judge": 53.81,
+              "fluency": 3.76,
+              "voice": 2.79,
+              "idiom_or_cont": 3.38,
+              "no_omit_or_comp": 0.1722,
+              "win_rate": 49.7,
+              "ci_low": 44.8,
+              "ci_high": 54.6,
+              "prompt_tokens": 2239,
+              "warnings": 0,
+              "elapsed_s": 113.9
+            },
+            "continuity": {
+              "judge": 68.75,
+              "fluency": 3.83,
+              "voice": 3.43,
+              "idiom_or_cont": 3.67,
+              "no_omit_or_comp": 4.07,
+              "win_rate": 57.6,
+              "ci_low": 45.6,
+              "ci_high": 69.2,
+              "prompt_tokens": 4321,
+              "warnings": 0,
+              "elapsed_s": 232.6
+            },
+            "ood_idiom": {
+              "judge": 60.04,
+              "fluency": 3.81,
+              "voice": 3.35,
+              "idiom_or_cont": 2.73,
+              "no_omit_or_comp": 0.5486,
+              "win_rate": 48.2,
+              "ci_low": 43.5,
+              "ci_high": 52.6,
+              "prompt_tokens": 4093,
+              "warnings": 0,
+              "elapsed_s": 73.3
+            },
+            "ood_drama": {
+              "judge": 67.79,
+              "fluency": 3.46,
+              "voice": 3.63,
+              "idiom_or_cont": 3.88,
+              "no_omit_or_comp": 0.7243,
+              "win_rate": 45.6,
+              "ci_low": 36.2,
+              "ci_high": 53.2,
+              "prompt_tokens": 6582,
+              "warnings": 0,
+              "elapsed_s": 152.5
+            }
+          }
+        },
+        {
+          "arm": "SAE_DualSteer_L11_L26",
+          "prompt_tokens_total": 17241,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 0,
+          "avg_4suite_judge": 62.7,
+          "avg_ood_judge": 64.42,
+          "avg_4suite_win": 51.8,
+          "avg_ood_win": 52.2,
+          "avg_fluency": 3.74,
+          "suites": {
+            "stress": {
+              "judge": 54.86,
+              "fluency": 3.81,
+              "voice": 2.84,
+              "idiom_or_cont": 3.39,
+              "no_omit_or_comp": 0.2243,
+              "win_rate": 50.2,
+              "ci_low": 42.6,
+              "ci_high": 57.8,
+              "prompt_tokens": 2240,
+              "warnings": 0,
+              "elapsed_s": 114.2
+            },
+            "continuity": {
+              "judge": 67.1,
+              "fluency": 3.79,
+              "voice": 3.45,
+              "idiom_or_cont": 3.56,
+              "no_omit_or_comp": 3.95,
+              "win_rate": 52.5,
+              "ci_low": 36.8,
+              "ci_high": 72.2,
+              "prompt_tokens": 4326,
+              "warnings": 0,
+              "elapsed_s": 234.1
+            },
+            "ood_idiom": {
+              "judge": 63.71,
+              "fluency": 3.88,
+              "voice": 3.45,
+              "idiom_or_cont": 2.93,
+              "no_omit_or_comp": 0.6556,
+              "win_rate": 55.2,
+              "ci_low": 50.2,
+              "ci_high": 61.5,
+              "prompt_tokens": 4093,
+              "warnings": 0,
+              "elapsed_s": 73.4
+            },
+            "ood_drama": {
+              "judge": 65.14,
+              "fluency": 3.47,
+              "voice": 3.56,
+              "idiom_or_cont": 3.84,
+              "no_omit_or_comp": 0.6321,
+              "win_rate": 49.1,
+              "ci_low": 35.3,
+              "ci_high": 60.3,
+              "prompt_tokens": 6582,
+              "warnings": 0,
+              "elapsed_s": 151.1
+            }
+          }
+        },
+        {
+          "arm": "SAE_RandCtrl_L11_L26",
+          "prompt_tokens_total": 17241,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 0,
+          "avg_4suite_judge": 65.22,
+          "avg_ood_judge": 63.33,
+          "avg_4suite_win": 54.5,
+          "avg_ood_win": 50.9,
+          "avg_fluency": 3.74,
+          "suites": {
+            "stress": {
+              "judge": 67.93,
+              "fluency": 3.85,
+              "voice": 3.89,
+              "idiom_or_cont": 3.77,
+              "no_omit_or_comp": 0.5283,
+              "win_rate": 66.0,
+              "ci_low": 36.3,
+              "ci_high": 95.7,
+              "prompt_tokens": 2240,
+              "warnings": 0,
+              "elapsed_s": 114.1
+            },
+            "continuity": {
+              "judge": 66.32,
+              "fluency": 3.8,
+              "voice": 3.37,
+              "idiom_or_cont": 3.47,
+              "no_omit_or_comp": 3.99,
+              "win_rate": 50.2,
+              "ci_low": 50.0,
+              "ci_high": 50.7,
+              "prompt_tokens": 4326,
+              "warnings": 0,
+              "elapsed_s": 232.6
+            },
+            "ood_idiom": {
+              "judge": 61.25,
+              "fluency": 3.82,
+              "voice": 3.38,
+              "idiom_or_cont": 2.78,
+              "no_omit_or_comp": 0.6406,
+              "win_rate": 52.6,
+              "ci_low": 47.6,
+              "ci_high": 60.3,
+              "prompt_tokens": 4093,
+              "warnings": 0,
+              "elapsed_s": 71.9
+            },
+            "ood_drama": {
+              "judge": 65.4,
+              "fluency": 3.48,
+              "voice": 3.59,
+              "idiom_or_cont": 3.81,
+              "no_omit_or_comp": 0.6251,
+              "win_rate": 49.1,
+              "ci_low": 40.3,
+              "ci_high": 56.0,
+              "prompt_tokens": 6582,
+              "warnings": 0,
+              "elapsed_s": 151.5
+            }
+          }
+        },
+        {
+          "arm": "LoReFT_L11_L26_r8",
+          "prompt_tokens_total": 17246,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 0,
+          "avg_4suite_judge": 63.23,
+          "avg_ood_judge": 64.98,
+          "avg_4suite_win": 57.9,
+          "avg_ood_win": 57.8,
+          "avg_fluency": 3.91,
+          "suites": {
+            "stress": {
+              "judge": 67.42,
+              "fluency": 4.0,
+              "voice": 3.86,
+              "idiom_or_cont": 3.76,
+              "no_omit_or_comp": 0.4597,
+              "win_rate": 67.0,
+              "ci_low": 58.6,
+              "ci_high": 75.3,
+              "prompt_tokens": 2245,
+              "warnings": 0,
+              "elapsed_s": 115.1
+            },
+            "continuity": {
+              "judge": 55.56,
+              "fluency": 3.85,
+              "voice": 3.36,
+              "idiom_or_cont": 2.64,
+              "no_omit_or_comp": 3.03,
+              "win_rate": 49.1,
+              "ci_low": 40.7,
+              "ci_high": 56.8,
+              "prompt_tokens": 4326,
+              "warnings": 0,
+              "elapsed_s": 235.4
+            },
+            "ood_idiom": {
+              "judge": 64.36,
+              "fluency": 4.11,
+              "voice": 3.46,
+              "idiom_or_cont": 3.27,
+              "no_omit_or_comp": 0.516,
+              "win_rate": 63.7,
+              "ci_low": 59.2,
+              "ci_high": 67.1,
+              "prompt_tokens": 4093,
+              "warnings": 0,
+              "elapsed_s": 75.3
+            },
+            "ood_drama": {
+              "judge": 65.6,
+              "fluency": 3.67,
+              "voice": 3.67,
+              "idiom_or_cont": 3.9,
+              "no_omit_or_comp": 0.5415,
+              "win_rate": 51.8,
+              "ci_low": 45.5,
+              "ci_high": 57.7,
+              "prompt_tokens": 6582,
+              "warnings": 0,
+              "elapsed_s": 151.7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "google/gemma-4-12B-it",
+      "label": "Gemma-4-12B-it Stage 3 DPO R2 (48L, L9+L36)",
+      "slug": "gemma_4_12b_dpo_r2",
+      "layers": [
+        9,
+        36
+      ],
+      "sae_summary": [
+        {
+          "layer": 9,
+          "d_in": 3840,
+          "d_latent": 15360,
+          "k": 32,
+          "explained_variance": 0.9208,
+          "dead_latent_fraction": 0.4848,
+          "num_tokens": 18957
+        },
+        {
+          "layer": 36,
+          "d_in": 3840,
+          "d_latent": 15360,
+          "k": 32,
+          "explained_variance": 0.8352,
+          "dead_latent_fraction": 0.2034,
+          "num_tokens": 18957
+        }
+      ],
+      "loreft_summary": {
+        "trainable_params": 122896,
+        "rank": 8,
+        "initial_loss": 0.927877,
+        "final_loss": 0.289456,
+        "initial_eval_loss": 0.907501,
+        "eval_loss": 0.502478,
+        "mean_delta_norm_good": {
+          "9": 4.795339,
+          "36": 0.818491
+        },
+        "mean_delta_norm_stiff": {
+          "9": 4.748759,
+          "36": 0.933164
+        },
+        "stiff_over_good_delta_ratio": {
+          "9": 0.9903,
+          "36": 1.1401
+        }
+      },
+      "arms": [
+        {
+          "arm": "Unsteered_0p0",
+          "prompt_tokens_total": 17387,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 1,
+          "avg_4suite_judge": 71.72,
+          "avg_ood_judge": 69.88,
+          "avg_4suite_win": 50.0,
+          "avg_ood_win": 50.0,
+          "avg_fluency": 3.85,
+          "suites": {
+            "stress": {
+              "judge": 76.31,
+              "fluency": 3.92,
+              "voice": 3.98,
+              "idiom_or_cont": 4.19,
+              "no_omit_or_comp": 0.9257,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 2259,
+              "warnings": 1,
+              "elapsed_s": 142.0
+            },
+            "continuity": {
+              "judge": 70.79,
+              "fluency": 3.9,
+              "voice": 3.29,
+              "idiom_or_cont": 3.9,
+              "no_omit_or_comp": 4.18,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 4369,
+              "warnings": 0,
+              "elapsed_s": 285.6
+            },
+            "ood_idiom": {
+              "judge": 67.75,
+              "fluency": 3.94,
+              "voice": 3.53,
+              "idiom_or_cont": 3.23,
+              "no_omit_or_comp": 0.7092,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 4125,
+              "warnings": 0,
+              "elapsed_s": 90.4
+            },
+            "ood_drama": {
+              "judge": 72.01,
+              "fluency": 3.65,
+              "voice": 3.8,
+              "idiom_or_cont": 4.04,
+              "no_omit_or_comp": 0.7167,
+              "win_rate": 50.0,
+              "ci_low": 50.0,
+              "ci_high": 50.0,
+              "prompt_tokens": 6634,
+              "warnings": 0,
+              "elapsed_s": 185.7
+            }
+          }
+        },
+        {
+          "arm": "FewShot20_Direct",
+          "prompt_tokens_total": 66202,
+          "prompt_token_mult": 3.81,
+          "total_warnings": 0,
+          "avg_4suite_judge": 72.34,
+          "avg_ood_judge": 70.22,
+          "avg_4suite_win": 49.6,
+          "avg_ood_win": 49.8,
+          "avg_fluency": 3.88,
+          "suites": {
+            "stress": {
+              "judge": 78.29,
+              "fluency": 4.07,
+              "voice": 4.02,
+              "idiom_or_cont": 4.37,
+              "no_omit_or_comp": 0.8859,
+              "win_rate": 55.2,
+              "ci_low": 54.6,
+              "ci_high": 55.9,
+              "prompt_tokens": 7138,
+              "warnings": 0,
+              "elapsed_s": 145.6
+            },
+            "continuity": {
+              "judge": 70.63,
+              "fluency": 3.94,
+              "voice": 3.36,
+              "idiom_or_cont": 3.85,
+              "no_omit_or_comp": 4.07,
+              "win_rate": 43.6,
+              "ci_low": 40.5,
+              "ci_high": 46.8,
+              "prompt_tokens": 14138,
+              "warnings": 0,
+              "elapsed_s": 296.2
+            },
+            "ood_idiom": {
+              "judge": 67.24,
+              "fluency": 3.87,
+              "voice": 3.45,
+              "idiom_or_cont": 3.2,
+              "no_omit_or_comp": 0.7594,
+              "win_rate": 49.3,
+              "ci_low": 43.8,
+              "ci_high": 54.9,
+              "prompt_tokens": 17141,
+              "warnings": 0,
+              "elapsed_s": 104.6
+            },
+            "ood_drama": {
+              "judge": 73.19,
+              "fluency": 3.64,
+              "voice": 3.78,
+              "idiom_or_cont": 4.03,
+              "no_omit_or_comp": 0.8531,
+              "win_rate": 50.2,
+              "ci_low": 46.3,
+              "ci_high": 55.3,
+              "prompt_tokens": 27785,
+              "warnings": 0,
+              "elapsed_s": 206.5
+            }
+          }
+        },
+        {
+          "arm": "FewShot20_Contrastive",
+          "prompt_tokens_total": 94136,
+          "prompt_token_mult": 5.41,
+          "total_warnings": 0,
+          "avg_4suite_judge": 71.7,
+          "avg_ood_judge": 70.86,
+          "avg_4suite_win": 49.0,
+          "avg_ood_win": 49.0,
+          "avg_fluency": 3.94,
+          "suites": {
+            "stress": {
+              "judge": 78.72,
+              "fluency": 4.13,
+              "voice": 4.16,
+              "idiom_or_cont": 4.31,
+              "no_omit_or_comp": 0.8981,
+              "win_rate": 58.1,
+              "ci_low": 51.1,
+              "ci_high": 65.2,
+              "prompt_tokens": 9930,
+              "warnings": 0,
+              "elapsed_s": 146.5
+            },
+            "continuity": {
+              "judge": 66.35,
+              "fluency": 3.95,
+              "voice": 3.35,
+              "idiom_or_cont": 3.41,
+              "no_omit_or_comp": 3.9,
+              "win_rate": 40.1,
+              "ci_low": 20.8,
+              "ci_high": 52.5,
+              "prompt_tokens": 19729,
+              "warnings": 0,
+              "elapsed_s": 302.4
+            },
+            "ood_idiom": {
+              "judge": 67.08,
+              "fluency": 3.96,
+              "voice": 3.48,
+              "idiom_or_cont": 3.33,
+              "no_omit_or_comp": 0.727,
+              "win_rate": 48.3,
+              "ci_low": 46.2,
+              "ci_high": 51.8,
+              "prompt_tokens": 24589,
+              "warnings": 0,
+              "elapsed_s": 113.0
+            },
+            "ood_drama": {
+              "judge": 74.64,
+              "fluency": 3.71,
+              "voice": 3.84,
+              "idiom_or_cont": 4.12,
+              "no_omit_or_comp": 0.7977,
+              "win_rate": 49.6,
+              "ci_low": 46.4,
+              "ci_high": 52.8,
+              "prompt_tokens": 39888,
+              "warnings": 0,
+              "elapsed_s": 217.6
+            }
+          }
+        },
+        {
+          "arm": "SAE_AblateStiff_L9_L36",
+          "prompt_tokens_total": 17387,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 0,
+          "avg_4suite_judge": 72.04,
+          "avg_ood_judge": 69.97,
+          "avg_4suite_win": 49.8,
+          "avg_ood_win": 50.5,
+          "avg_fluency": 3.88,
+          "suites": {
+            "stress": {
+              "judge": 78.52,
+              "fluency": 4.11,
+              "voice": 4.09,
+              "idiom_or_cont": 4.31,
+              "no_omit_or_comp": 0.9149,
+              "win_rate": 55.3,
+              "ci_low": 49.9,
+              "ci_high": 60.7,
+              "prompt_tokens": 2259,
+              "warnings": 0,
+              "elapsed_s": 143.4
+            },
+            "continuity": {
+              "judge": 69.7,
+              "fluency": 3.89,
+              "voice": 3.26,
+              "idiom_or_cont": 3.85,
+              "no_omit_or_comp": 4.06,
+              "win_rate": 43.0,
+              "ci_low": 34.0,
+              "ci_high": 52.1,
+              "prompt_tokens": 4369,
+              "warnings": 0,
+              "elapsed_s": 290.1
+            },
+            "ood_idiom": {
+              "judge": 67.21,
+              "fluency": 3.87,
+              "voice": 3.49,
+              "idiom_or_cont": 3.25,
+              "no_omit_or_comp": 0.7138,
+              "win_rate": 51.7,
+              "ci_low": 48.5,
+              "ci_high": 56.2,
+              "prompt_tokens": 4125,
+              "warnings": 0,
+              "elapsed_s": 90.8
+            },
+            "ood_drama": {
+              "judge": 72.72,
+              "fluency": 3.64,
+              "voice": 3.81,
+              "idiom_or_cont": 4.1,
+              "no_omit_or_comp": 0.7426,
+              "win_rate": 49.2,
+              "ci_low": 46.2,
+              "ci_high": 51.7,
+              "prompt_tokens": 6634,
+              "warnings": 0,
+              "elapsed_s": 189.7
+            }
+          }
+        },
+        {
+          "arm": "SAE_DualSteer_L9_L36",
+          "prompt_tokens_total": 29265,
+          "prompt_token_mult": 1.68,
+          "total_warnings": 30,
+          "avg_4suite_judge": 14.59,
+          "avg_ood_judge": 16.61,
+          "avg_4suite_win": 1.1,
+          "avg_ood_win": 1.4,
+          "avg_fluency": 1.29,
+          "suites": {
+            "stress": {
+              "judge": 13.42,
+              "fluency": 1.18,
+              "voice": 1.45,
+              "idiom_or_cont": 1.21,
+              "no_omit_or_comp": 0.0283,
+              "win_rate": 0.9,
+              "ci_low": 0.9,
+              "ci_high": 1.0,
+              "prompt_tokens": 5284,
+              "warnings": 3,
+              "elapsed_s": 724.8
+            },
+            "continuity": {
+              "judge": 11.71,
+              "fluency": 1.18,
+              "voice": 1.41,
+              "idiom_or_cont": 1.84,
+              "no_omit_or_comp": 1.4,
+              "win_rate": 0.7,
+              "ci_low": 0.6,
+              "ci_high": 0.8,
+              "prompt_tokens": 13222,
+              "warnings": 6,
+              "elapsed_s": 1457.6
+            },
+            "ood_idiom": {
+              "judge": 13.83,
+              "fluency": 1.37,
+              "voice": 1.61,
+              "idiom_or_cont": 1.35,
+              "no_omit_or_comp": 0.0265,
+              "win_rate": 1.2,
+              "ci_low": 0.9,
+              "ci_high": 1.7,
+              "prompt_tokens": 4125,
+              "warnings": 8,
+              "elapsed_s": 482.6
+            },
+            "ood_drama": {
+              "judge": 19.38,
+              "fluency": 1.44,
+              "voice": 1.62,
+              "idiom_or_cont": 1.74,
+              "no_omit_or_comp": 0.0494,
+              "win_rate": 1.6,
+              "ci_low": 1.1,
+              "ci_high": 2.2,
+              "prompt_tokens": 6634,
+              "warnings": 13,
+              "elapsed_s": 967.8
+            }
+          }
+        },
+        {
+          "arm": "SAE_RandCtrl_L9_L36",
+          "prompt_tokens_total": 17387,
+          "prompt_token_mult": 1.0,
+          "total_warnings": 2,
+          "avg_4suite_judge": 70.92,
+          "avg_ood_judge": 67.34,
+          "avg_4suite_win": 44.8,
+          "avg_ood_win": 39.0,
+          "avg_fluency": 3.82,
+          "suites": {
+            "stress": {
+              "judge": 79.04,
+              "fluency": 4.07,
+              "voice": 4.04,
+              "idiom_or_cont": 4.39,
+              "no_omit_or_comp": 0.9273,
+              "win_rate": 61.2,
+              "ci_low": 59.0,
+              "ci_high": 63.4,
+              "prompt_tokens": 2258,
+              "warnings": 1,
+              "elapsed_s": 142.5
+            },
+            "continuity": {
+              "judge": 69.96,
+              "fluency": 3.86,
+              "voice": 3.23,
+              "idiom_or_cont": 3.89,
+              "no_omit_or_comp": 4.12,
+              "win_rate": 40.2,
+              "ci_low": 28.5,
+              "ci_high": 52.0,
+              "prompt_tokens": 4370,
+              "warnings": 0,
+              "elapsed_s": 288.8
+            },
+            "ood_idiom": {
+              "judge": 67.15,
+              "fluency": 3.94,
+              "voice": 3.53,
+              "idiom_or_cont": 3.17,
+              "no_omit_or_comp": 0.7034,
+              "win_rate": 44.9,
+              "ci_low": 34.8,
+              "ci_high": 50.0,
+              "prompt_tokens": 4125,
+              "warnings": 0,
+              "elapsed_s": 91.0
+            },
+            "ood_drama": {
+              "judge": 67.54,
+              "fluency": 3.41,
+              "voice": 3.65,
+              "idiom_or_cont": 3.96,
+              "no_omit_or_comp": 0.6543,
+              "win_rate": 33.0,
+              "ci_low": 19.2,
+              "ci_high": 46.2,
+              "prompt_tokens": 6634,
+              "warnings": 1,
+              "elapsed_s": 366.3
+            }
+          }
+        },
+        {
+          "arm": "LoReFT_L9_L36_r8",
+          "prompt_tokens_total": 18119,
+          "prompt_token_mult": 1.04,
+          "total_warnings": 21,
+          "avg_4suite_judge": 43.55,
+          "avg_ood_judge": 47.06,
+          "avg_4suite_win": 7.0,
+          "avg_ood_win": 8.0,
+          "avg_fluency": 2.45,
+          "suites": {
+            "stress": {
+              "judge": 51.19,
+              "fluency": 2.64,
+              "voice": 3.39,
+              "idiom_or_cont": 2.86,
+              "no_omit_or_comp": 0.5162,
+              "win_rate": 8.5,
+              "ci_low": 1.6,
+              "ci_high": 15.4,
+              "prompt_tokens": 2265,
+              "warnings": 3,
+              "elapsed_s": 332.4
+            },
+            "continuity": {
+              "judge": 28.9,
+              "fluency": 2.24,
+              "voice": 2.68,
+              "idiom_or_cont": 2.03,
+              "no_omit_or_comp": 1.7,
+              "win_rate": 3.4,
+              "ci_low": 1.7,
+              "ci_high": 5.6,
+              "prompt_tokens": 5095,
+              "warnings": 5,
+              "elapsed_s": 476.8
+            },
+            "ood_idiom": {
+              "judge": 52.24,
+              "fluency": 2.65,
+              "voice": 2.89,
+              "idiom_or_cont": 3.06,
+              "no_omit_or_comp": 0.6126,
+              "win_rate": 9.8,
+              "ci_low": 4.5,
+              "ci_high": 15.1,
+              "prompt_tokens": 4125,
+              "warnings": 7,
+              "elapsed_s": 104.2
+            },
+            "ood_drama": {
+              "judge": 41.89,
+              "fluency": 2.28,
+              "voice": 2.68,
+              "idiom_or_cont": 2.81,
+              "no_omit_or_comp": 0.4261,
+              "win_rate": 6.1,
+              "ci_low": 2.5,
+              "ci_high": 12.1,
+              "prompt_tokens": 6634,
+              "warnings": 6,
+              "elapsed_s": 405.8
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

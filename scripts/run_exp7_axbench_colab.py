@@ -536,7 +536,8 @@ def _cmd_train_loreft(args: argparse.Namespace) -> int:
     print(
         f"[loreft] Done in {time.perf_counter() - t0:.1f}s | params={report.trainable_params:,} | "
         f"loss {report.initial_loss:.4f} -> {report.final_loss:.4f} (eval={report.eval_loss}) | "
-        f"stiff/good delta ratio={report.stiff_over_good_delta_ratio}",
+        f"delta_good={report.mean_delta_norm_good} | delta_stiff={report.mean_delta_norm_stiff} | "
+        f"stiff/good ratio={report.stiff_over_good_delta_ratio}",
         flush=True,
     )
     return 0
@@ -731,7 +732,7 @@ def main(argv: list[str] | None = None) -> int:
     p2.add_argument("--rank", type=int, default=8)
     p2.add_argument("--dropout", type=float, default=0.05)
     p2.add_argument("--epochs", type=int, default=4)
-    p2.add_argument("--lr", type=float, default=2e-3)
+    p2.add_argument("--lr", type=float, default=2e-4)
     p2.add_argument("--weight-decay", type=float, default=1e-2)
     p2.add_argument("--grad-accum-steps", type=int, default=4)
     p2.add_argument("--dpo-beta", type=float, default=0.1)
