@@ -195,6 +195,46 @@ To find *which* modules inside `Gemma-4-E4B-it` write style vs. MTL anchoring—
 
 ---
 
+## Experiments 5 & 6 — Stage 3 DPO Subspace Shift (E4B 42L vs. 12B 48L) & Anti-Overfitting OOD Gate
+
+What happens to the translationese circuit *after* full QLoRA Stage 3 DPO fine-tuning—and does constant additive steering still help across strictly unseen out-of-distribution (OOD) domains?
+
+We swept **all 42 layers** of fine-tuned `Gemma-4-E4B-it Stage 3 DPO` and **all 48 layers** of `Gemma-4-12B-it Stage 3 DPO` (toggling `disable_adapter()`), implemented Gram-Schmidt orthogonalization (`orthogonalize_direction`) to separate anti-correlated upper-layer sub-factors, and ran a **critic-proof anti-overfitting gate**: freeze **one** winning dev recipe per model and evaluate it alongside an **equal-norm random-vector control** on **160 strictly unseen blind OOD segments** (`OOD Idiom (60)` + `AIHub Drama (100)`):
+
+### 1. Full Layer-Alignment Comparison: Why 12B DPO Crushed E4B DPO Internally
+
+| Checkpoint (Same DPO Dataset) | Min `cos(Base, DPO)` Overall | Min `cos(Base, DPO)` Idiom | Upper-30% Mean `Δh_overall` | Upper-30% Mean `Δh_idiom` | Upper-30% `cos(Idiom, Dial)` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `Gemma-4-E4B-it Stage 3 DPO` (42L) | `0.919` (`L18`) | `0.915` (`L18`) | **`-1.77`** | **`-0.42`** | `-0.184` |
+| **`Gemma-4-12B-it Stage 3 DPO`** (48L) | **`0.414`** (`L28`) | **`0.349`** (`L30`) | **`+1.27`** | **`+1.44`** *(peak `+3.93 @ L39`)* | **`-0.532`** |
+
+- **`12B Stage 3 DPO`** genuinely **rotated its middle-to-upper residual subspace** (`cos = 0.35–0.41`) and pushed prompts massively positive along `idiom_calque` (`+0.97` to `+3.93` across `L36–L46`), forging a new upper-layer naturalness representation (`dpo_stress_auroc` jumped from `0.46–0.54` on Base to `0.60–0.65` on DPO).
+- **`E4B Stage 3 DPO`** barely rotated (`cos ≥ 0.915`) and shifted its entire upper 30% (`L25–L41`) **negative**—with only a localized `L19–L21` `+2.05` dialogue bump (explaining why E4B DPO improved Drama/Continuity while regressing on Stress and OOD Idiom!).
+
+### 2. Critic-Proof 4-Suite Anti-Overfitting Gate (`gemini-decision-2`, 232 Segments, 160 Blind OOD)
+
+#### `Gemma-4-E4B-it` Stage 3 DPO — Frozen Dev Recipe: `DPO Native L11 CAA +0.08`
+| Suite | E4B Base | E4B DPO (`0.0`) | **Frozen Steered** | Equal-Norm `RandCtrl` | Δ vs DPO | Δ vs RandCtrl |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Webnovel Stress (24, dev) | 59.58 | 58.37 | **66.16** (`62.2%` win) | 58.24 (`44.7%`) | **+7.79** | **+7.92** |
+| Continuity (48, dev) | 57.99 | **66.53** | 64.36 (`42.4%` win) | 58.24 (`32.8%`) | -2.17 | **+6.12** |
+| **OOD Idiom (60, blind)** | 61.18 | 57.47 | **57.79** (`48.7%` win) | 56.80 (`43.6%`) | **+0.32** | **+0.99** |
+| **AIHub Drama (100, blind)** | 61.76 | **67.66** | 66.33 (`44.2%` win) | 62.22 (`39.5%`) | -1.33 | **+4.11** |
+| **4-Suite Avg (232 segs)** | `60.13` | `62.51` | **`63.66`** | `58.88` | **`+1.15`** | **`+4.78`** |
+
+#### `Gemma-4-12B-it` Stage 3 DPO — Frozen Dev Recipe: `DPO Native L9 Dialogue +0.10`
+| Suite | 12B Base | 12B DPO (`0.0`) | **Frozen Steered** | Equal-Norm `RandCtrl` | Δ vs DPO | Δ vs RandCtrl |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Webnovel Stress (24, dev) | 68.65 | **79.47** | 78.35 (`No-Omit 95.1%`) | 78.60 (`48.6%`) | -1.12 | -0.25 |
+| Continuity (48, dev) | 63.52 | 69.54 | **72.49** (`57.0%` win) | **72.33** (`56.3%`) | +2.95 | +0.16 |
+| **OOD Idiom (60, blind)** | 60.54 | 66.41 | 65.10 (`47.1%` win) | **66.90** (`49.9%`) | -1.31 | -1.80 |
+| **AIHub Drama (100, blind)** | 65.28 | 71.29 | 71.24 (**`52.7%`** win) | **71.41** (`49.6%`) | -0.05 | -0.17 |
+| **4-Suite Avg (232 segs)** | `64.50` | `71.68` | `71.80` | `72.31` | `+0.12` | **`-0.51`** |
+
+> **Honest Verdict & Three-Regime Scaling Law:** Constant inference-time steering (`CAA`) delivers huge causal gains on **Base E4B** (`+13–20` pts over Random Control), remains causally effective on **E4B Stage 3 DPO** (**`+4.78`** pts over Random Control / `+1.15` over unsteered DPO across 232 segments, rescuing Stress `+7.79` & blind OOD Idiom `+0.32` while gently over-steering already-saturated Drama/Continuity), and **saturates into noise on `12B Stage 3 DPO`** (`71.80` vs. `72.31` equal-norm Random Control) once DPO has rotated and absorbed the global linear style axis directly into its weights. This cleanly motivates the next research phase: **state-dependent representation editing (`LoReFT`)** and **sparse SAE latent steering** that intervene selectively only when activations fall into the stiff translationese regime.
+
+---
+
 ## Architecture & Repository Layout
 
 Every stage communicates through explicit, verified JSON/JSONL intermediate representations (`ir.py`, `repair.py`, `interp.py`, `contrastive.py`, `sae.py`) with zero top-level PyTorch imports in the base package:

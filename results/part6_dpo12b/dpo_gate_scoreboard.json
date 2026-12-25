@@ -1,0 +1,160 @@
+{
+  "type": "dpo_anti_overfitting_gate_summary",
+  "judge_model": "gemini-decision-2",
+  "suites": [
+    {
+      "id": "stress",
+      "label": "Webnovel Stress",
+      "segments": 24,
+      "split": "dev"
+    },
+    {
+      "id": "continuity",
+      "label": "Continuity",
+      "segments": 48,
+      "split": "dev"
+    },
+    {
+      "id": "ood_idiom",
+      "label": "OOD Idiom",
+      "segments": 60,
+      "split": "blind_ood"
+    },
+    {
+      "id": "ood_drama",
+      "label": "AIHub Drama",
+      "segments": 100,
+      "split": "blind_ood"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "google/gemma-4-E4B-it",
+      "label": "Gemma-4-E4B-it Stage 3 DPO",
+      "frozen_recipe": "DPO Native L11 CAA +0.08",
+      "num_layers": 42,
+      "min_cos_base_dpo_overall": {
+        "layer": 18,
+        "value": 0.919
+      },
+      "min_cos_base_dpo_idiom": {
+        "layer": 18,
+        "value": 0.915
+      },
+      "upper70_mean_dh_overall": -1.77,
+      "upper70_mean_dh_idiom": -0.42,
+      "upper70_mean_dh_dialogue": -1.02,
+      "upper70_mean_cos_idiom_dial": -0.184,
+      "rows": [
+        {
+          "suite": "Webnovel Stress (24, dev)",
+          "base": 59.58,
+          "dpo": 58.37,
+          "steered": 66.16,
+          "rand_ctrl": 58.24,
+          "steered_win": 62.2,
+          "rand_win": 44.7
+        },
+        {
+          "suite": "Continuity (48, dev)",
+          "base": 57.99,
+          "dpo": 66.53,
+          "steered": 64.36,
+          "rand_ctrl": 58.24,
+          "steered_win": 42.4,
+          "rand_win": 32.8
+        },
+        {
+          "suite": "OOD Idiom (60, blind)",
+          "base": 61.18,
+          "dpo": 57.47,
+          "steered": 57.79,
+          "rand_ctrl": 56.8,
+          "steered_win": 48.7,
+          "rand_win": 43.6
+        },
+        {
+          "suite": "AIHub Drama (100, blind)",
+          "base": 61.76,
+          "dpo": 67.66,
+          "steered": 66.33,
+          "rand_ctrl": 62.22,
+          "steered_win": 44.2,
+          "rand_win": 39.5
+        }
+      ],
+      "avg_4suite": {
+        "base": 60.13,
+        "dpo": 62.51,
+        "steered": 63.66,
+        "rand_ctrl": 58.88,
+        "delta_vs_dpo": 1.15,
+        "delta_vs_rand": 4.78
+      }
+    },
+    {
+      "model_id": "google/gemma-4-12B-it",
+      "label": "Gemma-4-12B-it Stage 3 DPO",
+      "frozen_recipe": "DPO Native L9 Dialogue +0.10",
+      "num_layers": 48,
+      "min_cos_base_dpo_overall": {
+        "layer": 28,
+        "value": 0.414
+      },
+      "min_cos_base_dpo_idiom": {
+        "layer": 30,
+        "value": 0.349
+      },
+      "upper70_mean_dh_overall": 1.27,
+      "upper70_mean_dh_idiom": 1.44,
+      "upper70_mean_dh_dialogue": -0.44,
+      "upper70_mean_cos_idiom_dial": -0.532,
+      "rows": [
+        {
+          "suite": "Webnovel Stress (24, dev)",
+          "base": 68.65,
+          "dpo": 79.47,
+          "steered": 78.35,
+          "rand_ctrl": 78.6,
+          "steered_win": 48.6,
+          "rand_win": 48.6
+        },
+        {
+          "suite": "Continuity (48, dev)",
+          "base": 63.52,
+          "dpo": 69.54,
+          "steered": 72.49,
+          "rand_ctrl": 72.33,
+          "steered_win": 57.0,
+          "rand_win": 56.3
+        },
+        {
+          "suite": "OOD Idiom (60, blind)",
+          "base": 60.54,
+          "dpo": 66.41,
+          "steered": 65.1,
+          "rand_ctrl": 66.9,
+          "steered_win": 47.1,
+          "rand_win": 49.9
+        },
+        {
+          "suite": "AIHub Drama (100, blind)",
+          "base": 65.28,
+          "dpo": 71.29,
+          "steered": 71.24,
+          "rand_ctrl": 71.41,
+          "steered_win": 52.7,
+          "rand_win": 49.6
+        }
+      ],
+      "avg_4suite": {
+        "base": 64.5,
+        "dpo": 71.68,
+        "steered": 71.8,
+        "rand_ctrl": 72.31,
+        "delta_vs_dpo": 0.12,
+        "delta_vs_rand": -0.51
+      }
+    }
+  ]
+}

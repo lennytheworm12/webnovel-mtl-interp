@@ -1,0 +1,1534 @@
+{
+  "type": "dpo_subspace_shift_report",
+  "model": "google/gemma-4-E4B-it",
+  "slug": "gemma_4_e4b_dpo",
+  "layers_path": "model.language_model.layers",
+  "num_layers": 42,
+  "l1_idx": 11,
+  "l2_idx": 26,
+  "elapsed_s": 161.1,
+  "subfactor_cosine_dpo_L1": {
+    "overall_caa": {
+      "overall_caa": 1.0,
+      "idiom_calque": 0.716667,
+      "dialogue_honorific": 0.55715,
+      "syntax_rhythm": 0.837665
+    },
+    "idiom_calque": {
+      "overall_caa": 0.716667,
+      "idiom_calque": 1.0,
+      "dialogue_honorific": 0.116663,
+      "syntax_rhythm": 0.523429
+    },
+    "dialogue_honorific": {
+      "overall_caa": 0.55715,
+      "idiom_calque": 0.116663,
+      "dialogue_honorific": 1.0,
+      "syntax_rhythm": 0.259847
+    },
+    "syntax_rhythm": {
+      "overall_caa": 0.837665,
+      "idiom_calque": 0.523429,
+      "dialogue_honorific": 0.259847,
+      "syntax_rhythm": 1.0
+    }
+  },
+  "subfactor_cosine_dpo_L2": {
+    "overall_caa": {
+      "overall_caa": 1.0,
+      "idiom_calque": 0.623049,
+      "dialogue_honorific": 0.498131,
+      "syntax_rhythm": 0.742262
+    },
+    "idiom_calque": {
+      "overall_caa": 0.623049,
+      "idiom_calque": 1.0,
+      "dialogue_honorific": -0.102801,
+      "syntax_rhythm": 0.324742
+    },
+    "dialogue_honorific": {
+      "overall_caa": 0.498131,
+      "idiom_calque": -0.102801,
+      "dialogue_honorific": 1.0,
+      "syntax_rhythm": 0.207637
+    },
+    "syntax_rhythm": {
+      "overall_caa": 0.742262,
+      "idiom_calque": 0.324742,
+      "dialogue_honorific": 0.207637,
+      "syntax_rhythm": 1.0
+    }
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "depth_frac": 0.0,
+      "base_eval_auroc": 0.7014,
+      "base_stress_auroc": 0.6962,
+      "dpo_eval_auroc": 0.6991,
+      "dpo_stress_auroc": 0.691,
+      "select_score": 0.695,
+      "cos_base_dpo": {
+        "overall_caa": 0.9961,
+        "idiom_calque": 0.9954,
+        "dialogue_honorific": 0.9985,
+        "syntax_rhythm": 0.9939
+      },
+      "base_good_minus_bad_sep": 1.0516,
+      "dh_prompt_proj": {
+        "overall_caa": 0.2943,
+        "idiom_calque": 0.0902,
+        "dialogue_honorific": -0.1083,
+        "syntax_rhythm": 0.4472
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.4153,
+        "idiom_calque": 0.1022,
+        "dialogue_honorific": -0.1409,
+        "syntax_rhythm": 0.6028
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.4022,
+        "idiom_calque": 0.0943,
+        "dialogue_honorific": -0.1468,
+        "syntax_rhythm": 0.5876
+      },
+      "dpo_cos_idiom_dial": 0.0291
+    },
+    {
+      "layer": 1,
+      "depth_frac": 0.0244,
+      "base_eval_auroc": 0.697,
+      "base_stress_auroc": 0.6736,
+      "dpo_eval_auroc": 0.7023,
+      "dpo_stress_auroc": 0.6701,
+      "select_score": 0.6862,
+      "cos_base_dpo": {
+        "overall_caa": 0.9942,
+        "idiom_calque": 0.9968,
+        "dialogue_honorific": 0.9966,
+        "syntax_rhythm": 0.9928
+      },
+      "base_good_minus_bad_sep": 0.6998,
+      "dh_prompt_proj": {
+        "overall_caa": 0.0024,
+        "idiom_calque": 0.047,
+        "dialogue_honorific": -0.3058,
+        "syntax_rhythm": 0.2673
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.0844,
+        "idiom_calque": 0.01,
+        "dialogue_honorific": -0.2114,
+        "syntax_rhythm": 0.2914
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.073,
+        "idiom_calque": 0.0059,
+        "dialogue_honorific": -0.2129,
+        "syntax_rhythm": 0.2783
+      },
+      "dpo_cos_idiom_dial": -0.108
+    },
+    {
+      "layer": 2,
+      "depth_frac": 0.0488,
+      "base_eval_auroc": 0.7477,
+      "base_stress_auroc": 0.7535,
+      "dpo_eval_auroc": 0.745,
+      "dpo_stress_auroc": 0.7535,
+      "select_score": 0.7492,
+      "cos_base_dpo": {
+        "overall_caa": 0.9909,
+        "idiom_calque": 0.9963,
+        "dialogue_honorific": 0.9937,
+        "syntax_rhythm": 0.9867
+      },
+      "base_good_minus_bad_sep": 1.1922,
+      "dh_prompt_proj": {
+        "overall_caa": 0.067,
+        "idiom_calque": -0.0189,
+        "dialogue_honorific": -0.1839,
+        "syntax_rhythm": 0.3277
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.1842,
+        "idiom_calque": 0.0321,
+        "dialogue_honorific": -0.0633,
+        "syntax_rhythm": 0.3874
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.131,
+        "idiom_calque": 0.0099,
+        "dialogue_honorific": -0.1035,
+        "syntax_rhythm": 0.3352
+      },
+      "dpo_cos_idiom_dial": 0.0124
+    },
+    {
+      "layer": 3,
+      "depth_frac": 0.0732,
+      "base_eval_auroc": 0.7505,
+      "base_stress_auroc": 0.7743,
+      "dpo_eval_auroc": 0.748,
+      "dpo_stress_auroc": 0.7882,
+      "select_score": 0.7681,
+      "cos_base_dpo": {
+        "overall_caa": 0.9938,
+        "idiom_calque": 0.9956,
+        "dialogue_honorific": 0.9944,
+        "syntax_rhythm": 0.9897
+      },
+      "base_good_minus_bad_sep": 1.5141,
+      "dh_prompt_proj": {
+        "overall_caa": 0.3839,
+        "idiom_calque": 0.1797,
+        "dialogue_honorific": 0.2609,
+        "syntax_rhythm": 0.3397
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.0898,
+        "idiom_calque": 0.0184,
+        "dialogue_honorific": -0.0429,
+        "syntax_rhythm": 0.1857
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.0364,
+        "idiom_calque": -0.0153,
+        "dialogue_honorific": -0.0757,
+        "syntax_rhythm": 0.137
+      },
+      "dpo_cos_idiom_dial": 0.099
+    },
+    {
+      "layer": 4,
+      "depth_frac": 0.0976,
+      "base_eval_auroc": 0.7936,
+      "base_stress_auroc": 0.7865,
+      "dpo_eval_auroc": 0.8042,
+      "dpo_stress_auroc": 0.8108,
+      "select_score": 0.8075,
+      "cos_base_dpo": {
+        "overall_caa": 0.9932,
+        "idiom_calque": 0.9945,
+        "dialogue_honorific": 0.9935,
+        "syntax_rhythm": 0.9903
+      },
+      "base_good_minus_bad_sep": 1.7218,
+      "dh_prompt_proj": {
+        "overall_caa": 0.0617,
+        "idiom_calque": -0.0239,
+        "dialogue_honorific": -0.1706,
+        "syntax_rhythm": 0.1219
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.2908,
+        "idiom_calque": 0.078,
+        "dialogue_honorific": 0.09,
+        "syntax_rhythm": 0.3402
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.2619,
+        "idiom_calque": 0.0526,
+        "dialogue_honorific": 0.0865,
+        "syntax_rhythm": 0.3135
+      },
+      "dpo_cos_idiom_dial": 0.2016
+    },
+    {
+      "layer": 5,
+      "depth_frac": 0.122,
+      "base_eval_auroc": 0.7319,
+      "base_stress_auroc": 0.8281,
+      "dpo_eval_auroc": 0.7158,
+      "dpo_stress_auroc": 0.8316,
+      "select_score": 0.7737,
+      "cos_base_dpo": {
+        "overall_caa": 0.9926,
+        "idiom_calque": 0.9951,
+        "dialogue_honorific": 0.9926,
+        "syntax_rhythm": 0.9902
+      },
+      "base_good_minus_bad_sep": 1.9221,
+      "dh_prompt_proj": {
+        "overall_caa": -0.6902,
+        "idiom_calque": -0.9469,
+        "dialogue_honorific": 0.3972,
+        "syntax_rhythm": -1.2727
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.367,
+        "idiom_calque": -0.0163,
+        "dialogue_honorific": 0.2418,
+        "syntax_rhythm": 0.3526
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.3867,
+        "idiom_calque": -0.0235,
+        "dialogue_honorific": 0.2736,
+        "syntax_rhythm": 0.3597
+      },
+      "dpo_cos_idiom_dial": 0.1846
+    },
+    {
+      "layer": 6,
+      "depth_frac": 0.1463,
+      "base_eval_auroc": 0.7339,
+      "base_stress_auroc": 0.7656,
+      "dpo_eval_auroc": 0.7416,
+      "dpo_stress_auroc": 0.8003,
+      "select_score": 0.771,
+      "cos_base_dpo": {
+        "overall_caa": 0.9925,
+        "idiom_calque": 0.9941,
+        "dialogue_honorific": 0.9917,
+        "syntax_rhythm": 0.9897
+      },
+      "base_good_minus_bad_sep": 1.4073,
+      "dh_prompt_proj": {
+        "overall_caa": -0.3185,
+        "idiom_calque": -0.255,
+        "dialogue_honorific": 0.3855,
+        "syntax_rhythm": -0.7138
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.3988,
+        "idiom_calque": 0.0216,
+        "dialogue_honorific": 0.2666,
+        "syntax_rhythm": 0.36
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.4475,
+        "idiom_calque": 0.0158,
+        "dialogue_honorific": 0.3304,
+        "syntax_rhythm": 0.3779
+      },
+      "dpo_cos_idiom_dial": 0.1581
+    },
+    {
+      "layer": 7,
+      "depth_frac": 0.1707,
+      "base_eval_auroc": 0.7464,
+      "base_stress_auroc": 0.7986,
+      "dpo_eval_auroc": 0.75,
+      "dpo_stress_auroc": 0.8177,
+      "select_score": 0.7839,
+      "cos_base_dpo": {
+        "overall_caa": 0.9922,
+        "idiom_calque": 0.9942,
+        "dialogue_honorific": 0.9909,
+        "syntax_rhythm": 0.9883
+      },
+      "base_good_minus_bad_sep": 1.4053,
+      "dh_prompt_proj": {
+        "overall_caa": -0.2634,
+        "idiom_calque": -0.5625,
+        "dialogue_honorific": 0.2451,
+        "syntax_rhythm": -0.7452
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.378,
+        "idiom_calque": 0.0753,
+        "dialogue_honorific": 0.2739,
+        "syntax_rhythm": 0.3342
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.4377,
+        "idiom_calque": 0.0674,
+        "dialogue_honorific": 0.3533,
+        "syntax_rhythm": 0.3651
+      },
+      "dpo_cos_idiom_dial": 0.1092
+    },
+    {
+      "layer": 8,
+      "depth_frac": 0.1951,
+      "base_eval_auroc": 0.7283,
+      "base_stress_auroc": 0.8142,
+      "dpo_eval_auroc": 0.7181,
+      "dpo_stress_auroc": 0.816,
+      "select_score": 0.767,
+      "cos_base_dpo": {
+        "overall_caa": 0.9934,
+        "idiom_calque": 0.996,
+        "dialogue_honorific": 0.9875,
+        "syntax_rhythm": 0.9888
+      },
+      "base_good_minus_bad_sep": 1.1468,
+      "dh_prompt_proj": {
+        "overall_caa": 0.2585,
+        "idiom_calque": -0.5621,
+        "dialogue_honorific": 0.2172,
+        "syntax_rhythm": 0.2519
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.2552,
+        "idiom_calque": 0.1109,
+        "dialogue_honorific": 0.1588,
+        "syntax_rhythm": 0.2456
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.2982,
+        "idiom_calque": 0.1149,
+        "dialogue_honorific": 0.2018,
+        "syntax_rhythm": 0.2837
+      },
+      "dpo_cos_idiom_dial": 0.1958
+    },
+    {
+      "layer": 9,
+      "depth_frac": 0.2195,
+      "base_eval_auroc": 0.7381,
+      "base_stress_auroc": 0.8056,
+      "dpo_eval_auroc": 0.7325,
+      "dpo_stress_auroc": 0.8281,
+      "select_score": 0.7803,
+      "cos_base_dpo": {
+        "overall_caa": 0.9954,
+        "idiom_calque": 0.9966,
+        "dialogue_honorific": 0.991,
+        "syntax_rhythm": 0.9924
+      },
+      "base_good_minus_bad_sep": 1.2291,
+      "dh_prompt_proj": {
+        "overall_caa": 0.5522,
+        "idiom_calque": 0.0268,
+        "dialogue_honorific": 0.2618,
+        "syntax_rhythm": 0.4691
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.1147,
+        "idiom_calque": 0.0169,
+        "dialogue_honorific": 0.0597,
+        "syntax_rhythm": 0.0591
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.1387,
+        "idiom_calque": 0.0216,
+        "dialogue_honorific": 0.0923,
+        "syntax_rhythm": 0.0787
+      },
+      "dpo_cos_idiom_dial": 0.0646
+    },
+    {
+      "layer": 10,
+      "depth_frac": 0.2439,
+      "base_eval_auroc": 0.7163,
+      "base_stress_auroc": 0.7552,
+      "dpo_eval_auroc": 0.7145,
+      "dpo_stress_auroc": 0.7552,
+      "select_score": 0.7349,
+      "cos_base_dpo": {
+        "overall_caa": 0.9954,
+        "idiom_calque": 0.9966,
+        "dialogue_honorific": 0.9901,
+        "syntax_rhythm": 0.9916
+      },
+      "base_good_minus_bad_sep": 1.4641,
+      "dh_prompt_proj": {
+        "overall_caa": -0.206,
+        "idiom_calque": 0.1034,
+        "dialogue_honorific": -0.203,
+        "syntax_rhythm": -0.2913
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.2098,
+        "idiom_calque": -0.0875,
+        "dialogue_honorific": -0.1668,
+        "syntax_rhythm": -0.3119
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1807,
+        "idiom_calque": -0.0633,
+        "dialogue_honorific": -0.1149,
+        "syntax_rhythm": -0.3303
+      },
+      "dpo_cos_idiom_dial": 0.1001
+    },
+    {
+      "layer": 11,
+      "depth_frac": 0.2683,
+      "base_eval_auroc": 0.7609,
+      "base_stress_auroc": 0.7899,
+      "dpo_eval_auroc": 0.7542,
+      "dpo_stress_auroc": 0.7934,
+      "select_score": 0.7738,
+      "cos_base_dpo": {
+        "overall_caa": 0.9937,
+        "idiom_calque": 0.9947,
+        "dialogue_honorific": 0.9871,
+        "syntax_rhythm": 0.9898
+      },
+      "base_good_minus_bad_sep": 1.7075,
+      "dh_prompt_proj": {
+        "overall_caa": -0.7362,
+        "idiom_calque": -0.4854,
+        "dialogue_honorific": -0.0415,
+        "syntax_rhythm": -1.1354
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.2388,
+        "idiom_calque": -0.1831,
+        "dialogue_honorific": -0.0576,
+        "syntax_rhythm": -0.3858
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1744,
+        "idiom_calque": -0.1291,
+        "dialogue_honorific": 0.0159,
+        "syntax_rhythm": -0.3676
+      },
+      "dpo_cos_idiom_dial": 0.1167
+    },
+    {
+      "layer": 12,
+      "depth_frac": 0.2927,
+      "base_eval_auroc": 0.745,
+      "base_stress_auroc": 0.7795,
+      "dpo_eval_auroc": 0.7406,
+      "dpo_stress_auroc": 0.7969,
+      "select_score": 0.7688,
+      "cos_base_dpo": {
+        "overall_caa": 0.9919,
+        "idiom_calque": 0.994,
+        "dialogue_honorific": 0.9851,
+        "syntax_rhythm": 0.9856
+      },
+      "base_good_minus_bad_sep": 1.3948,
+      "dh_prompt_proj": {
+        "overall_caa": -0.3222,
+        "idiom_calque": -0.4943,
+        "dialogue_honorific": -0.1144,
+        "syntax_rhythm": -0.4074
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.1749,
+        "idiom_calque": 0.0419,
+        "dialogue_honorific": -0.2656,
+        "syntax_rhythm": -0.2299
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1183,
+        "idiom_calque": 0.1187,
+        "dialogue_honorific": -0.2266,
+        "syntax_rhythm": -0.2219
+      },
+      "dpo_cos_idiom_dial": 0.0715
+    },
+    {
+      "layer": 13,
+      "depth_frac": 0.3171,
+      "base_eval_auroc": 0.7234,
+      "base_stress_auroc": 0.7708,
+      "dpo_eval_auroc": 0.7266,
+      "dpo_stress_auroc": 0.776,
+      "select_score": 0.7513,
+      "cos_base_dpo": {
+        "overall_caa": 0.9886,
+        "idiom_calque": 0.9917,
+        "dialogue_honorific": 0.9798,
+        "syntax_rhythm": 0.9797
+      },
+      "base_good_minus_bad_sep": 1.1249,
+      "dh_prompt_proj": {
+        "overall_caa": 0.0859,
+        "idiom_calque": -0.1391,
+        "dialogue_honorific": -0.4206,
+        "syntax_rhythm": 0.3204
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.1816,
+        "idiom_calque": 0.2064,
+        "dialogue_honorific": -0.2121,
+        "syntax_rhythm": -0.3337
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1702,
+        "idiom_calque": 0.2299,
+        "dialogue_honorific": -0.1728,
+        "syntax_rhythm": -0.3588
+      },
+      "dpo_cos_idiom_dial": 0.1457
+    },
+    {
+      "layer": 14,
+      "depth_frac": 0.3415,
+      "base_eval_auroc": 0.6814,
+      "base_stress_auroc": 0.7326,
+      "dpo_eval_auroc": 0.6878,
+      "dpo_stress_auroc": 0.7326,
+      "select_score": 0.7102,
+      "cos_base_dpo": {
+        "overall_caa": 0.9806,
+        "idiom_calque": 0.9826,
+        "dialogue_honorific": 0.9695,
+        "syntax_rhythm": 0.9655
+      },
+      "base_good_minus_bad_sep": 0.9018,
+      "dh_prompt_proj": {
+        "overall_caa": 0.2645,
+        "idiom_calque": -0.345,
+        "dialogue_honorific": -1.1439,
+        "syntax_rhythm": 0.7536
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.0631,
+        "idiom_calque": 0.1443,
+        "dialogue_honorific": -0.328,
+        "syntax_rhythm": -0.1195
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.0796,
+        "idiom_calque": 0.1519,
+        "dialogue_honorific": -0.3774,
+        "syntax_rhythm": -0.1414
+      },
+      "dpo_cos_idiom_dial": 0.1045
+    },
+    {
+      "layer": 15,
+      "depth_frac": 0.3659,
+      "base_eval_auroc": 0.6453,
+      "base_stress_auroc": 0.6771,
+      "dpo_eval_auroc": 0.6303,
+      "dpo_stress_auroc": 0.6806,
+      "select_score": 0.6554,
+      "cos_base_dpo": {
+        "overall_caa": 0.9703,
+        "idiom_calque": 0.969,
+        "dialogue_honorific": 0.9497,
+        "syntax_rhythm": 0.9514
+      },
+      "base_good_minus_bad_sep": 0.7276,
+      "dh_prompt_proj": {
+        "overall_caa": 0.9409,
+        "idiom_calque": 0.3894,
+        "dialogue_honorific": -1.0705,
+        "syntax_rhythm": 1.0816
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.0199,
+        "idiom_calque": 0.3142,
+        "dialogue_honorific": -0.2497,
+        "syntax_rhythm": -0.1381
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.0268,
+        "idiom_calque": 0.2762,
+        "dialogue_honorific": -0.2792,
+        "syntax_rhythm": -0.1577
+      },
+      "dpo_cos_idiom_dial": 0.107
+    },
+    {
+      "layer": 16,
+      "depth_frac": 0.3902,
+      "base_eval_auroc": 0.6325,
+      "base_stress_auroc": 0.5885,
+      "dpo_eval_auroc": 0.6355,
+      "dpo_stress_auroc": 0.6094,
+      "select_score": 0.6224,
+      "cos_base_dpo": {
+        "overall_caa": 0.9686,
+        "idiom_calque": 0.9689,
+        "dialogue_honorific": 0.9322,
+        "syntax_rhythm": 0.9332
+      },
+      "base_good_minus_bad_sep": 0.8049,
+      "dh_prompt_proj": {
+        "overall_caa": -0.1942,
+        "idiom_calque": 0.4443,
+        "dialogue_honorific": -0.3124,
+        "syntax_rhythm": -0.0611
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.084,
+        "idiom_calque": 0.3719,
+        "dialogue_honorific": 0.5188,
+        "syntax_rhythm": -0.3222
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1527,
+        "idiom_calque": 0.3573,
+        "dialogue_honorific": 0.5388,
+        "syntax_rhythm": -0.3699
+      },
+      "dpo_cos_idiom_dial": 0.1906
+    },
+    {
+      "layer": 17,
+      "depth_frac": 0.4146,
+      "base_eval_auroc": 0.6183,
+      "base_stress_auroc": 0.5608,
+      "dpo_eval_auroc": 0.6369,
+      "dpo_stress_auroc": 0.5434,
+      "select_score": 0.5901,
+      "cos_base_dpo": {
+        "overall_caa": 0.9424,
+        "idiom_calque": 0.9295,
+        "dialogue_honorific": 0.8777,
+        "syntax_rhythm": 0.897
+      },
+      "base_good_minus_bad_sep": 0.7337,
+      "dh_prompt_proj": {
+        "overall_caa": 1.2215,
+        "idiom_calque": 0.5619,
+        "dialogue_honorific": 0.3997,
+        "syntax_rhythm": 1.1078
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.0998,
+        "idiom_calque": -0.1795,
+        "dialogue_honorific": 0.5591,
+        "syntax_rhythm": -0.2105
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1422,
+        "idiom_calque": -0.159,
+        "dialogue_honorific": 0.481,
+        "syntax_rhythm": -0.2721
+      },
+      "dpo_cos_idiom_dial": 0.1546
+    },
+    {
+      "layer": 18,
+      "depth_frac": 0.439,
+      "base_eval_auroc": 0.6044,
+      "base_stress_auroc": 0.5764,
+      "dpo_eval_auroc": 0.6302,
+      "dpo_stress_auroc": 0.6024,
+      "select_score": 0.6163,
+      "cos_base_dpo": {
+        "overall_caa": 0.9187,
+        "idiom_calque": 0.9152,
+        "dialogue_honorific": 0.8447,
+        "syntax_rhythm": 0.8535
+      },
+      "base_good_minus_bad_sep": 0.5864,
+      "dh_prompt_proj": {
+        "overall_caa": 1.9235,
+        "idiom_calque": 1.1936,
+        "dialogue_honorific": -0.0067,
+        "syntax_rhythm": 1.2045
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.0166,
+        "idiom_calque": 0.1806,
+        "dialogue_honorific": 0.215,
+        "syntax_rhythm": -0.4173
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.0611,
+        "idiom_calque": 0.1483,
+        "dialogue_honorific": 0.2186,
+        "syntax_rhythm": -0.4638
+      },
+      "dpo_cos_idiom_dial": 0.0185
+    },
+    {
+      "layer": 19,
+      "depth_frac": 0.4634,
+      "base_eval_auroc": 0.6005,
+      "base_stress_auroc": 0.6094,
+      "dpo_eval_auroc": 0.6356,
+      "dpo_stress_auroc": 0.6458,
+      "select_score": 0.6407,
+      "cos_base_dpo": {
+        "overall_caa": 0.9255,
+        "idiom_calque": 0.948,
+        "dialogue_honorific": 0.8587,
+        "syntax_rhythm": 0.8541
+      },
+      "base_good_minus_bad_sep": 0.5868,
+      "dh_prompt_proj": {
+        "overall_caa": 1.4449,
+        "idiom_calque": 0.9261,
+        "dialogue_honorific": 1.1008,
+        "syntax_rhythm": 0.624
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.0788,
+        "idiom_calque": 0.075,
+        "dialogue_honorific": 0.1708,
+        "syntax_rhythm": -0.3386
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1423,
+        "idiom_calque": 0.0525,
+        "dialogue_honorific": 0.1494,
+        "syntax_rhythm": -0.3937
+      },
+      "dpo_cos_idiom_dial": -0.1651
+    },
+    {
+      "layer": 20,
+      "depth_frac": 0.4878,
+      "base_eval_auroc": 0.6291,
+      "base_stress_auroc": 0.6441,
+      "dpo_eval_auroc": 0.6361,
+      "dpo_stress_auroc": 0.7031,
+      "select_score": 0.6696,
+      "cos_base_dpo": {
+        "overall_caa": 0.9499,
+        "idiom_calque": 0.9715,
+        "dialogue_honorific": 0.9278,
+        "syntax_rhythm": 0.8974
+      },
+      "base_good_minus_bad_sep": 0.7739,
+      "dh_prompt_proj": {
+        "overall_caa": 1.0664,
+        "idiom_calque": 0.7232,
+        "dialogue_honorific": 0.1914,
+        "syntax_rhythm": 0.3269
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.2122,
+        "idiom_calque": -0.2459,
+        "dialogue_honorific": 0.1779,
+        "syntax_rhythm": -0.2326
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.2872,
+        "idiom_calque": -0.3032,
+        "dialogue_honorific": 0.2079,
+        "syntax_rhythm": -0.2969
+      },
+      "dpo_cos_idiom_dial": -0.2206
+    },
+    {
+      "layer": 21,
+      "depth_frac": 0.5122,
+      "base_eval_auroc": 0.6713,
+      "base_stress_auroc": 0.6962,
+      "dpo_eval_auroc": 0.6709,
+      "dpo_stress_auroc": 0.75,
+      "select_score": 0.7105,
+      "cos_base_dpo": {
+        "overall_caa": 0.9512,
+        "idiom_calque": 0.9649,
+        "dialogue_honorific": 0.9441,
+        "syntax_rhythm": 0.8936
+      },
+      "base_good_minus_bad_sep": 0.8454,
+      "dh_prompt_proj": {
+        "overall_caa": 1.5062,
+        "idiom_calque": 0.5984,
+        "dialogue_honorific": 2.0502,
+        "syntax_rhythm": 0.5621
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.0273,
+        "idiom_calque": -0.1309,
+        "dialogue_honorific": 0.8186,
+        "syntax_rhythm": -0.0304
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.0389,
+        "idiom_calque": -0.1755,
+        "dialogue_honorific": 0.8991,
+        "syntax_rhythm": -0.1057
+      },
+      "dpo_cos_idiom_dial": -0.0966
+    },
+    {
+      "layer": 22,
+      "depth_frac": 0.5366,
+      "base_eval_auroc": 0.6834,
+      "base_stress_auroc": 0.6979,
+      "dpo_eval_auroc": 0.6733,
+      "dpo_stress_auroc": 0.7153,
+      "select_score": 0.6943,
+      "cos_base_dpo": {
+        "overall_caa": 0.9736,
+        "idiom_calque": 0.9837,
+        "dialogue_honorific": 0.9507,
+        "syntax_rhythm": 0.9282
+      },
+      "base_good_minus_bad_sep": 0.7133,
+      "dh_prompt_proj": {
+        "overall_caa": 0.3418,
+        "idiom_calque": 0.5316,
+        "dialogue_honorific": 0.5749,
+        "syntax_rhythm": 0.1938
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.1698,
+        "idiom_calque": 0.0523,
+        "dialogue_honorific": 0.6114,
+        "syntax_rhythm": -0.4207
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.2144,
+        "idiom_calque": 0.0061,
+        "dialogue_honorific": 0.674,
+        "syntax_rhythm": -0.4773
+      },
+      "dpo_cos_idiom_dial": -0.0414
+    },
+    {
+      "layer": 23,
+      "depth_frac": 0.561,
+      "base_eval_auroc": 0.7108,
+      "base_stress_auroc": 0.684,
+      "dpo_eval_auroc": 0.7069,
+      "dpo_stress_auroc": 0.7083,
+      "select_score": 0.7076,
+      "cos_base_dpo": {
+        "overall_caa": 0.962,
+        "idiom_calque": 0.9753,
+        "dialogue_honorific": 0.946,
+        "syntax_rhythm": 0.9327
+      },
+      "base_good_minus_bad_sep": 1.5079,
+      "dh_prompt_proj": {
+        "overall_caa": -0.1101,
+        "idiom_calque": 0.5224,
+        "dialogue_honorific": -0.1757,
+        "syntax_rhythm": 0.2984
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.1746,
+        "idiom_calque": -0.01,
+        "dialogue_honorific": -0.03,
+        "syntax_rhythm": 0.4555
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.0996,
+        "idiom_calque": -0.1681,
+        "dialogue_honorific": 0.1034,
+        "syntax_rhythm": 0.3804
+      },
+      "dpo_cos_idiom_dial": -0.1673
+    },
+    {
+      "layer": 24,
+      "depth_frac": 0.5854,
+      "base_eval_auroc": 0.7227,
+      "base_stress_auroc": 0.6962,
+      "dpo_eval_auroc": 0.7134,
+      "dpo_stress_auroc": 0.7135,
+      "select_score": 0.7135,
+      "cos_base_dpo": {
+        "overall_caa": 0.9653,
+        "idiom_calque": 0.9759,
+        "dialogue_honorific": 0.946,
+        "syntax_rhythm": 0.9316
+      },
+      "base_good_minus_bad_sep": 1.3158,
+      "dh_prompt_proj": {
+        "overall_caa": 0.2332,
+        "idiom_calque": -0.4281,
+        "dialogue_honorific": 1.0348,
+        "syntax_rhythm": 0.2929
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.3824,
+        "idiom_calque": 0.2123,
+        "dialogue_honorific": -0.0201,
+        "syntax_rhythm": 0.5607
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.3073,
+        "idiom_calque": 0.1137,
+        "dialogue_honorific": 0.0355,
+        "syntax_rhythm": 0.4929
+      },
+      "dpo_cos_idiom_dial": -0.1042
+    },
+    {
+      "layer": 25,
+      "depth_frac": 0.6098,
+      "base_eval_auroc": 0.7131,
+      "base_stress_auroc": 0.7188,
+      "dpo_eval_auroc": 0.7022,
+      "dpo_stress_auroc": 0.7396,
+      "select_score": 0.7209,
+      "cos_base_dpo": {
+        "overall_caa": 0.9646,
+        "idiom_calque": 0.9745,
+        "dialogue_honorific": 0.9429,
+        "syntax_rhythm": 0.9251
+      },
+      "base_good_minus_bad_sep": 1.1697,
+      "dh_prompt_proj": {
+        "overall_caa": -0.298,
+        "idiom_calque": -0.9281,
+        "dialogue_honorific": 0.5752,
+        "syntax_rhythm": 0.1827
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.4542,
+        "idiom_calque": 0.3829,
+        "dialogue_honorific": 0.0804,
+        "syntax_rhythm": 0.4513
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.3964,
+        "idiom_calque": 0.3041,
+        "dialogue_honorific": 0.1236,
+        "syntax_rhythm": 0.4046
+      },
+      "dpo_cos_idiom_dial": -0.0711
+    },
+    {
+      "layer": 26,
+      "depth_frac": 0.6341,
+      "base_eval_auroc": 0.7106,
+      "base_stress_auroc": 0.7448,
+      "dpo_eval_auroc": 0.6889,
+      "dpo_stress_auroc": 0.7604,
+      "select_score": 0.7247,
+      "cos_base_dpo": {
+        "overall_caa": 0.9672,
+        "idiom_calque": 0.9761,
+        "dialogue_honorific": 0.9528,
+        "syntax_rhythm": 0.9303
+      },
+      "base_good_minus_bad_sep": 1.0304,
+      "dh_prompt_proj": {
+        "overall_caa": -1.037,
+        "idiom_calque": -1.0003,
+        "dialogue_honorific": -0.0094,
+        "syntax_rhythm": -0.6475
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.4717,
+        "idiom_calque": 0.4588,
+        "dialogue_honorific": 0.0263,
+        "syntax_rhythm": 0.5191
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.4315,
+        "idiom_calque": 0.3861,
+        "dialogue_honorific": 0.0806,
+        "syntax_rhythm": 0.4582
+      },
+      "dpo_cos_idiom_dial": -0.1028
+    },
+    {
+      "layer": 27,
+      "depth_frac": 0.6585,
+      "base_eval_auroc": 0.7022,
+      "base_stress_auroc": 0.7708,
+      "dpo_eval_auroc": 0.6894,
+      "dpo_stress_auroc": 0.7604,
+      "select_score": 0.7249,
+      "cos_base_dpo": {
+        "overall_caa": 0.9618,
+        "idiom_calque": 0.9749,
+        "dialogue_honorific": 0.9511,
+        "syntax_rhythm": 0.9251
+      },
+      "base_good_minus_bad_sep": 0.9017,
+      "dh_prompt_proj": {
+        "overall_caa": -0.5731,
+        "idiom_calque": -0.947,
+        "dialogue_honorific": 0.3563,
+        "syntax_rhythm": -0.0735
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.4766,
+        "idiom_calque": 0.4648,
+        "dialogue_honorific": -0.0159,
+        "syntax_rhythm": 0.5788
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.4527,
+        "idiom_calque": 0.4079,
+        "dialogue_honorific": 0.0149,
+        "syntax_rhythm": 0.5416
+      },
+      "dpo_cos_idiom_dial": -0.168
+    },
+    {
+      "layer": 28,
+      "depth_frac": 0.6829,
+      "base_eval_auroc": 0.7,
+      "base_stress_auroc": 0.7969,
+      "dpo_eval_auroc": 0.6955,
+      "dpo_stress_auroc": 0.7917,
+      "select_score": 0.7436,
+      "cos_base_dpo": {
+        "overall_caa": 0.9685,
+        "idiom_calque": 0.9764,
+        "dialogue_honorific": 0.9581,
+        "syntax_rhythm": 0.9381
+      },
+      "base_good_minus_bad_sep": 0.9214,
+      "dh_prompt_proj": {
+        "overall_caa": -0.3938,
+        "idiom_calque": -0.8011,
+        "dialogue_honorific": 0.0288,
+        "syntax_rhythm": 0.5262
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.2422,
+        "idiom_calque": 0.4696,
+        "dialogue_honorific": -0.1293,
+        "syntax_rhythm": 0.2927
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.2408,
+        "idiom_calque": 0.4425,
+        "dialogue_honorific": -0.0905,
+        "syntax_rhythm": 0.2876
+      },
+      "dpo_cos_idiom_dial": -0.1353
+    },
+    {
+      "layer": 29,
+      "depth_frac": 0.7073,
+      "base_eval_auroc": 0.7191,
+      "base_stress_auroc": 0.7535,
+      "dpo_eval_auroc": 0.7222,
+      "dpo_stress_auroc": 0.7535,
+      "select_score": 0.7378,
+      "cos_base_dpo": {
+        "overall_caa": 0.9734,
+        "idiom_calque": 0.9794,
+        "dialogue_honorific": 0.9595,
+        "syntax_rhythm": 0.9417
+      },
+      "base_good_minus_bad_sep": 1.2392,
+      "dh_prompt_proj": {
+        "overall_caa": -1.0861,
+        "idiom_calque": -0.816,
+        "dialogue_honorific": 0.879,
+        "syntax_rhythm": -1.3854
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.5032,
+        "idiom_calque": 0.2631,
+        "dialogue_honorific": 0.1772,
+        "syntax_rhythm": 0.6361
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.5561,
+        "idiom_calque": 0.2133,
+        "dialogue_honorific": 0.2813,
+        "syntax_rhythm": 0.6941
+      },
+      "dpo_cos_idiom_dial": -0.1966
+    },
+    {
+      "layer": 30,
+      "depth_frac": 0.7317,
+      "base_eval_auroc": 0.7322,
+      "base_stress_auroc": 0.6997,
+      "dpo_eval_auroc": 0.7303,
+      "dpo_stress_auroc": 0.717,
+      "select_score": 0.7237,
+      "cos_base_dpo": {
+        "overall_caa": 0.9731,
+        "idiom_calque": 0.9816,
+        "dialogue_honorific": 0.9636,
+        "syntax_rhythm": 0.9443
+      },
+      "base_good_minus_bad_sep": 1.2087,
+      "dh_prompt_proj": {
+        "overall_caa": -1.0726,
+        "idiom_calque": -0.1802,
+        "dialogue_honorific": -0.1569,
+        "syntax_rhythm": -0.9456
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.3383,
+        "idiom_calque": 0.1688,
+        "dialogue_honorific": 0.0916,
+        "syntax_rhythm": 0.4849
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.3458,
+        "idiom_calque": 0.1106,
+        "dialogue_honorific": 0.1829,
+        "syntax_rhythm": 0.4855
+      },
+      "dpo_cos_idiom_dial": -0.1911
+    },
+    {
+      "layer": 31,
+      "depth_frac": 0.7561,
+      "base_eval_auroc": 0.7277,
+      "base_stress_auroc": 0.6962,
+      "dpo_eval_auroc": 0.723,
+      "dpo_stress_auroc": 0.7066,
+      "select_score": 0.7148,
+      "cos_base_dpo": {
+        "overall_caa": 0.9665,
+        "idiom_calque": 0.9799,
+        "dialogue_honorific": 0.9586,
+        "syntax_rhythm": 0.9332
+      },
+      "base_good_minus_bad_sep": 1.0986,
+      "dh_prompt_proj": {
+        "overall_caa": -0.9333,
+        "idiom_calque": -0.5318,
+        "dialogue_honorific": -0.1973,
+        "syntax_rhythm": -0.4308
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.1966,
+        "idiom_calque": 0.1112,
+        "dialogue_honorific": -0.0576,
+        "syntax_rhythm": 0.3182
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.2295,
+        "idiom_calque": 0.0919,
+        "dialogue_honorific": 0.0344,
+        "syntax_rhythm": 0.3289
+      },
+      "dpo_cos_idiom_dial": -0.193
+    },
+    {
+      "layer": 32,
+      "depth_frac": 0.7805,
+      "base_eval_auroc": 0.7211,
+      "base_stress_auroc": 0.6771,
+      "dpo_eval_auroc": 0.7188,
+      "dpo_stress_auroc": 0.6962,
+      "select_score": 0.7075,
+      "cos_base_dpo": {
+        "overall_caa": 0.9651,
+        "idiom_calque": 0.977,
+        "dialogue_honorific": 0.9596,
+        "syntax_rhythm": 0.9296
+      },
+      "base_good_minus_bad_sep": 1.0058,
+      "dh_prompt_proj": {
+        "overall_caa": -0.4724,
+        "idiom_calque": -0.2018,
+        "dialogue_honorific": -0.1437,
+        "syntax_rhythm": -0.1724
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.2733,
+        "idiom_calque": 0.2855,
+        "dialogue_honorific": -0.2183,
+        "syntax_rhythm": 0.3798
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.2969,
+        "idiom_calque": 0.2801,
+        "dialogue_honorific": -0.1504,
+        "syntax_rhythm": 0.3921
+      },
+      "dpo_cos_idiom_dial": -0.1886
+    },
+    {
+      "layer": 33,
+      "depth_frac": 0.8049,
+      "base_eval_auroc": 0.7333,
+      "base_stress_auroc": 0.6875,
+      "dpo_eval_auroc": 0.7436,
+      "dpo_stress_auroc": 0.6858,
+      "select_score": 0.7147,
+      "cos_base_dpo": {
+        "overall_caa": 0.9653,
+        "idiom_calque": 0.9793,
+        "dialogue_honorific": 0.9582,
+        "syntax_rhythm": 0.9332
+      },
+      "base_good_minus_bad_sep": 1.0001,
+      "dh_prompt_proj": {
+        "overall_caa": -0.2503,
+        "idiom_calque": 0.4426,
+        "dialogue_honorific": -0.8034,
+        "syntax_rhythm": -0.3589
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.3535,
+        "idiom_calque": 0.4751,
+        "dialogue_honorific": -0.3665,
+        "syntax_rhythm": 0.1615
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.4025,
+        "idiom_calque": 0.4812,
+        "dialogue_honorific": -0.3142,
+        "syntax_rhythm": 0.2127
+      },
+      "dpo_cos_idiom_dial": -0.1849
+    },
+    {
+      "layer": 34,
+      "depth_frac": 0.8293,
+      "base_eval_auroc": 0.7359,
+      "base_stress_auroc": 0.7066,
+      "dpo_eval_auroc": 0.7416,
+      "dpo_stress_auroc": 0.7066,
+      "select_score": 0.7241,
+      "cos_base_dpo": {
+        "overall_caa": 0.9641,
+        "idiom_calque": 0.9756,
+        "dialogue_honorific": 0.9588,
+        "syntax_rhythm": 0.9281
+      },
+      "base_good_minus_bad_sep": 0.9451,
+      "dh_prompt_proj": {
+        "overall_caa": -0.4403,
+        "idiom_calque": 0.6397,
+        "dialogue_honorific": -1.4391,
+        "syntax_rhythm": -0.1417
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.2685,
+        "idiom_calque": 0.6489,
+        "dialogue_honorific": -0.6509,
+        "syntax_rhythm": 0.1343
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.2762,
+        "idiom_calque": 0.6165,
+        "dialogue_honorific": -0.583,
+        "syntax_rhythm": 0.1687
+      },
+      "dpo_cos_idiom_dial": -0.1807
+    },
+    {
+      "layer": 35,
+      "depth_frac": 0.8537,
+      "base_eval_auroc": 0.7297,
+      "base_stress_auroc": 0.7587,
+      "dpo_eval_auroc": 0.7375,
+      "dpo_stress_auroc": 0.75,
+      "select_score": 0.7438,
+      "cos_base_dpo": {
+        "overall_caa": 0.9691,
+        "idiom_calque": 0.9786,
+        "dialogue_honorific": 0.9579,
+        "syntax_rhythm": 0.9347
+      },
+      "base_good_minus_bad_sep": 1.0886,
+      "dh_prompt_proj": {
+        "overall_caa": -0.6188,
+        "idiom_calque": 0.0976,
+        "dialogue_honorific": -0.8152,
+        "syntax_rhythm": -0.942
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.2918,
+        "idiom_calque": 0.4595,
+        "dialogue_honorific": -0.4559,
+        "syntax_rhythm": 0.1935
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.3597,
+        "idiom_calque": 0.4512,
+        "dialogue_honorific": -0.3761,
+        "syntax_rhythm": 0.2755
+      },
+      "dpo_cos_idiom_dial": -0.1558
+    },
+    {
+      "layer": 36,
+      "depth_frac": 0.878,
+      "base_eval_auroc": 0.7236,
+      "base_stress_auroc": 0.7465,
+      "dpo_eval_auroc": 0.7356,
+      "dpo_stress_auroc": 0.717,
+      "select_score": 0.7263,
+      "cos_base_dpo": {
+        "overall_caa": 0.9643,
+        "idiom_calque": 0.9789,
+        "dialogue_honorific": 0.9572,
+        "syntax_rhythm": 0.9281
+      },
+      "base_good_minus_bad_sep": 0.9729,
+      "dh_prompt_proj": {
+        "overall_caa": -0.8688,
+        "idiom_calque": -0.1101,
+        "dialogue_honorific": -0.6779,
+        "syntax_rhythm": -1.358
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": 0.1011,
+        "idiom_calque": 0.2887,
+        "dialogue_honorific": -0.3449,
+        "syntax_rhythm": -0.1536
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": 0.1728,
+        "idiom_calque": 0.2825,
+        "dialogue_honorific": -0.2755,
+        "syntax_rhythm": -0.0768
+      },
+      "dpo_cos_idiom_dial": -0.1856
+    },
+    {
+      "layer": 37,
+      "depth_frac": 0.9024,
+      "base_eval_auroc": 0.7053,
+      "base_stress_auroc": 0.7726,
+      "dpo_eval_auroc": 0.7388,
+      "dpo_stress_auroc": 0.7066,
+      "select_score": 0.7227,
+      "cos_base_dpo": {
+        "overall_caa": 0.9542,
+        "idiom_calque": 0.9793,
+        "dialogue_honorific": 0.9594,
+        "syntax_rhythm": 0.9113
+      },
+      "base_good_minus_bad_sep": 0.9017,
+      "dh_prompt_proj": {
+        "overall_caa": -1.2337,
+        "idiom_calque": -0.1354,
+        "dialogue_honorific": -0.7867,
+        "syntax_rhythm": -2.161
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.1424,
+        "idiom_calque": 0.1042,
+        "dialogue_honorific": -0.2645,
+        "syntax_rhythm": -0.5438
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.0852,
+        "idiom_calque": 0.1115,
+        "dialogue_honorific": -0.2105,
+        "syntax_rhythm": -0.5227
+      },
+      "dpo_cos_idiom_dial": -0.1899
+    },
+    {
+      "layer": 38,
+      "depth_frac": 0.9268,
+      "base_eval_auroc": 0.708,
+      "base_stress_auroc": 0.7569,
+      "dpo_eval_auroc": 0.7339,
+      "dpo_stress_auroc": 0.7222,
+      "select_score": 0.7281,
+      "cos_base_dpo": {
+        "overall_caa": 0.9563,
+        "idiom_calque": 0.979,
+        "dialogue_honorific": 0.9581,
+        "syntax_rhythm": 0.9117
+      },
+      "base_good_minus_bad_sep": 0.8433,
+      "dh_prompt_proj": {
+        "overall_caa": -1.2149,
+        "idiom_calque": -0.7031,
+        "dialogue_honorific": -0.3255,
+        "syntax_rhythm": -1.913
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.2321,
+        "idiom_calque": -0.0025,
+        "dialogue_honorific": -0.2379,
+        "syntax_rhythm": -0.5518
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.1853,
+        "idiom_calque": 0.0019,
+        "dialogue_honorific": -0.1812,
+        "syntax_rhythm": -0.5418
+      },
+      "dpo_cos_idiom_dial": -0.1732
+    },
+    {
+      "layer": 39,
+      "depth_frac": 0.9512,
+      "base_eval_auroc": 0.7083,
+      "base_stress_auroc": 0.7604,
+      "dpo_eval_auroc": 0.7264,
+      "dpo_stress_auroc": 0.7188,
+      "select_score": 0.7226,
+      "cos_base_dpo": {
+        "overall_caa": 0.9584,
+        "idiom_calque": 0.9792,
+        "dialogue_honorific": 0.9575,
+        "syntax_rhythm": 0.9126
+      },
+      "base_good_minus_bad_sep": 0.7654,
+      "dh_prompt_proj": {
+        "overall_caa": -1.1874,
+        "idiom_calque": -0.8102,
+        "dialogue_honorific": -0.343,
+        "syntax_rhythm": -1.9666
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.2596,
+        "idiom_calque": 0.0049,
+        "dialogue_honorific": -0.23,
+        "syntax_rhythm": -0.6096
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.2261,
+        "idiom_calque": 0.0029,
+        "dialogue_honorific": -0.1827,
+        "syntax_rhythm": -0.6041
+      },
+      "dpo_cos_idiom_dial": -0.1812
+    },
+    {
+      "layer": 40,
+      "depth_frac": 0.9756,
+      "base_eval_auroc": 0.6984,
+      "base_stress_auroc": 0.7378,
+      "dpo_eval_auroc": 0.72,
+      "dpo_stress_auroc": 0.7118,
+      "select_score": 0.7159,
+      "cos_base_dpo": {
+        "overall_caa": 0.9608,
+        "idiom_calque": 0.9803,
+        "dialogue_honorific": 0.9596,
+        "syntax_rhythm": 0.9153
+      },
+      "base_good_minus_bad_sep": 0.7127,
+      "dh_prompt_proj": {
+        "overall_caa": -1.7639,
+        "idiom_calque": -1.2032,
+        "dialogue_honorific": -0.7355,
+        "syntax_rhythm": -1.6934
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -0.4333,
+        "idiom_calque": -0.0714,
+        "dialogue_honorific": -0.2608,
+        "syntax_rhythm": -0.6393
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -0.4019,
+        "idiom_calque": -0.0794,
+        "dialogue_honorific": -0.2148,
+        "syntax_rhythm": -0.6153
+      },
+      "dpo_cos_idiom_dial": -0.1913
+    },
+    {
+      "layer": 41,
+      "depth_frac": 1.0,
+      "base_eval_auroc": 0.5717,
+      "base_stress_auroc": 0.6146,
+      "dpo_eval_auroc": 0.5952,
+      "dpo_stress_auroc": 0.599,
+      "select_score": 0.5971,
+      "cos_base_dpo": {
+        "overall_caa": 0.9653,
+        "idiom_calque": 0.9802,
+        "dialogue_honorific": 0.9464,
+        "syntax_rhythm": 0.8931
+      },
+      "base_good_minus_bad_sep": 0.3793,
+      "dh_prompt_proj": {
+        "overall_caa": -11.803,
+        "idiom_calque": -1.9907,
+        "dialogue_honorific": -7.7528,
+        "syntax_rhythm": -8.1338
+      },
+      "dh_eval_bad_proj": {
+        "overall_caa": -2.7552,
+        "idiom_calque": 0.893,
+        "dialogue_honorific": -2.2507,
+        "syntax_rhythm": -3.2634
+      },
+      "dh_eval_good_proj": {
+        "overall_caa": -2.7003,
+        "idiom_calque": 0.8666,
+        "dialogue_honorific": -2.1756,
+        "syntax_rhythm": -3.2208
+      },
+      "dpo_cos_idiom_dial": -0.1802
+    }
+  ]
+}

@@ -247,6 +247,39 @@ def test_fit_caa_and_linear_probe_recover_direction_and_roundtrip_json() -> None
     assert probe_met.eval_accuracy == 1.0
 
 
+def test_orthogonalize_direction_gram_schmidt_invariants() -> None:
+    from webnovel_tl.interp import orthogonalize_direction
+
+    dial = DirectionArtifact(
+        model_id="google/gemma-4-E4B-it",
+        layer_index=26,
+        hidden_size=4,
+        method="caa",
+        label="dialogue_honorific",
+        direction=(1.0, 0.0, 0.0, 0.0),
+        mean_residual_norm=100.0,
+    )
+    # Correlated direction with cosine -0.6 against dial
+    idiom = DirectionArtifact(
+        model_id="google/gemma-4-E4B-it",
+        layer_index=26,
+        hidden_size=4,
+        method="caa",
+        label="idiom_calque",
+        direction=(-0.6, 0.8, 0.0, 0.0),
+        mean_residual_norm=100.0,
+    )
+    perp = orthogonalize_direction(idiom, dial)
+    dot_after = sum(a * b for a, b in zip(perp.direction, dial.direction))
+    assert abs(dot_after) < 1e-12
+    assert perp.direction[1] == pytest.approx(1.0, abs=1e-9)
+    assert perp.label == "idiom_calque_perp_dialogue_honorific"
+    assert dict(perp.metadata)["orthogonalized_against"] == "dialogue_honorific"
+    # Parallel vector must fail cleanly rather than returning NaN
+    with pytest.raises(ValueError, match="near-zero"):
+        orthogonalize_direction(dial, dial)
+
+
 def test_direction_and_xray_ir_verifiers_catch_corruption() -> None:
     non_unit = DirectionArtifact(
         model_id="m",

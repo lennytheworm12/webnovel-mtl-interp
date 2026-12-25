@@ -76,6 +76,56 @@ def _dot(a: Sequence[float], b: Sequence[float]) -> float:
     return sum(float(x) * float(y) for x, y in zip(a, b))
 
 
+def orthogonalize_direction(
+    target: "DirectionArtifact",
+    against: "DirectionArtifact | Sequence[float]",
+    *,
+    label: str | None = None,
+) -> "DirectionArtifact":
+    """Gram-Schmidt orthogonalize ``target`` against ``against`` and re-unit-normalize.
+
+    Computes ``v_perp = normalize(v_target - ((v_target · v_against) / ||v_against||^2) * v_against)``
+    so stacking two directions (e.g. ``idiom_calque ⊥ dialogue_honorific`` at L26) cannot fight
+    along their shared component.
+    """
+    assert_valid_direction_artifact(target)
+    if isinstance(against, DirectionArtifact):
+        assert_valid_direction_artifact(against)
+        against_vec: Sequence[float] = against.direction
+        against_label = against.label
+    else:
+        against_vec = tuple(float(x) for x in against)
+        against_label = "vector"
+    if len(against_vec) != target.hidden_size:
+        raise ValueError(
+            f"orthogonalize_direction dim mismatch: target={target.hidden_size}, against={len(against_vec)}"
+        )
+    denom = _dot(against_vec, against_vec)
+    if not math.isfinite(denom) or denom <= 1e-12:
+        raise ValueError("Cannot orthogonalize against a near-zero vector")
+    proj_coef = _dot(target.direction, against_vec) / denom
+    residual = [float(t) - proj_coef * float(a) for t, a in zip(target.direction, against_vec)]
+    unit_perp = _unit_normalize(residual)
+    meta = dict(target.metadata)
+    meta["orthogonalized_against"] = against_label
+    meta["pre_ortho_cosine"] = f"{_dot(target.direction, _unit_normalize(against_vec)):.6f}"
+    out = DirectionArtifact(
+        model_id=target.model_id,
+        layer_index=target.layer_index,
+        hidden_size=target.hidden_size,
+        method=f"{target.method}_gs_ortho",
+        label=label or f"{target.label}_perp_{against_label}",
+        direction=unit_perp,
+        mean_residual_norm=target.mean_residual_norm,
+        score_mean=target.score_mean,
+        score_std=target.score_std,
+        train_pair_count=target.train_pair_count,
+        metadata=tuple(sorted(meta.items())),
+    )
+    assert_valid_direction_artifact(out)
+    return out
+
+
 def random_unit_direction(hidden_size: int, *, seed: int = 42) -> tuple[float, ...]:
     """Generate a deterministic, isotropic random unit vector for causal control tests."""
     if hidden_size < 1:

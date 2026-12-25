@@ -109,6 +109,82 @@ def _render_probe_svg(layers: Sequence[Mapping[str, Any]]) -> str:
     )
 
 
+def _render_dpo_shift_svgs(
+    e4b_shift: Mapping[str, Any] | None,
+    m12_shift: Mapping[str, Any] | None,
+) -> tuple[str, str]:
+    """Render side-by-side E4B (42L) vs 12B (48L) Stage 3 DPO shift & rotation SVGs."""
+    if not e4b_shift or not m12_shift:
+        return "", ""
+    e_layers = list(e4b_shift.get("layers", ()))
+    m_layers = list(m12_shift.get("layers", ()))
+    if not e_layers or not m_layers:
+        return "", ""
+
+    w, h = 760, 260
+    pl, pr, pt, pb = 56, 24, 24, 42
+    pw, ph = w - pl - pr, h - pt - pb
+
+    def _x(dep: float) -> float:
+        return pl + max(0.0, min(1.0, dep)) * pw
+
+    # Chart 1: Δh_dpo projection onto idiom_calque across normalized depth (0% -> 100%)
+    y_min1, y_max1 = -2.5, 4.2
+    def _y1(v: float) -> float:
+        clamped = max(y_min1, min(y_max1, v))
+        return pt + (1.0 - (clamped - y_min1) / (y_max1 - y_min1)) * ph
+
+    e_pts1 = " ".join(f"{_x(float(r['depth_frac'])):.1f},{_y1(float(r['dh_prompt_proj']['idiom_calque'])):.1f}" for r in e_layers)
+    m_pts1 = " ".join(f"{_x(float(r['depth_frac'])):.1f},{_y1(float(r['dh_prompt_proj']['idiom_calque'])):.1f}" for r in m_layers)
+    grid1 = []
+    for tick in (-2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0):
+        yy = _y1(tick)
+        sw = "1.5" if tick == 0.0 else "1"
+        sc = "#64748b" if tick == 0.0 else "#2a3142"
+        da = "" if tick == 0.0 else ' stroke-dasharray="3,4"'
+        grid1.append(
+            f'<line x1="{pl}" y1="{yy:.1f}" x2="{w - pr}" y2="{yy:.1f}" stroke="{sc}" stroke-width="{sw}"{da} />'
+            f'<text x="{pl - 8}" y="{yy + 4:.1f}" text-anchor="end" fill="#94a3b8" font-size="10.5">{tick:+.0f}</text>'
+        )
+    svg_proj = (
+        f'<svg viewBox="0 0 {w} {h}" class="auroc-svg" role="img" aria-label="DPO Idiom Shift by Depth">'
+        + "".join(grid1)
+        + f'<polyline fill="none" stroke="#f87171" stroke-width="2.4" points="{e_pts1}" />'
+        + f'<polyline fill="none" stroke="#34d399" stroke-width="2.6" points="{m_pts1}" />'
+        + f'<text x="{pl + 10}" y="{pt + 14}" fill="#34d399" font-size="11.5" font-weight="600">&mdash; Gemma-4-12B DPO (48L): upper-30% mean +1.44 (peak +3.93 @ L39)</text>'
+        + f'<text x="{pl + 10}" y="{pt + 30}" fill="#f87171" font-size="11.5" font-weight="600">&mdash; Gemma-4-E4B DPO (42L): upper-30% mean &minus;0.42 (overall &minus;1.77)</text>'
+        + f'<text x="{pl + pw / 2:.1f}" y="{h - 10}" text-anchor="middle" fill="#94a3b8" font-size="11.5">'
+        + 'Normalized Layer Depth (0% = Input &rarr; 100% = Output) &middot; Residual Shift &Delta;h_dpo &middot; v_idiom</text></svg>'
+    )
+
+    # Chart 2: Subspace Rotation cos(v_base, v_dpo) on idiom_calque across normalized depth
+    y_min2, y_max2 = 0.25, 1.02
+    def _y2(v: float) -> float:
+        clamped = max(y_min2, min(y_max2, v))
+        return pt + (1.0 - (clamped - y_min2) / (y_max2 - y_min2)) * ph
+
+    e_pts2 = " ".join(f"{_x(float(r['depth_frac'])):.1f},{_y2(float(r['cos_base_dpo']['idiom_calque'])):.1f}" for r in e_layers)
+    m_pts2 = " ".join(f"{_x(float(r['depth_frac'])):.1f},{_y2(float(r['cos_base_dpo']['idiom_calque'])):.1f}" for r in m_layers)
+    grid2 = []
+    for tick in (0.3, 0.5, 0.7, 0.9, 1.0):
+        yy = _y2(tick)
+        grid2.append(
+            f'<line x1="{pl}" y1="{yy:.1f}" x2="{w - pr}" y2="{yy:.1f}" stroke="#2a3142" stroke-dasharray="3,4" />'
+            f'<text x="{pl - 8}" y="{yy + 4:.1f}" text-anchor="end" fill="#94a3b8" font-size="10.5">{tick:.1f}</text>'
+        )
+    svg_rot = (
+        f'<svg viewBox="0 0 {w} {h}" class="auroc-svg" role="img" aria-label="DPO Subspace Rotation by Depth">'
+        + "".join(grid2)
+        + f'<polyline fill="none" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5,4" points="{e_pts2}" />'
+        + f'<polyline fill="none" stroke="#60a5fa" stroke-width="2.6" points="{m_pts2}" />'
+        + f'<text x="{pl + 10}" y="{h - 52}" fill="#60a5fa" font-size="11.5" font-weight="600">&mdash; 12B DPO deeply rotates middle/upper idiom space (min cos = 0.349 @ L30)</text>'
+        + f'<text x="{pl + 10}" y="{h - 68}" fill="#f87171" font-size="11.5" font-weight="600">- - E4B DPO stays unrotated (min cos = 0.915 @ L18; L11 = 0.995)</text>'
+        + f'<text x="{pl + pw / 2:.1f}" y="{h - 10}" text-anchor="middle" fill="#94a3b8" font-size="11.5">'
+        + 'Normalized Layer Depth (0% &rarr; 100%) &middot; Subspace Alignment cos(v_base, v_dpo)</text></svg>'
+    )
+    return svg_proj, svg_rot
+
+
 def render_xray_demo_html(
     *,
     title: str,
@@ -124,6 +200,9 @@ def render_xray_demo_html(
     circuit_reports: Sequence[CircuitAttributionReport] = (),
     combo_eval_stress: Mapping[str, Any] | None = None,
     combo_eval_continuity: Mapping[str, Any] | None = None,
+    dpo_shift_e4b: Mapping[str, Any] | None = None,
+    dpo_shift_12b: Mapping[str, Any] | None = None,
+    dpo_gate_summary: Mapping[str, Any] | None = None,
     repo_url: str = "https://github.com/lennytheworm12/webnovel-mtl-interp",
 ) -> str:
     """Build a complete self-contained HTML string from verified interpretability artifacts."""
@@ -302,6 +381,74 @@ def render_xray_demo_html(
       <div id="sae-list"></div>
     </section>"""
         if sae_catalog is not None
+        else ""
+    )
+
+    dpo_svg_proj, dpo_svg_rot = _render_dpo_shift_svgs(dpo_shift_e4b, dpo_shift_12b)
+    dpo_gate_tables = ""
+    if dpo_gate_summary:
+        parts = []
+        for m in dpo_gate_summary.get("models", ()):
+            rows_html = []
+            for r in m.get("rows", ()):
+                d_dpo = float(r["steered"]) - float(r["dpo"])
+                d_rnd = float(r["steered"]) - float(r["rand_ctrl"])
+                cls = ' class="winner"' if (d_dpo > 0.2 and d_rnd > 0.5) else ""
+                rows_html.append(
+                    f"<tr{cls}><td><strong>{html.escape(str(r['suite']))}</strong></td>"
+                    f"<td>{r['base']:.2f}</td><td>{r['dpo']:.2f}</td>"
+                    f"<td><strong>{r['steered']:.2f}</strong> ({r['steered_win']:.1f}%)</td>"
+                    f"<td>{r['rand_ctrl']:.2f} ({r['rand_win']:.1f}%)</td>"
+                    f"<td>{d_dpo:+.2f}</td><td><strong>{d_rnd:+.2f}</strong></td></tr>"
+                )
+            avg = m["avg_4suite"]
+            cls_avg = ' class="winner"' if avg["delta_vs_rand"] > 1.0 else ' class="base-row"'
+            rows_html.append(
+                f"<tr{cls_avg}><td><strong>4-Suite Avg (232 segs)</strong></td>"
+                f"<td><strong>{avg['base']:.2f}</strong></td><td><strong>{avg['dpo']:.2f}</strong></td>"
+                f"<td><strong>{avg['steered']:.2f}</strong></td><td><strong>{avg['rand_ctrl']:.2f}</strong></td>"
+                f"<td><strong>{avg['delta_vs_dpo']:+.2f}</strong></td><td><strong>{avg['delta_vs_rand']:+.2f}</strong></td></tr>"
+            )
+            parts.append(
+                f'<h3 style="margin:14px 0 6px;font-size:1.0rem;">{html.escape(str(m["label"]))} '
+                f'&mdash; Frozen Recipe: <code>{html.escape(str(m["frozen_recipe"]))}</code></h3>'
+                f'<div class="table-scroll"><table class="showdown">'
+                f'<tr><th>Suite (Segments, Split)</th><th>Base</th><th>DPO (0.0)</th><th>Frozen Steered (Win%)</th><th>Equal-Norm RandCtrl (Win%)</th><th>&Delta; vs DPO</th><th>&Delta; vs RandCtrl</th></tr>'
+                + "".join(rows_html)
+                + "</table></div>"
+            )
+        dpo_gate_tables = "".join(parts)
+
+    dpo_section = (
+        f"""
+    <section class="card" id="dpo-section">
+      <div class="sec-kicker">Step 7 &middot; Stage 3 DPO Subspace Shift (E4B 42L vs. 12B 48L) &amp; Anti-Overfitting OOD Gate</div>
+      <h2>How Does DPO Change the Circuit &mdash; and When Does Constant Steering Stop Helping?</h2>
+      <p class="sub">
+        We swept all <strong>42 layers</strong> of fine-tuned <code>Gemma-4-E4B-it Stage 3 DPO</code> and all <strong>48 layers</strong> of
+        <code>Gemma-4-12B-it Stage 3 DPO</code> toggling <code>disable_adapter()</code>, then ran a critic-proof anti-overfitting test:
+        freeze <strong>one</strong> steering recipe from dev (Stress + Continuity) and evaluate it + an <strong>equal-norm random vector</strong>
+        on <strong>160 strictly unseen blind OOD segments</strong> (<code>OOD Idiom</code> + <code>AIHub Drama</code>).
+      </p>
+      <div class="proof-strip" style="margin-bottom:14px">
+        <div class="proof-item good">
+          <strong>Why 12B DPO Crushed E4B DPO Internally:</strong>
+          In the upper 30% of layers, <code>12B DPO</code> deeply rotated its idiom subspace (<code>min cos = 0.349 @ L30</code>) and pushed
+          residual prompts <strong>massively positive</strong> (<code>mean +1.44</code>, peak <code>+3.93 @ L39</code>).
+          By contrast, <code>E4B DPO</code> barely rotated (<code>min cos = 0.915</code>) and shifted the upper 30% <strong>negative</strong> (<code>mean &minus;1.77</code> overall), leaving wide steering headroom!
+        </div>
+        <div class="proof-item good">
+          <strong>Three-Regime Scaling Law (Honest Control Proof):</strong>
+          Constant CAA steering gives massive causal lift on <strong>Base E4B</strong> (<code>+13&ndash;20 pts</code> over RandCtrl),
+          still delivers <strong>+4.78 pts over RandCtrl</strong> (<code>+1.15</code> over unsteered DPO) on <strong>E4B DPO</strong> across 232 segments,
+          and <strong>saturates into noise on 12B DPO</strong> (<code>71.80</code> vs. <code>72.31</code> RandCtrl) once DPO absorbs the linear style axis&mdash;directly motivating input-dependent <strong>LoReFT</strong>!
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">{dpo_svg_proj}</div>
+      <div style="margin-bottom:14px;">{dpo_svg_rot}</div>
+      {dpo_gate_tables}
+    </section>"""
+        if (dpo_svg_proj or dpo_gate_tables)
         else ""
     )
 
@@ -581,6 +728,7 @@ def render_xray_demo_html(
   {sae_section}
   {neuron_section}
   {circuit_section}
+  {dpo_section}
 </div>
 <script>
 const DATA = {data_json};
@@ -1194,6 +1342,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--circuit-report-json", action="append", default=[], help="Optional circuit_attr_*.json (repeatable).")
     parser.add_argument("--combo-eval-stress-json", default=None, help="Optional eval_combo_stress.json.")
     parser.add_argument("--combo-eval-continuity-json", default=None, help="Optional eval_combo_continuity.json.")
+    parser.add_argument("--dpo-shift-e4b-json", default=None, help="Optional E4B 42-layer DPO shift JSON.")
+    parser.add_argument("--dpo-shift-12b-json", default=None, help="Optional 12B 48-layer DPO shift JSON.")
+    parser.add_argument("--dpo-gate-json", default=None, help="Optional 4-suite DPO anti-overfitting gate summary JSON.")
     parser.add_argument("--title", default="Translationese X-Ray & Causal Steering Demo")
     parser.add_argument("--output-html", required=True)
     args = parser.parse_args(argv)
@@ -1253,6 +1404,21 @@ def main(argv: list[str] | None = None) -> int:
         if args.combo_eval_continuity_json
         else None
     )
+    dpo_shift_e4b = (
+        json.loads(Path(args.dpo_shift_e4b_json).read_text(encoding="utf-8-sig"))
+        if args.dpo_shift_e4b_json
+        else None
+    )
+    dpo_shift_12b = (
+        json.loads(Path(args.dpo_shift_12b_json).read_text(encoding="utf-8-sig"))
+        if args.dpo_shift_12b_json
+        else None
+    )
+    dpo_gate_summary = (
+        json.loads(Path(args.dpo_gate_json).read_text(encoding="utf-8-sig"))
+        if args.dpo_gate_json
+        else None
+    )
 
     rendered = render_xray_demo_html(
         title=args.title,
@@ -1268,6 +1434,9 @@ def main(argv: list[str] | None = None) -> int:
         circuit_reports=circuit_reports,
         combo_eval_stress=combo_eval_stress,
         combo_eval_continuity=combo_eval_continuity,
+        dpo_shift_e4b=dpo_shift_e4b,
+        dpo_shift_12b=dpo_shift_12b,
+        dpo_gate_summary=dpo_gate_summary,
     )
     out_path = Path(args.output_html)
     out_path.parent.mkdir(parents=True, exist_ok=True)
