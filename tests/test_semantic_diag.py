@@ -1,0 +1,217 @@
+"""Hermetic pure-stdlib unit tests for Phase B0.5 semantic diagnostics IR & Tests A-H."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import pytest
+
+from webnovel_tl.semantic_diag import (
+    BehavioralTriageOutcome,
+    DiagnosticBottleneck,
+    SemanticCheckCase,
+    SemanticDiagVerificationError,
+    build_context_aware_window_prompts,
+    build_test_a_full_scene,
+    build_test_b_mcq,
+    build_test_c_open_qa,
+    build_test_d_local_sentence,
+    build_test_e_contextual_sentence,
+    build_test_f_oracle_hint,
+    build_test_g_self_detect,
+    build_test_h_self_repair,
+    classify_diagnostic_bottleneck,
+    classify_failure_archetype,
+    dump_semantic_cases_jsonl,
+    extract_persistent_cases_from_b0,
+    load_semantic_cases_jsonl,
+    split_korean_sentences,
+    verify_semantic_case,
+)
+
+
+def test_split_korean_sentences_respects_quotes() -> None:
+    text = (
+        "“발을 내리라고 했지, 발을 들이라고는 안 했습니다.” "
+        "대청의 대발 너머에서 여인의 낮은 목소리가 흘렀다. "
+        "\"마감은 내일입니다.\" 사내는 고개를 숙였다."
+    )
+    sents = split_korean_sentences(text)
+    assert len(sents) == 4
+    assert sents[0].startswith("“발을 내리라고") and sents[0].endswith("습니다.”")
+    assert sents[1].startswith("대청의 대발")
+    assert sents[2] == '"마감은 내일입니다."'
+    assert sents[3] == "사내는 고개를 숙였다."
+
+
+@pytest.mark.parametrize(
+    ("family", "check_text", "expected"),
+    [
+        ("wordplay_homonym", "said to lower blind not set foot inside", "backward_clue_homonym"),
+        ("dropped_subject_coref", "Gender-neutral reference preserved for gallery owner", "fluency_fidelity_overwrite"),
+        ("dropped_subject_coref", "Gallery owner's initial reference adds no unsupported gender", "fluency_fidelity_overwrite"),
+        ("dropped_subject_coref", "Particle contrast: Chaerin locks Dohyeon inside studio", "entity_role_binding"),
+        ("negation_scope_modality", "double negation: customer had indeed urged haste", "fluency_fidelity_overwrite"),
+        ("nested_quotation", "Hostess denies draper's wife berated nephew", "entity_role_binding"),
+        ("kinship_hierarchy", "deed is registered under brother's wife's name", "lexical_kinship_knowledge"),
+        ("temporal_paradox_longclue", "placed before clerk closes door", "temporal_long_clue"),
+    ],
+)
+def test_classify_failure_archetype_table(family: str, check_text: str, expected: str) -> None:
+    assert classify_failure_archetype(family, check_text) == expected
+
+
+@pytest.mark.parametrize(
+    ("comp", "local", "full", "hint", "repair", "expected"),
+    [
+        (True, True, True, None, None, DiagnosticBottleneck.CONTROL_PASS),
+        (False, False, False, False, False, DiagnosticBottleneck.MISSING_KNOWLEDGE),
+        (True, False, False, None, None, DiagnosticBottleneck.KNOWLEDGE_TO_GENERATION),
+        (True, True, False, None, None, DiagnosticBottleneck.CONTEXT_INTEGRATION),
+        (True, True, False, True, False, DiagnosticBottleneck.AUTONOMOUS_DETECTION),
+        (True, True, False, False, False, DiagnosticBottleneck.GENERATION_INTERFERENCE),
+        (True, True, False, True, True, DiagnosticBottleneck.SINGLE_PASS_REVISION),
+        (None, None, False, None, None, DiagnosticBottleneck.UNCLASSIFIED),
+    ],
+)
+def test_diagnostic_bottleneck_truth_table(
+    comp: bool | None,
+    local: bool | None,
+    full: bool,
+    hint: bool | None,
+    repair: bool | None,
+    expected: DiagnosticBottleneck,
+) -> None:
+    assert (
+        classify_diagnostic_bottleneck(
+            comprehension_ok=comp, local_ok=local, full_ok=full, hint_ok=hint, repair_ok=repair
+        )
+        == expected
+    )
+    outcome = BehavioralTriageOutcome(
+        case_id="h446_c01",
+        test_a_full_pass=full,
+        test_c_open_qa_pass=comp,
+        test_e_contextual_local_pass=local,
+        test_f_oracle_hint_pass=hint,
+        test_h_self_repair_pass=repair,
+    )
+    assert outcome.diagnose() == expected
+
+
+def test_semantic_case_ir_validation_and_jsonl_roundtrip() -> None:
+    bad = SemanticCheckCase(
+        case_id="",
+        scene_id="h446",
+        family="wordplay_homonym",
+        archetype="backward_clue_homonym",
+        check_index=0,
+        check_text="",
+        is_persistent_failure=True,
+        source_ko="",
+        target_sentence_ko="x",
+        mcq_options=("only_one",),
+        mcq_correct_index=3,
+        correct_continuations=("blind",),
+        wrong_continuations=("blind",),
+    )
+    violations = verify_semantic_case(bad)
+    assert len(violations) >= 6
+
+    good = SemanticCheckCase(
+        case_id="h446_c01",
+        scene_id="h446",
+        family="wordplay_homonym",
+        archetype="backward_clue_homonym",
+        check_index=1,
+        check_text="said to lower blind not set foot inside",
+        is_persistent_failure=True,
+        source_ko="“발을 내리라고 했지.” 대청의 대발 너머에서 목소리가 흘렀다.",
+        target_sentence_ko="“발을 내리라고 했지.”",
+        oracle_hint="First 발 means bamboo blind.",
+        wrong_hint="First 발 means foot.",
+        mcq_question="What does the first 발 mean?",
+        mcq_options=("Bamboo blind", "Foot"),
+        mcq_correct_index=0,
+        decision_prefix="I told you to lower the ",
+        correct_continuations=("blind", "bamboo blind"),
+        wrong_continuations=("foot", "claim"),
+        perturbed_sources=(("clue_frontloaded", "대발이 걸려 있었다. “발을 내리라고 했지.”"),),
+    )
+    assert good.has_mechanistic_probe_spec
+    dumped = dump_semantic_cases_jsonl([good])
+    reloaded = load_semantic_cases_jsonl(dumped)
+    assert reloaded == (good,)
+
+    with pytest.raises(SemanticDiagVerificationError):
+        load_semantic_cases_jsonl('{"type":"wrong"}\n')
+
+
+def test_all_tests_a_through_h_and_context_window_builders() -> None:
+    src = "“발을 내리라고 했지.” 대청의 대발 너머에서 목소리가 흘렀다. 사내가 한 걸음 물러섰다."
+    sent = "“발을 내리라고 했지.”"
+    for fn_out in (
+        build_test_a_full_scene(src),
+        build_test_b_mcq(src, "What is 발?", ("Blind", "Foot")),
+        build_test_c_open_qa(src, "What is 발?"),
+        build_test_d_local_sentence(sent),
+        build_test_e_contextual_sentence(src, sent),
+        build_test_f_oracle_hint(src, "발 = bamboo blind"),
+        build_test_g_self_detect(src, "I told you to lower your foot."),
+        build_test_h_self_repair(src, "I told you to lower your foot.", detected_issue="Wrong sense of 발"),
+    ):
+        sys_p, usr_p = fn_out
+        assert sys_p.strip() and usr_p.strip()
+
+    windows = build_context_aware_window_prompts(src, window_sentences=2, rolling_en_tail=("Previous line.",))
+    assert len(windows) == 2
+    assert src in windows[0][1] and src in windows[1][1]
+    assert len(windows[0][2]) == 2 and len(windows[1][2]) == 1
+
+
+def test_extract_persistent_cases_from_b0_synthetic(tmp_path: Path) -> None:
+    suite = tmp_path / "suite.jsonl"
+    suite.write_text(
+        json.dumps(
+            {
+                "id": "h446",
+                "family": "wordplay_homonym",
+                "source": "“발을 내리라고 했지, 발을 들이라고는 안 했습니다.” 대청의 대발 너머에서 여인의 낮은 목소리가 흘렀다.",
+                "checks": [
+                    "said to lower blind not set foot inside",
+                    "echo wordplay survives",
+                    "woman speaks from behind hall bamboo blind",
+                    "man steps back",
+                ],
+            },
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    effects = tmp_path / "effects.json"
+    effects.write_text(json.dumps({"h446": [2]}), encoding="utf-8")  # check #2 is literary effect -> excluded!
+
+    arms = ["a0", "a512", "a1024", "a2048", "a4096"]
+    for kname in ("key_r1.jsonl", "key_r2.jsonl"):
+        (tmp_path / kname).write_text(json.dumps({"id": "h446", "order": arms}) + "\n", encoding="utf-8")
+    # Check #1 & #2 missed across all 5 budgets by both reviewers; #3 & #4 passed by both!
+    marks = [{"miss": [1, 2]} for _ in arms]
+    for rname in ("rev_r1.jsonl", "rev_r2.jsonl"):
+        (tmp_path / rname).write_text(json.dumps({"id": "h446", "marks": marks}) + "\n", encoding="utf-8")
+
+    cases = extract_persistent_cases_from_b0(
+        suite_jsonl=suite,
+        effects_json=effects,
+        key_r1_jsonl=tmp_path / "key_r1.jsonl",
+        key_r2_jsonl=tmp_path / "key_r2.jsonl",
+        reviews_r1_jsonl=tmp_path / "rev_r1.jsonl",
+        reviews_r2_jsonl=tmp_path / "rev_r2.jsonl",
+        num_matched_controls=1,
+        seed=7,
+    )
+    failures = [c for c in cases if c.is_persistent_failure]
+    controls = [c for c in cases if not c.is_persistent_failure]
+    assert len(failures) == 1 and failures[0].case_id == "h446_c01"
+    assert failures[0].has_mechanistic_probe_spec
+    assert len(controls) == 1 and controls[0].check_index in (3, 4)

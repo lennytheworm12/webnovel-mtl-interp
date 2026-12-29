@@ -1,0 +1,48 @@
+{
+  "type": "b05_persistent_cases_summary",
+  "total_cases": 48,
+  "persistent_semantic_failures": 36,
+  "matched_passed_controls": 12,
+  "curated_mechanistic_specs": 6,
+  "curated_case_ids": [
+    "h401_c13",
+    "h421_c07",
+    "h438_c10",
+    "h442_c08",
+    "h446_c01",
+    "h458_c01"
+  ],
+  "failures_by_archetype": {
+    "lexical_kinship_knowledge": 10,
+    "entity_role_binding": 10,
+    "fluency_fidelity_overwrite": 8,
+    "backward_clue_homonym": 7,
+    "temporal_long_clue": 1
+  },
+  "failures_by_family": {
+    "nested_quotation": 7,
+    "wordplay_homonym": 7,
+    "kinship_hierarchy": 6,
+    "dropped_subject_coref": 6,
+    "negation_scope_modality": 5,
+    "honorific_register": 2,
+    "arithmetic_counters_ledger": 2,
+    "temporal_paradox_longclue": 1
+  },
+  "failures_by_scene": {
+    "h425": 5,
+    "h446": 5,
+    "h401": 4,
+    "h438": 4,
+    "h458": 4,
+    "h406": 2,
+    "h418": 2,
+    "h421": 2,
+    "h430": 2,
+    "h442": 2,
+    "h451": 1,
+    "h473": 1,
+    "h478": 1,
+    "h490": 1
+  }
+}
