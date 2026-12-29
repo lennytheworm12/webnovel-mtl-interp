@@ -3,6 +3,10 @@
 Design contract:
 - Zero top-level PyTorch imports (pure-stdlib verified JSON IRs at import time; lazy torch inside
   ``compute_decision_logit_lens``, ``score_continuation_margin``, and ``measure_source_vs_prefix_grounding``).
+- Enforces **strict canonical SentencePiece/BPE tokenization boundaries** by default
+  (``verify_continuation_tokenization_boundary``): rejects dangling trailing spaces in prompts
+  paired with space-less continuations and rejects boundary token merges where
+  ``tokenize(prompt + cont)[:len(p_ids)] != p_ids``.
 - Uses fused ``F.cross_entropy`` instead of materializing full ``[T, V]`` fp32 ``log_softmax`` tensors
   (critical for Gemma-4's 262,144-token vocabulary on 16-24 GB GPUs).
 - Supports multi-token continuations via exact sequence log-probability summation and handles
@@ -21,7 +25,7 @@ from webnovel_tl.neurons import _infer_module_device_and_dtype, _resolve_lm_head
 
 
 class GroundingVerificationError(ValueError):
-    """Raised when a Logit Lens trace or perturbation report violates invariants."""
+    """Raised when a Logit Lens trace, perturbation report, or tokenization boundary violates invariants."""
 
     def __init__(self, violations: Sequence[str]) -> None:
         self.violations = tuple(violations)
@@ -209,6 +213,7 @@ class PerturbationProbeResult:
     contradiction_drop: float | None = None
     hint_gain: float | None = None
     prefix_override: float | None = None
+    corrected_prefix_gain: float | None = None
     metadata: tuple[tuple[str, str], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
@@ -232,6 +237,9 @@ class PerturbationProbeResult:
             "contradiction_drop": round(float(self.contradiction_drop), 6) if self.contradiction_drop is not None else None,
             "hint_gain": round(float(self.hint_gain), 6) if self.hint_gain is not None else None,
             "prefix_override": round(float(self.prefix_override), 6) if self.prefix_override is not None else None,
+            "corrected_prefix_gain": (
+                round(float(self.corrected_prefix_gain), 6) if self.corrected_prefix_gain is not None else None
+            ),
             "metadata": dict(sorted(self.metadata)),
         }
 
@@ -254,7 +262,14 @@ def verify_perturbation_result(res: PerturbationProbeResult) -> list[str]:
         for k, v in mapping.items():
             if not _is_finite(v):
                 violations.append(f"{name}[{k!r}] must be finite, got {v!r}")
-    for fname in ("source_sensitivity", "frontload_gain", "contradiction_drop", "hint_gain", "prefix_override"):
+    for fname in (
+        "source_sensitivity",
+        "frontload_gain",
+        "contradiction_drop",
+        "hint_gain",
+        "prefix_override",
+        "corrected_prefix_gain",
+    ):
         v = getattr(res, fname)
         if v is not None and not _is_finite(v):
             violations.append(f"{fname} must be finite or None, got {v!r}")
@@ -291,10 +306,82 @@ def load_perturbation_json(text: str) -> PerturbationProbeResult:
         contradiction_drop=float(raw["contradiction_drop"]) if raw.get("contradiction_drop") is not None else None,
         hint_gain=float(raw["hint_gain"]) if raw.get("hint_gain") is not None else None,
         prefix_override=float(raw["prefix_override"]) if raw.get("prefix_override") is not None else None,
+        corrected_prefix_gain=(
+            float(raw["corrected_prefix_gain"]) if raw.get("corrected_prefix_gain") is not None else None
+        ),
         metadata=meta,
     )
     assert_valid_perturbation_result(res)
     return res
+
+
+# ---------------------------------------------------------------------------
+# Strict Canonical Tokenization Boundary Verification
+# ---------------------------------------------------------------------------
+
+
+def verify_continuation_tokenization_boundary(
+    tokenizer: Any,
+    prompt_text: str,
+    continuation: str,
+    *,
+    add_special_tokens: bool = True,
+) -> tuple[list[int], list[int]]:
+    """Verify canonical SentencePiece/BPE boundary and return ``(prompt_ids, continuation_ids)``.
+
+    Rejects non-canonical tokenization boundaries (such as a prompt ending in a dangling space
+    followed by a space-less continuation, which causes SentencePiece tokenizers like Gemma to
+    merge the space into the continuation token and break ``full_ids[:len(p_ids)] == p_ids``!).
+    """
+    if not continuation:
+        raise GroundingVerificationError(["Continuation must be non-empty"])
+    if prompt_text.endswith(" ") and not continuation[0].isspace():
+        raise GroundingVerificationError(
+            [
+                f"Non-canonical dangling space in prompt_text ending with {prompt_text[-16:]!r} "
+                f"paired with space-less continuation {continuation!r}. Move the leading space into the continuation."
+            ]
+        )
+
+    p_ids = list(tokenizer(prompt_text, add_special_tokens=add_special_tokens)["input_ids"])
+    full_ids = list(tokenizer(prompt_text + continuation, add_special_tokens=add_special_tokens)["input_ids"])
+    if not p_ids:
+        raise GroundingVerificationError(["prompt_text produced zero tokens"])
+    if len(full_ids) <= len(p_ids) or full_ids[: len(p_ids)] != p_ids:
+        raise GroundingVerificationError(
+            [
+                f"Non-canonical tokenization boundary between prompt tail {prompt_text[-20:]!r} and "
+                f"continuation {continuation!r}: full_ids[:len(p_ids)] != p_ids "
+                f"(len(p_ids)={len(p_ids)}, len(full_ids)={len(full_ids)}). "
+                "Adjust prefix/continuation whitespace so the boundary tokenizes cleanly without merging."
+            ]
+        )
+    c_ids = full_ids[len(p_ids) :]
+    return p_ids, c_ids
+
+
+def _encode_prompt_and_continuation(
+    tokenizer: Any,
+    prompt_text: str,
+    continuation: str,
+    *,
+    add_special_tokens: bool = True,
+    strict_boundary: bool = True,
+) -> tuple[list[int], list[int]]:
+    """Tokenize ``prompt_text`` and ``continuation`` with optional strict boundary verification."""
+    if strict_boundary:
+        return verify_continuation_tokenization_boundary(
+            tokenizer, prompt_text, continuation, add_special_tokens=add_special_tokens
+        )
+    p_ids = list(tokenizer(prompt_text, add_special_tokens=add_special_tokens)["input_ids"])
+    full_ids = list(tokenizer(prompt_text + continuation, add_special_tokens=add_special_tokens)["input_ids"])
+    if len(full_ids) > len(p_ids) and full_ids[: len(p_ids)] == p_ids:
+        c_ids = full_ids[len(p_ids) :]
+    else:
+        c_ids = list(tokenizer(continuation, add_special_tokens=False)["input_ids"])
+    if not c_ids:
+        raise ValueError(f"Continuation {continuation!r} produced zero tokens")
+    return p_ids, c_ids
 
 
 # ---------------------------------------------------------------------------
@@ -311,25 +398,6 @@ def _resolve_final_logit_softcap(model: Any) -> float | None:
     return None
 
 
-def _encode_prompt_and_continuation(
-    tokenizer: Any,
-    prompt_text: str,
-    continuation: str,
-    *,
-    add_special_tokens: bool = True,
-) -> tuple[list[int], list[int]]:
-    """Tokenize ``prompt_text`` and ``continuation`` preserving BPE boundary behavior."""
-    p_ids = list(tokenizer(prompt_text, add_special_tokens=add_special_tokens)["input_ids"])
-    full_ids = list(tokenizer(prompt_text + continuation, add_special_tokens=add_special_tokens)["input_ids"])
-    if len(full_ids) > len(p_ids) and full_ids[: len(p_ids)] == p_ids:
-        c_ids = full_ids[len(p_ids) :]
-    else:
-        c_ids = list(tokenizer(continuation, add_special_tokens=False)["input_ids"])
-    if not c_ids:
-        raise ValueError(f"Continuation {continuation!r} produced zero tokens")
-    return p_ids, c_ids
-
-
 def score_single_continuation_logprob(
     model: Any,
     tokenizer: Any,
@@ -337,6 +405,7 @@ def score_single_continuation_logprob(
     continuation: str,
     *,
     add_special_tokens: bool = True,
+    strict_boundary: bool = True,
 ) -> float:
     """Compute exact teacher-forced sequence log-probability ``log P(continuation | prompt_text)``."""
     import torch
@@ -345,7 +414,11 @@ def score_single_continuation_logprob(
     layers, _ = resolve_text_layers_with_path(model)
     device = next(layers[0].parameters()).device
     p_ids, c_ids = _encode_prompt_and_continuation(
-        tokenizer, prompt_text, continuation, add_special_tokens=add_special_tokens
+        tokenizer,
+        prompt_text,
+        continuation,
+        add_special_tokens=add_special_tokens,
+        strict_boundary=strict_boundary,
     )
     seq = p_ids + c_ids
     start = len(p_ids)
@@ -367,19 +440,30 @@ def score_continuation_margin(
     wrong_continuations: Sequence[str],
     *,
     add_special_tokens: bool = True,
+    strict_boundary: bool = True,
 ) -> tuple[float, float, float]:
     """Return ``(margin, correct_logprob_lse, wrong_logprob_lse)`` over continuation sets."""
     if not correct_continuations or not wrong_continuations:
         raise ValueError("correct_continuations and wrong_continuations must be non-empty")
     c_lps = [
         score_single_continuation_logprob(
-            model, tokenizer, prompt_text, c, add_special_tokens=add_special_tokens
+            model,
+            tokenizer,
+            prompt_text,
+            c,
+            add_special_tokens=add_special_tokens,
+            strict_boundary=strict_boundary,
         )
         for c in correct_continuations
     ]
     w_lps = [
         score_single_continuation_logprob(
-            model, tokenizer, prompt_text, w, add_special_tokens=add_special_tokens
+            model,
+            tokenizer,
+            prompt_text,
+            w,
+            add_special_tokens=add_special_tokens,
+            strict_boundary=strict_boundary,
         )
         for w in wrong_continuations
     ]
@@ -400,6 +484,7 @@ def compute_decision_logit_lens(
     correct_continuations: Sequence[str],
     wrong_continuations: Sequence[str],
     add_special_tokens: bool = True,
+    strict_boundary: bool = True,
     metadata: Mapping[str, str] | None = None,
 ) -> LogitLensTrace:
     """Project every decoder layer's final-position hidden state through ``norm -> lm_head``.
@@ -408,31 +493,45 @@ def compute_decision_logit_lens(
     encodes the correct semantic continuation in middle layers before late layers overwrite it.
     """
     import torch
-    import torch.nn.functional as F
 
     if not correct_continuations or not wrong_continuations:
         raise ValueError("correct_continuations and wrong_continuations must be non-empty")
 
     full_prompt = prompt_text + decision_prefix
     p_ids, c_first_ids = _encode_prompt_and_continuation(
-        tokenizer, full_prompt, correct_continuations[0], add_special_tokens=add_special_tokens
+        tokenizer,
+        full_prompt,
+        correct_continuations[0],
+        add_special_tokens=add_special_tokens,
+        strict_boundary=strict_boundary,
     )
     _, w_first_ids = _encode_prompt_and_continuation(
-        tokenizer, full_prompt, wrong_continuations[0], add_special_tokens=add_special_tokens
+        tokenizer,
+        full_prompt,
+        wrong_continuations[0],
+        add_special_tokens=add_special_tokens,
+        strict_boundary=strict_boundary,
     )
 
-    # Collect unique first tokens for all valid correct & wrong candidates.
     c_tok_ids: list[int] = []
     for cand in correct_continuations:
         _, tids = _encode_prompt_and_continuation(
-            tokenizer, full_prompt, cand, add_special_tokens=add_special_tokens
+            tokenizer,
+            full_prompt,
+            cand,
+            add_special_tokens=add_special_tokens,
+            strict_boundary=strict_boundary,
         )
         if tids[0] not in c_tok_ids:
             c_tok_ids.append(int(tids[0]))
     w_tok_ids: list[int] = []
     for cand in wrong_continuations:
         _, tids = _encode_prompt_and_continuation(
-            tokenizer, full_prompt, cand, add_special_tokens=add_special_tokens
+            tokenizer,
+            full_prompt,
+            cand,
+            add_special_tokens=add_special_tokens,
+            strict_boundary=strict_boundary,
         )
         if tids[0] not in w_tok_ids:
             w_tok_ids.append(int(tids[0]))
@@ -458,7 +557,7 @@ def compute_decision_logit_lens(
     points: list[LayerLogitPoint] = []
     with torch.no_grad():
         for l_idx in range(num_layers):
-            h_last = captured[l_idx][0, -1:, :]  # [1, D] fp32 on CPU
+            h_last = captured[l_idx][0, -1:, :]
             if final_norm is not None:
                 norm_dev, norm_dtype = _infer_module_device_and_dtype(final_norm)
                 h_proj = final_norm(h_last.to(device=norm_dev, dtype=norm_dtype)).to(
@@ -466,7 +565,7 @@ def compute_decision_logit_lens(
                 )
             else:
                 h_proj = h_last.to(device=head_dev, dtype=head_dtype)
-            logits = lm_head(h_proj)[0].float()  # [V]
+            logits = lm_head(h_proj)[0].float()
             if softcap is not None:
                 logits = softcap * torch.tanh(logits / softcap)
             lse_all = float(torch.logsumexp(logits, dim=-1).item())
@@ -521,16 +620,12 @@ def measure_source_vs_prefix_grounding(
     correct_continuations: Sequence[str],
     wrong_continuations: Sequence[str],
     wrong_prefix_prompt: str | None = None,
+    corrected_prefix_prompt: str | None = None,
     add_special_tokens: bool = True,
+    strict_boundary: bool = True,
     metadata: Mapping[str, str] | None = None,
 ) -> PerturbationProbeResult:
-    """Measure exact sequence-level semantic margins across source and prefix perturbations.
-
-    ``condition_prompts`` should include ``"original"`` plus any subset of ``"oracle_hint"``,
-    ``"clue_removed"``, ``"clue_frontloaded"``, ``"clue_contradicted"``.
-    Each prompt is combined with ``decision_prefix`` unless ``wrong_prefix_prompt`` is provided
-    (which supplies a pre-assembled prompt with an alternative committed English prefix).
-    """
+    """Measure exact sequence-level semantic margins across source and prefix perturbations."""
     if "original" not in condition_prompts:
         raise ValueError("condition_prompts must include key 'original'")
 
@@ -545,23 +640,29 @@ def measure_source_vs_prefix_grounding(
             correct_continuations,
             wrong_continuations,
             add_special_tokens=add_special_tokens,
+            strict_boundary=strict_boundary,
         )
         margins[cond] = m
         c_lps[cond] = c_lp
         w_lps[cond] = w_lp
 
-    if wrong_prefix_prompt is not None:
-        m, c_lp, w_lp = score_continuation_margin(
-            model,
-            tokenizer,
-            wrong_prefix_prompt,
-            correct_continuations,
-            wrong_continuations,
-            add_special_tokens=add_special_tokens,
-        )
-        margins["wrong_prefix"] = m
-        c_lps["wrong_prefix"] = c_lp
-        w_lps["wrong_prefix"] = w_lp
+    for extra_key, extra_prompt in (
+        ("wrong_prefix", wrong_prefix_prompt),
+        ("corrected_prefix", corrected_prefix_prompt),
+    ):
+        if extra_prompt is not None:
+            m, c_lp, w_lp = score_continuation_margin(
+                model,
+                tokenizer,
+                extra_prompt,
+                correct_continuations,
+                wrong_continuations,
+                add_special_tokens=add_special_tokens,
+                strict_boundary=strict_boundary,
+            )
+            margins[extra_key] = m
+            c_lps[extra_key] = c_lp
+            w_lps[extra_key] = w_lp
 
     orig_m = margins["original"]
     res = PerturbationProbeResult(
@@ -578,6 +679,7 @@ def measure_source_vs_prefix_grounding(
         contradiction_drop=(orig_m - margins["clue_contradicted"]) if "clue_contradicted" in margins else None,
         hint_gain=(margins["oracle_hint"] - orig_m) if "oracle_hint" in margins else None,
         prefix_override=(orig_m - margins["wrong_prefix"]) if "wrong_prefix" in margins else None,
+        corrected_prefix_gain=(margins["corrected_prefix"] - orig_m) if "corrected_prefix" in margins else None,
         metadata=tuple(sorted((str(k), str(v)) for k, v in (metadata or {}).items())),
     )
     assert_valid_perturbation_result(res)

@@ -3,14 +3,25 @@
   "total_cases": 48,
   "persistent_semantic_failures": 36,
   "matched_passed_controls": 12,
-  "curated_mechanistic_specs": 6,
-  "curated_case_ids": [
+  "verified_target_sentences": 13,
+  "curated_failure_specs": 7,
+  "curated_control_specs": 6,
+  "curated_failure_case_ids": [
+    "h401_c09",
     "h401_c13",
     "h421_c07",
     "h438_c10",
     "h442_c08",
     "h446_c01",
     "h458_c01"
+  ],
+  "curated_control_case_ids": [
+    "h401_c14",
+    "h421_c01",
+    "h438_c14",
+    "h442_c13",
+    "h446_c24",
+    "h458_c02"
   ],
   "failures_by_archetype": {
     "lexical_kinship_knowledge": 10,

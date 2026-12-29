@@ -65,15 +65,20 @@ def main(argv: list[str] | None = None) -> int:
 
     failures = [c for c in cases if c.is_persistent_failure]
     controls = [c for c in cases if not c.is_persistent_failure]
-    curated = [c for c in failures if c.has_mechanistic_probe_spec]
+    curated_fail = [c for c in failures if c.has_mechanistic_probe_spec]
+    curated_ctrl = [c for c in controls if c.has_mechanistic_probe_spec]
+    verified_sent = [c for c in cases if c.target_sentence_verified]
 
     summary = {
         "type": "b05_persistent_cases_summary",
         "total_cases": len(cases),
         "persistent_semantic_failures": len(failures),
         "matched_passed_controls": len(controls),
-        "curated_mechanistic_specs": len(curated),
-        "curated_case_ids": [c.case_id for c in curated],
+        "verified_target_sentences": len(verified_sent),
+        "curated_failure_specs": len(curated_fail),
+        "curated_control_specs": len(curated_ctrl),
+        "curated_failure_case_ids": [c.case_id for c in curated_fail],
+        "curated_control_case_ids": [c.case_id for c in curated_ctrl],
         "failures_by_archetype": dict(Counter(c.archetype for c in failures).most_common()),
         "failures_by_family": dict(Counter(c.family for c in failures).most_common()),
         "failures_by_scene": dict(Counter(c.scene_id for c in failures).most_common()),
@@ -85,7 +90,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"[b05-extract] Wrote {len(cases)} verified cases ({len(failures)} persistent semantic failures + "
-        f"{len(controls)} controls, {len(curated)} curated mechanistic specs) -> {out_jsonl}",
+        f"{len(controls)} controls | curated mech specs: {len(curated_fail)} fail + {len(curated_ctrl)} ctrl | "
+        f"verified evidence spans: {len(verified_sent)}) -> {out_jsonl}",
         flush=True,
     )
     print("  By archetype:", summary["failures_by_archetype"], flush=True)

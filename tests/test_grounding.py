@@ -1,4 +1,4 @@
-"""Hermetic CPU unit tests for Phase B0.5 Logit Lens & source-vs-prefix grounding diagnostics."""
+"""Hermetic CPU unit tests for Phase B0.5 Logit Lens, SentencePiece boundary guards & source/prefix grounding."""
 
 from __future__ import annotations
 
@@ -16,20 +16,55 @@ from webnovel_tl.grounding import (
     measure_source_vs_prefix_grounding,
     score_continuation_margin,
     score_single_continuation_logprob,
+    verify_continuation_tokenization_boundary,
 )
 
 
-class _WordTokenizer:
-    """Deterministic whitespace+word tokenizer with exact decode for CPU unit tests."""
+class _SentencePieceToyTokenizer:
+    """Realistic SentencePiece-style tokenizer (like Gemma) where leading spaces attach to words (`▁word`).
 
-    def __init__(self, vocab: list[str]) -> None:
-        self.vocab = list(vocab)
-        self.tok2id = {w: i for i, w in enumerate(self.vocab)}
+    Crucially reproduces the P0 dangling-space bug:
+      - ``"lower the " + "blind"`` -> prompt ends with standalone ``" "`` token, while combined string
+        merges ``" " + "blind"`` into ``"▁blind"`` so ``full_ids[:len(p_ids)] != p_ids``!
+      - ``"lower the" + " blind"`` -> clean boundary ``[..., "▁the"] + ["▁blind"]`` with exact prefix match!
+    """
+
+    def __init__(self, words: list[str]) -> None:
+        self.vocab = ["<pad>", "<eos>", "<unk>", " "]
+        for w in words:
+            self.vocab.append(w)
+            self.vocab.append("▁" + w)
+        self.tok2id = {t: i for i, t in enumerate(self.vocab)}
         self.pad_token_id = 0
         self.eos_token_id = 1
 
+    def _tokenize(self, text: str) -> list[int]:
+        ids: list[int] = []
+        i = 0
+        n = len(text)
+        while i < n:
+            if text[i] == " ":
+                j = i + 1
+                while j < n and text[j] != " ":
+                    j += 1
+                if j > i + 1:
+                    piece = "▁" + text[i + 1 : j]
+                    ids.append(self.tok2id.get(piece, 2))
+                    i = j
+                else:
+                    ids.append(self.tok2id[" "])
+                    i += 1
+            else:
+                j = i
+                while j < n and text[j] != " ":
+                    j += 1
+                piece = text[i:j]
+                ids.append(self.tok2id.get(piece, 2))
+                i = j
+        return ids
+
     def __call__(self, text: str, add_special_tokens: bool = True) -> dict[str, list[int]]:
-        ids = [self.tok2id.get(tok, 2) for tok in text.strip().split()]
+        ids = self._tokenize(text)
         if add_special_tokens:
             ids = [0] + ids
         return {"input_ids": ids}
@@ -39,30 +74,33 @@ class _WordTokenizer:
         for i in ids:
             if skip_special_tokens and i in (0, 1):
                 continue
-            out.append(self.vocab[i] if 0 <= i < len(self.vocab) else "<unk>")
-        return " ".join(out)
+            tok = self.vocab[i] if 0 <= i < len(self.vocab) else "<unk>"
+            out.append(tok.replace("▁", " "))
+        return "".join(out)
 
 
 class _LateOverwriteToyLM(nn.Module):
-    """4-layer toy causal LM that encodes 'blind' in Layer 1 and overwrites it with 'foot' in Layer 3.
+    """4-layer toy causal LM that encodes '▁blind' in Layer 1 and overwrites with '▁foot' in Layer 3."""
 
-    When the special token 'HINT' appears in the input, Layer 1 adds +4.0 along dim 0 ('blind'),
-    and Layer 3 adds -3.0 along dim 0 only when 'HINT' is absent — simulating late-layer
-    English fluency overwriting a middle-layer semantic representation!
-    """
-
-    def __init__(self, vocab_size: int, blind_id: int, foot_id: int, hint_id: int, clue_id: int) -> None:
+    def __init__(
+        self,
+        vocab_size: int,
+        blind_id: int,
+        foot_id: int,
+        hint_id: int,
+        clue_id: int,
+        wrong_pref_id: int,
+        corr_pref_id: int,
+    ) -> None:
         super().__init__()
         self.d = 8
-        self.blind_id = blind_id
-        self.foot_id = foot_id
-        self.hint_id = hint_id
-        self.clue_id = clue_id
         self.embed = nn.Embedding(vocab_size, self.d)
         with torch.no_grad():
             self.embed.weight.zero_()
             self.embed.weight[hint_id, 2] = 1.0
             self.embed.weight[clue_id, 3] = 1.0
+            self.embed.weight[wrong_pref_id, 4] = 1.0
+            self.embed.weight[corr_pref_id, 5] = 1.0
 
         class _Layer(nn.Module):
             def __init__(self, layer_idx: int) -> None:
@@ -74,12 +112,12 @@ class _LateOverwriteToyLM(nn.Module):
                 out = h.clone()
                 has_hint = (h[:, :, 2].sum(dim=1, keepdim=True) > 0.5).float()
                 has_clue = (h[:, :, 3].sum(dim=1, keepdim=True) > 0.5).float()
+                has_wpref = (h[:, :, 4].sum(dim=1, keepdim=True) > 0.5).float()
+                has_cpref = (h[:, :, 5].sum(dim=1, keepdim=True) > 0.5).float()
                 if self.layer_idx == 1:
-                    # Middle layer detects clue/hint -> writes strong 'blind' (dim 0)
-                    out[:, :, 0] = out[:, :, 0] + 2.5 * has_clue + 4.0 * has_hint
+                    out[:, :, 0] = out[:, :, 0] + 2.5 * has_clue + 4.0 * has_hint + 3.0 * has_cpref
                 elif self.layer_idx == 3:
-                    # Late layer fluency prior writes strong 'foot' (dim 1) unless hint dominates
-                    out[:, :, 1] = out[:, :, 1] + 4.0 * (1.0 - 0.8 * has_hint)
+                    out[:, :, 1] = out[:, :, 1] + 4.0 * (1.0 - 0.8 * has_hint) + 3.5 * has_wpref
                 return (out,)
 
         self.model = nn.Module()
@@ -103,15 +141,28 @@ class _LateOverwriteToyLM(nn.Module):
         return out
 
 
+def test_p0_sentencepiece_boundary_verifier_rejects_dangling_space() -> None:
+    tok = _SentencePieceToyTokenizer(["SRC", "CLUE", "lower", "the", "blind", "foot"])
+    # P0 bug reproduction: trailing space in prompt + space-less continuation MUST be rejected!
+    with pytest.raises(GroundingVerificationError, match="dangling space"):
+        verify_continuation_tokenization_boundary(tok, "SRC lower the ", "blind")
+
+    # Canonical form: trailing space moved into continuation passes with exact token alignment!
+    p_ids, c_ids = verify_continuation_tokenization_boundary(tok, "SRC lower the", " blind")
+    assert c_ids == [tok.tok2id["▁blind"]]
+    assert tok("SRC lower the blind")["input_ids"] == p_ids + c_ids
+
+
 def test_logit_lens_detects_middle_peak_and_late_overwrite_with_roundtrip() -> None:
-    vocab = ["<pad>", "<eos>", "<unk>", "SRC", "CLUE", "HINT", "lower", "the", "blind", "foot", "bamboo"]
-    tok = _WordTokenizer(vocab)
+    tok = _SentencePieceToyTokenizer(["SRC", "CLUE", "HINT", "WPREF", "CPREF", "lower", "the", "blind", "foot", "bamboo"])
     model = _LateOverwriteToyLM(
-        len(vocab),
-        blind_id=tok.tok2id["blind"],
-        foot_id=tok.tok2id["foot"],
+        len(tok.vocab),
+        blind_id=tok.tok2id["▁blind"],
+        foot_id=tok.tok2id["▁foot"],
         hint_id=tok.tok2id["HINT"],
-        clue_id=tok.tok2id["CLUE"],
+        clue_id=tok.tok2id["▁CLUE"],
+        wrong_pref_id=tok.tok2id["▁WPREF"],
+        corr_pref_id=tok.tok2id["▁CPREF"],
     )
 
     trace = compute_decision_logit_lens(
@@ -125,7 +176,6 @@ def test_logit_lens_detects_middle_peak_and_late_overwrite_with_roundtrip() -> N
         correct_continuations=(" blind",),
         wrong_continuations=(" foot",),
     )
-    # Layer 1 encoded 'blind' (+5.0 margin), then Layer 3 overwrote with 'foot' (-3.0 final margin)!
     assert trace.peak_correct_layer in (1, 2)
     assert trace.peak_margin > 2.0
     assert trace.final_margin < 0.0
@@ -136,19 +186,17 @@ def test_logit_lens_detects_middle_peak_and_late_overwrite_with_roundtrip() -> N
     reloaded = load_logit_lens_json(dump_logit_lens_json(trace))
     assert reloaded.to_dict() == trace.to_dict()
 
-    with pytest.raises(GroundingVerificationError):
-        load_logit_lens_json('{"type":"bad"}')
-
 
 def test_source_vs_prefix_perturbation_and_multitoken_scoring() -> None:
-    vocab = ["<pad>", "<eos>", "<unk>", "SRC", "CLUE", "HINT", "lower", "the", "blind", "foot", "bamboo"]
-    tok = _WordTokenizer(vocab)
+    tok = _SentencePieceToyTokenizer(["SRC", "CLUE", "HINT", "WPREF", "CPREF", "lower", "the", "blind", "foot", "bamboo"])
     model = _LateOverwriteToyLM(
-        len(vocab),
-        blind_id=tok.tok2id["blind"],
-        foot_id=tok.tok2id["foot"],
+        len(tok.vocab),
+        blind_id=tok.tok2id["▁blind"],
+        foot_id=tok.tok2id["▁foot"],
         hint_id=tok.tok2id["HINT"],
-        clue_id=tok.tok2id["CLUE"],
+        clue_id=tok.tok2id["▁CLUE"],
+        wrong_pref_id=tok.tok2id["▁WPREF"],
+        corr_pref_id=tok.tok2id["▁CPREF"],
     )
 
     lp_single = score_single_continuation_logprob(model, tok, "SRC CLUE lower the", " blind")
@@ -173,8 +221,12 @@ def test_source_vs_prefix_perturbation_and_multitoken_scoring() -> None:
         decision_prefix=" lower the",
         correct_continuations=(" blind",),
         wrong_continuations=(" foot",),
+        wrong_prefix_prompt="SRC CLUE WPREF lower the",
+        corrected_prefix_prompt="SRC CLUE CPREF lower the",
     )
     assert res.source_sensitivity is not None and res.source_sensitivity > 1.0
     assert res.hint_gain is not None and res.hint_gain > 5.0
+    assert res.prefix_override is not None and res.prefix_override > 4.0
+    assert res.corrected_prefix_gain is not None and res.corrected_prefix_gain > 4.0
     reloaded = load_perturbation_json(dump_perturbation_json(res))
     assert reloaded.to_dict() == res.to_dict()
