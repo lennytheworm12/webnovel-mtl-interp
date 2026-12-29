@@ -219,6 +219,8 @@ def _cmd_triage(args: argparse.Namespace) -> int:
     slug = args.slug or _sanitize_slug(args.model)
 
     scene_full_cache: dict[str, str] = {}
+    scene_g_cache: dict[str, str] = {}
+    scene_h_cache: dict[str, str] = {}
     scene_window_cache: dict[str, str] = {}
     records: list[dict[str, Any]] = []
     t0 = time.perf_counter()
@@ -293,19 +295,22 @@ def _cmd_triage(args: argparse.Namespace) -> int:
             )
             rec["outputs"]["test_f_oracle_hint"] = txt_f
 
-        # Test G (self-detect) & Test H (self-repair)
+        # Test G (self-detect) & Test H (self-repair) — scene-level, cached per scene_id!
         draft_en = rec["outputs"]["test_a_full"]
         if draft_en:
-            txt_g, _, _ = _greedy_complete(
-                model, tokenizer, pad_id, *build_test_g_self_detect(c.source_ko, draft_en),
-                max_new_tokens=384,
-            )
-            txt_h, _, _ = _greedy_complete(
-                model, tokenizer, pad_id, *build_test_h_self_repair(c.source_ko, draft_en, detected_issue=txt_g),
-                max_new_tokens=args.max_new_tokens,
-            )
-            rec["outputs"]["test_g_self_detect"] = txt_g
-            rec["outputs"]["test_h_self_repair"] = txt_h
+            if c.scene_id not in scene_g_cache:
+                txt_g, _, _ = _greedy_complete(
+                    model, tokenizer, pad_id, *build_test_g_self_detect(c.source_ko, draft_en),
+                    max_new_tokens=384,
+                )
+                txt_h, _, _ = _greedy_complete(
+                    model, tokenizer, pad_id, *build_test_h_self_repair(c.source_ko, draft_en, detected_issue=txt_g),
+                    max_new_tokens=args.max_new_tokens,
+                )
+                scene_g_cache[c.scene_id] = txt_g
+                scene_h_cache[c.scene_id] = txt_h
+            rec["outputs"]["test_g_self_detect"] = scene_g_cache[c.scene_id]
+            rec["outputs"]["test_h_self_repair"] = scene_h_cache[c.scene_id]
 
         # Procedural test: Context-aware windowed translation (cached per scene)
         if args.run_windowed and c.scene_id not in scene_window_cache:

@@ -203,7 +203,15 @@ def test_source_vs_prefix_perturbation_and_multitoken_scoring() -> None:
     lp_multi = score_single_continuation_logprob(model, tok, "SRC CLUE lower the", " bamboo blind")
     assert lp_single < 0.0 and lp_multi < 0.0
 
-    m_orig, _, _ = score_continuation_margin(model, tok, "SRC CLUE lower the", (" blind",), (" foot",))
+    m_orig, c_orig, w_orig = score_continuation_margin(
+        model, tok, "SRC CLUE lower the", (" blind", " bamboo blind"), (" foot",), batch_continuations=True
+    )
+    m_seq, c_seq, w_seq = score_continuation_margin(
+        model, tok, "SRC CLUE lower the", (" blind", " bamboo blind"), (" foot",), batch_continuations=False
+    )
+    assert abs(m_orig - m_seq) < 1e-5
+    assert abs(c_orig - c_seq) < 1e-5
+    assert abs(w_orig - w_seq) < 1e-5
     m_hint, _, _ = score_continuation_margin(model, tok, "HINT SRC CLUE lower the", (" blind",), (" foot",))
     assert m_hint > m_orig + 5.0
 
